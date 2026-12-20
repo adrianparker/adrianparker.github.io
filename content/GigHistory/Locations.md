@@ -133,6 +133,7 @@ Every Country also has its own row with a blank City and a blank Venue, giving t
 | United Kingdom | London | 12 Acklam Rd | 51.5204, -0.2066 |
 | United Kingdom | London | 93 Feet East | 51.5197, -0.0695 |
 | United Kingdom | London | Adelphi Theatre | 51.5106, -0.1215 |
+| United Kingdom | London | Ain't Nothin' But... the Blues Bar | 51.5129, -0.1395 |
 | United Kingdom | London | Alexandra Palace | 51.5942, -0.1308 |
 | United Kingdom | London | Apollo Theatre | 51.5117, -0.1315 |
 | United Kingdom | London | Arts Theatre | 51.5117, -0.1281 |
