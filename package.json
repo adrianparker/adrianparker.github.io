@@ -47,15 +47,15 @@
   },
   "homepage": "https://github.com/adrianparker/adrianparker.github.io#readme",
   "dependencies": {
-    "@11ty/eleventy": "^3.1.8",
+    "@11ty/eleventy": "^3.2.0",
     "@11ty/eleventy-img": "^7.1.1",
-    "@11ty/eleventy-plugin-rss": "^3.1.0",
-    "@fontsource/bebas-neue": "^5.3.0",
+    "@11ty/eleventy-plugin-rss": "^4.0.1",
+    "@fontsource/bebas-neue": "^5.3.1",
     "exifcmdline": "github:adrianparker/ExifCmdLine#v1.0.5",
     "gray-matter": "^4.0.3",
     "leaflet": "^1.9.4",
-    "markdown-it": "^15.0.3",
-    "markdown-it-footnote": "^4.0.0",
+    "markdown-it": "^15.2.1",
+    "markdown-it-footnote": "^4.1.0",
     "purecss": "^3.1.0"
   },
   "overrides": {
@@ -67,16 +67,16 @@
     "css-what": "^8.1.0"
   },
   "devDependencies": {
-    "@cspell/dict-en-gb": "^5.0.38",
+    "@cspell/dict-en-gb": "^5.0.41",
     "c8": "^12.0.0",
     "chai": "^6.3.0",
     "cheerio": "^1.2.0",
-    "cspell": "^10.5.2",
+    "cspell": "^10.7.0",
     "cspell-lib": "^10.3.6",
-    "html-validate": "^11.21.1",
+    "html-validate": "^11.30.0",
     "mocha": "^12.0.3",
     "pixelmatch": "^8.0.0",
-    "playwright": "^1.65.1",
+    "playwright": "^1.66.1",
     "pngjs": "^7.0.0"
   },
   "allowScripts": {
