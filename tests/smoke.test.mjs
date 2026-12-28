@@ -976,6 +976,12 @@ describe('Smoke Tests - Site Stats', function () {
     expect(meta).to.match(/Covers .+ \(\d+ days\)/);
   });
 
+  it('should show the AI assistants group, even at zero, and explain internal visits', function () {
+    const arrivals = load(...SITE_STATS)('#arrivals');
+    expect(arrivals.find('.ss-referrer-list li').text()).to.contain('AI assistants');
+    expect(arrivals.text()).to.contain('?internal=1');
+  });
+
   it('should be listed as an app', function () {
     const $ = load('apps', 'index.html');
     expect($('a[href="/Site-Stats/"]').length).to.be.greaterThan(0);

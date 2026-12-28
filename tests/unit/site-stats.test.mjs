@@ -313,9 +313,9 @@ describe("site-stats — what's read", () => {
 describe("site-stats — arrivals and small signals", () => {
   it("gives the no-referrer share and the stacked bar", () => {
     const r = referrers(sample());
-    expect(r.directShare).to.equal("91%");
-    expect(r.rows.map((x) => x.kind)).to.deep.equal(["noise", "noise-faint", "real-mid", "real", "real-low"]);
-    expect(r.label).to.equal("Visitors by source: 351 direct, 22 internal, 6 search, 6 shared links, 2 other");
+    expect(r.directShare).to.equal("90%");
+    expect(r.rows.map((x) => x.kind)).to.deep.equal(["noise", "noise-faint", "real-mid", "ai", "real", "real-low"]);
+    expect(r.label).to.equal("Visitors by source: 351 direct, 22 internal, 6 search, 3 ai assistants, 6 shared links, 2 other");
   });
 
   it("is 0% with no Direct group", () => {

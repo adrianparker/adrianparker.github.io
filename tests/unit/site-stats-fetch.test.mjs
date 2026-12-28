@@ -130,15 +130,40 @@ describe("site-stats-fetch — shaping helpers", () => {
     expect(referrerGroup(null, "github.com")).to.equal("Other");
   });
 
+  it("recognises AI assistants by hostname, whatever PostHog's channel says", () => {
+    for (const host of [
+      "chatgpt.com", "chat.openai.com", "perplexity.ai", "www.perplexity.ai", "gemini.google.com",
+      "copilot.microsoft.com", "claude.ai", "you.com", "phind.com"
+    ]) {
+      expect(referrerGroup("Organic Search", host, ""), host).to.equal("AI assistants");
+    }
+    expect(referrerGroup("Referral", "notchatgpt.com", "")).to.equal("Other");
+  });
+
+  it("recognises ChatGPT's utm_source when the referrer is missing", () => {
+    expect(referrerGroup("Direct", "$direct", "chatgpt.com")).to.equal("AI assistants");
+    expect(referrerGroup("Direct", null, "newsletter")).to.equal("Direct");
+  });
+
+  it("counts an assistant once however its visits were identified", () => {
+    const ai = groupReferrers([
+      ["Referral", "chatgpt.com", "chatgpt.com", 2],
+      ["Direct", "$direct", "chatgpt.com", 1],
+      ["Referral", "www.perplexity.ai", "", 1]
+    ]).find((g) => g.group === "AI assistants");
+    expect(ai).to.deep.equal({ group: "AI assistants", detail: "chatgpt.com 3, perplexity.ai", visitors: 4 });
+  });
+
   it("lists referrer domains with counts above one, keeping fixed details", () => {
     expect(groupReferrers([
-      ["Direct", "$direct", 10],
-      ["Organic Search", "www.google.com", 2],
-      ["Organic Search", "bing.com", 1]
+      ["Direct", "$direct", "", 10],
+      ["Organic Search", "www.google.com", "", 2],
+      ["Organic Search", "bing.com", "", 1]
     ])).to.deep.equal([
       { group: "Direct", detail: "no referrer", visitors: 10 },
       { group: "Internal", detail: "moving around the site", visitors: 0 },
       { group: "Search", detail: "google.com 2, bing.com", visitors: 3 },
+      { group: "AI assistants", detail: "", visitors: 0 },
       { group: "Shared links", detail: "", visitors: 0 },
       { group: "Other", detail: "", visitors: 0 }
     ]);
@@ -188,7 +213,7 @@ const ROWS = {
   landing: [["/", 260, 173], ["/posts/gigs/20250316-shihad/", 20, 20], ["/posts/gigs/20250316-shihad-wellington/", 8, 8]],
   exits: [["/gig-history/", 43]],
   transitions: [["/", "/posts/x/", 33], ["/", "/", 47], ["/contact/", "/", 3], ["/", "/apps/", 5]],
-  referrers: [["Direct", "$direct", 351]],
+  referrers: [["Direct", "$direct", "", 351]],
   returns: [[0, 374], [3, 5]],
   outbound: [["flickr.com", 3]],
   notFound: [["/contact", 3]],

@@ -1,35 +1,31 @@
 {
-  "generatedAt": "2026-12-20T16:13:52.326Z",
+  "generatedAt": "2026-12-28T02:16:19.724Z",
   "timezone": "Pacific/Auckland",
   "periodDays": 180,
-  "periodStart": "2026-06-25",
-  "periodEnd": "2026-12-21",
+  "periodStart": "2026-07-02",
+  "periodEnd": "2026-12-28",
   "totals": {
-    "pageViews": 1418,
-    "visitors": 791,
+    "pageViews": 1470,
+    "visitors": 833,
     "outboundClicks": 19,
-    "themeToggles": 40,
-    "themeTogglePeople": 7,
+    "themeToggles": 41,
+    "themeTogglePeople": 8,
     "notFoundHits": 6,
-    "botFlaggedVisits": 29,
+    "botFlaggedVisits": 12,
     "themeCountries": [
       "New Zealand",
       "Australia"
     ]
   },
   "funnel": {
-    "reported": 791,
-    "flaggedByPostHog": 29,
-    "inferredAutomated": 718,
-    "people": 44,
+    "reported": 833,
+    "flaggedByPostHog": 12,
+    "inferredAutomated": 776,
+    "people": 45,
     "viewed10Plus": 7,
     "returned5PlusDays": 5,
     "inferredMedianSeconds": 0,
     "flaggedReasons": [
-      {
-        "label": "Impossible Chrome patch version",
-        "visits": 17
-      },
       {
         "label": "Sogou",
         "visits": 11
@@ -44,32 +40,32 @@
     "compare": [
       {
         "measure": "Sessions",
-        "nzau": 190,
-        "rest": 763,
+        "nzau": 191,
+        "rest": 805,
         "format": "int"
       },
       {
         "measure": "Pages per session",
-        "nzau": 3.36,
+        "nzau": 3.38,
         "rest": 1.02,
         "format": "2dp"
       },
       {
         "measure": "Single-page sessions",
-        "nzau": 38.4,
+        "nzau": 37.7,
         "rest": 98.8,
         "format": "percent"
       },
       {
         "measure": "Median time on site",
-        "nzau": 67,
+        "nzau": 72,
         "rest": 0,
         "format": "seconds"
       },
       {
         "measure": "Average time, multi-page sessions",
-        "nzau": 813,
-        "rest": 274,
+        "nzau": 805,
+        "rest": 252,
         "format": "seconds"
       }
     ],
@@ -83,7 +79,7 @@
       "nzau": [
         21,
         5,
-        5,
+        6,
         7
       ],
       "rest": [
@@ -93,34 +89,34 @@
         0
       ]
     },
-    "humanViews": 670,
-    "heavyReaderViews": 588
+    "humanViews": 681,
+    "heavyReaderViews": 594
   },
   "countries": [
     {
       "name": "China",
-      "visitors": 202,
-      "views": 202
+      "visitors": 211,
+      "views": 211
     },
     {
       "name": "United States",
-      "visitors": 193,
-      "views": 199
-    },
-    {
-      "name": "Singapore",
-      "visitors": 100,
-      "views": 100
+      "visitors": 203,
+      "views": 209
     },
     {
       "name": "Hong Kong",
-      "visitors": 91,
-      "views": 91
+      "visitors": 105,
+      "views": 105
+    },
+    {
+      "name": "Singapore",
+      "visitors": 104,
+      "views": 106
     },
     {
       "name": "Germany",
-      "visitors": 47,
-      "views": 47
+      "visitors": 51,
+      "views": 51
     },
     {
       "name": "The Netherlands",
@@ -129,18 +125,18 @@
     },
     {
       "name": "New Zealand",
-      "visitors": 23,
-      "views": 617
+      "visitors": 24,
+      "views": 625
     },
     {
       "name": "Japan",
-      "visitors": 23,
-      "views": 23
+      "visitors": 24,
+      "views": 24
     },
     {
       "name": "South Korea",
-      "visitors": 17,
-      "views": 17
+      "visitors": 18,
+      "views": 18
     },
     {
       "name": "Australia",
@@ -178,54 +174,54 @@
       "city": "Beijing",
       "countryCode": "CN",
       "country": "China",
-      "visitors": 97
+      "visitors": 99
     },
     {
       "city": "Hong Kong",
       "countryCode": "HK",
       "country": "Hong Kong",
-      "visitors": 85
+      "visitors": 99
     },
     {
       "city": "Santa Clara",
       "countryCode": "US",
       "country": "United States",
-      "visitors": 83
-    },
-    {
-      "city": null,
-      "countryCode": "SG",
-      "country": "Singapore",
-      "visitors": 75
+      "visitors": 90
     },
     {
       "city": null,
       "countryCode": "CN",
       "country": "China",
-      "visitors": 71
+      "visitors": 79
+    },
+    {
+      "city": null,
+      "countryCode": "SG",
+      "country": "Singapore",
+      "visitors": 77
     },
     {
       "city": "Ashburn",
       "countryCode": "US",
       "country": "United States",
-      "visitors": 60
+      "visitors": 65
     },
     {
       "city": "Singapore",
       "countryCode": "SG",
       "country": "Singapore",
-      "visitors": 25
+      "visitors": 27
     },
     {
       "city": "Tokyo",
       "countryCode": "JP",
       "country": "Japan",
-      "visitors": 22
+      "visitors": 23
     },
     {
-      "city": null,
-      "countryCode": "US",
-      "country": "United States",
+      "city": "Frankfurt am Main",
+      "countryCode": "DE",
+      "country": "Germany",
       "visitors": 21
     },
     {
@@ -235,32 +231,32 @@
       "visitors": 19
     },
     {
-      "city": "Shanghai",
-      "countryCode": "CN",
-      "country": "China",
-      "visitors": 18
+      "city": null,
+      "countryCode": "US",
+      "country": "United States",
+      "visitors": 19
     }
   ],
   "devices": [
     {
       "name": "Chrome, Windows",
-      "visitors": 493,
-      "views": 516
+      "visitors": 522,
+      "views": 545
     },
     {
       "name": "Chrome, Mac",
-      "visitors": 153,
-      "views": 178
+      "visitors": 179,
+      "views": 208
     },
     {
       "name": "Mobile Safari, iOS",
-      "visitors": 55,
-      "views": 72
+      "visitors": 59,
+      "views": 76
     },
     {
       "name": "Chrome, Android",
-      "visitors": 41,
-      "views": 41
+      "visitors": 29,
+      "views": 29
     },
     {
       "name": "Chrome, Linux",
@@ -273,46 +269,46 @@
       "views": 12
     },
     {
-      "name": "Chrome, iOS",
-      "visitors": 7,
-      "views": 394
-    },
-    {
       "name": "Safari, Mac",
       "visitors": 5,
       "views": 160
+    },
+    {
+      "name": "Microsoft Edge, Windows",
+      "visitors": 4,
+      "views": 18
     }
   ],
   "windowWidths": [
     {
       "label": "<500",
-      "visitors": 71
+      "visitors": 55
     },
     {
       "label": "500–767",
-      "visitors": 2
+      "visitors": 3
     },
     {
       "label": "768–1099",
-      "visitors": 5
+      "visitors": 7
     },
     {
       "label": "1100–1499",
-      "visitors": 314
+      "visitors": 354
     },
     {
       "label": "1500+",
-      "visitors": 399
+      "visitors": 414
     }
   ],
   "languages": [
     {
       "name": "English",
-      "visitors": 475
+      "visitors": 474
     },
     {
       "name": "Chinese",
-      "visitors": 311
+      "visitors": 354
     },
     {
       "name": "Korean",
@@ -337,17 +333,6 @@
       "Other"
     ],
     "weeks": [
-      {
-        "weekOf": "2026-06-22",
-        "views": [
-          7,
-          8,
-          3,
-          0,
-          2,
-          0
-        ]
-      },
       {
         "weekOf": "2026-06-29",
         "views": [
@@ -626,10 +611,21 @@
       {
         "weekOf": "2026-12-21",
         "views": [
+          6,
+          7,
+          7,
+          28,
+          9,
+          15
+        ]
+      },
+      {
+        "weekOf": "2026-12-28",
+        "views": [
           0,
-          1,
-          1,
-          1,
+          0,
+          0,
+          3,
           0,
           0
         ]
@@ -655,7 +651,7 @@
         0,
         0,
         0,
-        2,
+        7,
         0,
         1,
         16,
@@ -671,7 +667,7 @@
         2,
         3,
         7,
-        25
+        0
       ],
       [
         27,
@@ -702,7 +698,7 @@
       [
         5,
         0,
-        0,
+        3,
         0,
         0,
         0,
@@ -738,7 +734,7 @@
         2,
         3,
         14,
-        10,
+        9,
         5,
         5,
         9,
@@ -767,7 +763,7 @@
         0,
         4,
         0,
-        5,
+        9,
         15,
         1,
         0,
@@ -835,23 +831,23 @@
     "recent90": [
       {
         "title": "Can I Touch Your Feet?",
-        "views": 35,
-        "visitors": 34
+        "views": 34,
+        "visitors": 33
       },
       {
         "title": "Last Ever Last Ever",
-        "views": 32,
-        "visitors": 32
-      },
-      {
-        "title": "Tangalooma Wrecks",
-        "views": 27,
-        "visitors": 27
+        "views": 30,
+        "visitors": 30
       },
       {
         "title": "When Grandfather Met the Queen",
-        "views": 27,
-        "visitors": 10
+        "views": 29,
+        "visitors": 12
+      },
+      {
+        "title": "Tangalooma Wrecks",
+        "views": 24,
+        "visitors": 24
       },
       {
         "title": "Beqa Lagoon Shark Dive",
@@ -860,8 +856,8 @@
       },
       {
         "title": "You're Already Not Dating Her",
-        "views": 11,
-        "visitors": 10
+        "views": 12,
+        "visitors": 11
       },
       {
         "title": "Generosity is a Customer Experience Superpower",
@@ -882,8 +878,8 @@
     "allTime": [
       {
         "title": "Last Ever Last Ever",
-        "views": 101,
-        "visitors": 61
+        "views": 102,
+        "visitors": 62
       },
       {
         "title": "How to make a Wine Cork Notice Board",
@@ -892,13 +888,13 @@
       },
       {
         "title": "Can I Touch Your Feet?",
-        "views": 67,
-        "visitors": 50
+        "views": 69,
+        "visitors": 52
       },
       {
         "title": "You're Already Not Dating Her",
-        "views": 63,
-        "visitors": 40
+        "views": 64,
+        "visitors": 41
       },
       {
         "title": "Tangalooma Wrecks",
@@ -922,62 +918,62 @@
       },
       {
         "title": "When Grandfather Met the Queen",
-        "views": 27,
-        "visitors": 10
+        "views": 29,
+        "visitors": 12
       }
     ],
     "recent90WithGigs": [
       {
         "title": "Can I Touch Your Feet?",
-        "views": 35,
-        "visitors": 34
-      },
-      {
-        "title": "Teen Jesus & the Jean Teasers @ San Fran, Wellington",
-        "views": 35,
-        "visitors": 35
+        "views": 34,
+        "visitors": 33
       },
       {
         "title": "Last Ever Last Ever",
-        "views": 32,
-        "visitors": 32
-      },
-      {
-        "title": "Shihad @ Meow Nui, Wellington",
-        "views": 31,
-        "visitors": 31
-      },
-      {
-        "title": "W.A.S.P. @ The Wiltern, Los Angeles",
         "views": 30,
-        "visitors": 15
+        "visitors": 30
       },
       {
-        "title": "Tangalooma Wrecks",
-        "views": 27,
-        "visitors": 27
+        "title": "Teen Jesus & the Jean Teasers @ San Fran, Wellington",
+        "views": 30,
+        "visitors": 30
       },
       {
         "title": "When Grandfather Met the Queen",
-        "views": 27,
-        "visitors": 10
+        "views": 29,
+        "visitors": 12
+      },
+      {
+        "title": "Shihad @ Meow Nui, Wellington",
+        "views": 28,
+        "visitors": 28
       },
       {
         "title": "Mudhoney @ Meow Nui, Wellington",
-        "views": 22,
-        "visitors": 19
+        "views": 24,
+        "visitors": 21
+      },
+      {
+        "title": "Tangalooma Wrecks",
+        "views": 24,
+        "visitors": 24
+      },
+      {
+        "title": "Beqa Lagoon Shark Dive",
+        "views": 17,
+        "visitors": 10
       },
       {
         "title": "The Night Before (Great Sounds Great) 2026",
-        "views": 18,
-        "visitors": 18
+        "views": 17,
+        "visitors": 17
       }
     ],
     "allTimeWithGigs": [
       {
         "title": "Last Ever Last Ever",
-        "views": 101,
-        "visitors": 61
+        "views": 102,
+        "visitors": 62
       },
       {
         "title": "How to make a Wine Cork Notice Board",
@@ -986,18 +982,18 @@
       },
       {
         "title": "Teen Jesus & the Jean Teasers @ San Fran, Wellington",
-        "views": 69,
-        "visitors": 50
+        "views": 70,
+        "visitors": 51
       },
       {
         "title": "Can I Touch Your Feet?",
-        "views": 67,
-        "visitors": 50
+        "views": 69,
+        "visitors": 52
       },
       {
         "title": "You're Already Not Dating Her",
-        "views": 63,
-        "visitors": 40
+        "views": 64,
+        "visitors": 41
       },
       {
         "title": "Tangalooma Wrecks",
@@ -1006,8 +1002,8 @@
       },
       {
         "title": "Shihad @ Meow Nui, Wellington",
-        "views": 55,
-        "visitors": 48
+        "views": 56,
+        "visitors": 49
       },
       {
         "title": "Cognitive Reframing",
@@ -1024,28 +1020,23 @@
   "landing": [
     {
       "page": "Home",
-      "sessions": 263,
-      "singlePage": 184
+      "sessions": 262,
+      "singlePage": 180
     },
     {
       "page": "Gigs index",
-      "sessions": 154,
-      "singlePage": 148
+      "sessions": 183,
+      "singlePage": 177
     },
     {
       "page": "Gig History app",
-      "sessions": 53,
-      "singlePage": 39
-    },
-    {
-      "page": "Gig: Teen Jesus & the Jean Teasers @ San Fran, Wellington",
-      "sessions": 46,
-      "singlePage": 45
+      "sessions": 55,
+      "singlePage": 41
     },
     {
       "page": "Can I Touch Your Feet?",
-      "sessions": 45,
-      "singlePage": 44
+      "sessions": 47,
+      "singlePage": 46
     },
     {
       "page": "Last Ever Last Ever",
@@ -1053,9 +1044,14 @@
       "singlePage": 43
     },
     {
+      "page": "Gig: Teen Jesus & the Jean Teasers @ San Fran, Wellington",
+      "sessions": 44,
+      "singlePage": 43
+    },
+    {
       "page": "Gig: Shihad @ Meow Nui, Wellington",
-      "sessions": 42,
-      "singlePage": 42
+      "sessions": 43,
+      "singlePage": 43
     },
     {
       "page": "Tangalooma Wrecks",
@@ -1064,19 +1060,19 @@
     },
     {
       "page": "Gig: W.A.S.P. @ The Wiltern, Los Angeles",
-      "sessions": 19,
-      "singlePage": 14
+      "sessions": 20,
+      "singlePage": 15
     },
     {
       "page": "Gig: Mudhoney @ Meow Nui, Wellington",
-      "sessions": 18,
-      "singlePage": 18
+      "sessions": 20,
+      "singlePage": 20
     }
   ],
   "exits": [
     {
       "page": "Gig History app",
-      "sessions": 46
+      "sessions": 48
     },
     {
       "page": "Home",
@@ -1111,7 +1107,7 @@
       "sessions": 3
     },
     {
-      "page": "You're Already Not Dating Her",
+      "page": "Apps index",
       "sessions": 2
     }
   ],
@@ -1127,9 +1123,9 @@
       [
         19,
         32,
-        26,
-        12,
-        56
+        27,
+        13,
+        57
       ],
       [
         21,
@@ -1139,7 +1135,7 @@
         10
       ],
       [
-        9,
+        10,
         9,
         16,
         11,
@@ -1150,14 +1146,14 @@
         5,
         21,
         1,
-        4
+        5
       ],
       [
         28,
         9,
         8,
         4,
-        66
+        68
       ]
     ]
   },
@@ -1165,17 +1161,22 @@
     {
       "group": "Direct",
       "detail": "no referrer",
-      "visitors": 726
+      "visitors": 766
     },
     {
       "group": "Internal",
       "detail": "moving around the site",
-      "visitors": 42
+      "visitors": 43
     },
     {
       "group": "Search",
       "detail": "google.com 11, bing.com, duckduckgo.com, search.yahoo.co.jp",
       "visitors": 14
+    },
+    {
+      "group": "AI assistants",
+      "detail": "",
+      "visitors": 0
     },
     {
       "group": "Shared links",
@@ -1184,14 +1185,14 @@
     },
     {
       "group": "Other",
-      "detail": "teams.public.onecdn.static.microsoft 3, mailchi.mp, aocr.org, serpcraft.online, webdig.asia",
-      "visitors": 7
+      "detail": "teams.public.onecdn.static.microsoft 3, github.com, mailchi.mp, aocr.org, serpcraft.online, webdig.asia",
+      "visitors": 8
     }
   ],
   "returns": [
     {
       "label": "1 day",
-      "visitors": 781
+      "visitors": 823
     },
     {
       "label": "2 days",

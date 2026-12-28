@@ -2158,6 +2158,7 @@ html.js .slideshow-next {
 .site-stats .ss-f-noise { fill: var(--color-noise); }
 .site-stats .ss-f-noise-soft { fill: var(--color-noise); fill-opacity: 0.6; }
 .site-stats .ss-f-noise-faint { fill: var(--color-noise-faint); }
+.site-stats .ss-f-ai { fill: var(--color-cat-opera); }
 .site-stats .ss-f-empty { fill: var(--color-empty); }
 .site-stats .ss-f-music { fill: var(--color-cat-music); }
 .site-stats .ss-f-orchestra { fill: var(--color-cat-orchestra); }
@@ -2238,6 +2239,7 @@ html.js .slideshow-next {
 .site-stats .ss-k-real { background: var(--color-accent); }
 .site-stats .ss-k-real-mid { background: var(--color-accent-mid); }
 .site-stats .ss-k-real-low { background: var(--color-accent-low); }
+.site-stats .ss-k-ai { background: var(--color-cat-opera); }
 .site-stats .ss-k-noise { background: var(--color-noise); }
 .site-stats .ss-k-noise-faint { background: var(--color-noise-faint); }
 .site-stats .ss-key-ring.ss-k-noise,
