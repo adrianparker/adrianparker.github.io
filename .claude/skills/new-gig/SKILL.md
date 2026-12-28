@@ -202,7 +202,7 @@ Open it **ready for review**, never as a draft (`--draft`) — Adrian has asked 
 
 Once the PR is open, run `npm run test:visual`. A new gig post routinely changes exactly four baselines: `gig-index` and `gighistory-app`, each at desktop and mobile (the gig list gains an entry, the tracker row gains a "Read the review" link).
 
-- **Only those four fail** → regenerate them straight away, without asking. Follow the `update-baselines` skill, but keep just those four: after copying actuals over, `git checkout --` any other baseline it touched (passing tests also get rewritten). Commit them separately (`Update visual baselines for <Artist> gig post`), push to the branch, and re-run `npm run test:visual` to confirm it's green.
+- **Only those four fail** → regenerate them straight away, without asking. Follow the `update-baselines` skill, copying only those four. Baselines are gitignored, so there is nothing to commit or push. Re-run `npm run test:visual` to confirm it's green, and note the refresh in the PR description.
 - **Any other test fails**, or one of the four fails for a reason that doesn't fit a new gig post → stop, tell Adrian which tests failed, and wait for instruction. Do not regenerate.
 - Everything passes → nothing to do.
 

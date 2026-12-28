@@ -2,7 +2,7 @@
  * Visual regression tests.
  *
  * Screenshots every page in config.testPages at every viewport and compares
- * against the committed baseline in tests/screenshots/.
+ * against the local, gitignored baseline in tests/screenshots/.
  *
  * Data-driven on purpose: adding a page means adding one line to
  * config.testPages, not copying a 60-line describe block. The previous
@@ -70,8 +70,7 @@ describe('Visual Regression Tests - Responsive Design', function () {
           expect(
             fs.existsSync(baselinePath),
             `No baseline for ${label}. Expected ${baselinePath}. If this page ` +
-              `is new, generate baselines (see the update-baselines skill) and ` +
-              `commit them.`
+              `is new, generate its baselines (see the update-baselines skill).`
           ).to.be.true;
 
           const result = compareScreenshots(baselinePath, actualPath, diffPath);
