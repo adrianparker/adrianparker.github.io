@@ -984,7 +984,8 @@ describe('Smoke Tests - Site Stats', function () {
     const scripts = ($) => $('script').map((_, el) => $(el).attr('src') || $(el).html()).get();
     const own = new Set(scripts(load('ExifCmdLine', 'index.html')));
     for (const script of scripts(load(...SITE_STATS))) {
-      expect(own.has(script), `unexpected script: ${script.slice(0, 80)}`).to.be.true;
+      const isJsonLd = script.startsWith('{"@context"'); // data, never run (#253)
+      expect(isJsonLd || own.has(script), `unexpected script: ${script.slice(0, 80)}`).to.be.true;
     }
   });
 
@@ -1064,6 +1065,62 @@ describe('Smoke Tests - Social and search head metadata (#252)', function () {
 
   it('should spell Wellington correctly on the Shihad gig', function () {
     expect(named(load(...PAGES.gig), 'description')).to.contain('Meow Nui, Wellington,');
+  });
+});
+
+describe('Smoke Tests - Structured data (#253)', function () {
+  this.timeout(30000);
+
+  // Every node on a page, whether in an @graph or a script of its own.
+  const nodesOf = ($) => $('script[type="application/ld+json"]').map((_, el) => JSON.parse($(el).text())).get()
+    .flatMap((block) => block['@graph'] ?? [block]);
+  const find = ($, type) => nodesOf($).find((n) => n['@type'] === type);
+  const built = (...dir) => fs.readdirSync(sitePath(...dir), { withFileTypes: true })
+    .filter((e) => e.isDirectory() && fs.existsSync(sitePath(...dir, e.name, 'index.html')))
+    .map((e) => load(...dir, e.name, 'index.html'))
+    .filter(($) => $('meta[http-equiv="refresh"]').length === 0);
+
+  it('should parse on every built page', function () {
+    const pages = fs.readdirSync(SITE, { recursive: true }).filter((f) => f.endsWith('.html'));
+    for (const file of pages) {
+      expect(() => nodesOf(load(file)), file).to.not.throw();
+    }
+  });
+
+  it('should describe every post in full', function () {
+    const posts = built('posts').filter(($) => $('meta[property="og:type"]').attr('content') === 'article');
+    expect(posts.length).to.be.greaterThan(5);
+    for (const $ of posts) {
+      const n = find($, 'BlogPosting');
+      const title = $('title').text();
+      for (const key of ['headline', 'description', 'datePublished', 'dateModified', 'author', 'image', 'wordCount']) {
+        expect(n?.[key], `${title}: ${key}`).to.be.ok;
+      }
+      expect(n.mainEntityOfPage).to.equal($('link[rel="canonical"]').attr('href'));
+      expect(find($, 'BreadcrumbList'), title).to.exist;
+    }
+  });
+
+  it('should describe every gig review and its event in full', function () {
+    const gigs = built('posts', 'gigs');
+    expect(gigs.length).to.be.greaterThan(20);
+    for (const $ of gigs) {
+      const n = find($, 'Review');
+      const title = $('title').text();
+      for (const key of ['reviewBody', 'datePublished', 'author']) expect(n?.[key], `${title}: ${key}`).to.be.ok;
+      expect(n.itemReviewed.performer.length, `${title}: performers`).to.be.greaterThan(0);
+      for (const venue of [n.itemReviewed.location].flat()) {
+        expect(venue.name && venue.address.addressLocality && venue.address.addressCountry, `${title}: venue`).to.be.ok;
+      }
+    }
+  });
+
+  it('should describe the site, the apps and the Gig History dataset', function () {
+    expect(find(load('index.html'), 'WebSite')).to.exist;
+    for (const app of ['Gig-History', 'Site-Stats']) {
+      expect(find(load(app, 'index.html'), 'WebApplication'), app).to.exist;
+    }
+    expect(find(load('Gig-History', 'index.html'), 'Dataset')).to.exist;
   });
 });
 

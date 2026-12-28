@@ -134,3 +134,14 @@
 <meta name="generator" content="{{ eleventy.generator }}">
 <meta name="description" content="{{ description }}">
 <meta name="author" content="Adrian Parker">
+{#- schema.org data for the home page, posts, gigs and apps (#253), from
+    lib/structured-data.mjs. The Person node itself is on the About page. -#}
+{%- set schema = {
+  url: page.url, tags: tags, title: title, description: description, summary: summary,
+  date: date, dateModified: dateModified, imageUrl: socialImage.url, markdown: page.rawInput,
+  headlineArtist: headlineArtist, supportArtists: supportArtists, venue: venue, city: city, country: country,
+  dataset: dataset
+} | structuredData %}
+{%- if schema %}
+<script type="application/ld+json">{{ schema | jsonLd | safe }}</script>
+{%- endif %}
