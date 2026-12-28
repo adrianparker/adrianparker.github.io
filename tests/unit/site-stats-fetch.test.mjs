@@ -173,11 +173,21 @@ describe("site-stats-fetch — shaping helpers", () => {
 describe("site-stats-fetch — queries", () => {
   const period = periodFor(NOW);
 
-  it("bounds every query by the production host and excludes internal traffic", () => {
+  it("bounds every query by the production host", () => {
     for (const [name, query] of Object.entries(QUERIES)) {
       const sql = query.sql(period);
       expect(sql, name).to.include(`properties.$host = '${SITE_HOST}'`);
-      expect(sql, name).to.include("coalesce(properties.internal_user, false) != true");
+    }
+  });
+
+  it("leaves out every visitor who has ever been tagged internal, whatever the query's window", () => {
+    for (const [name, query] of Object.entries(QUERIES)) {
+      const sql = query.sql(period).replace(/\s+/g, " ");
+      expect(sql, name).to.include(
+        "person_id NOT IN ( SELECT person_id FROM events " +
+        `WHERE timestamp >= toDateTime('${ALL_TIME_START} 00:00:00', 'Pacific/Auckland') ` +
+        "AND properties.internal_user = true )"
+      );
     }
   });
 
