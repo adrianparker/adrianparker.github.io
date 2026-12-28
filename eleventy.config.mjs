@@ -10,6 +10,7 @@ import { injectCspHashes } from "./lib/csp-hash.mjs";
 import { parseSetlistIds, anyVisibleChip } from "./lib/setlist-ids.mjs";
 import { siteStatsView } from "./lib/site-stats.mjs";
 import { isArticle, metaDescription, ogImage, duplicateHeadValues } from "./lib/head-meta.mjs";
+import { structuredData, jsonLd } from "./lib/structured-data.mjs";
 import { buildHubs, hubFor } from "./lib/hubs.mjs";
 import { parseGigHistory } from "./lib/gig-history.mjs";
 
@@ -129,6 +130,9 @@ export default function (eleventyConfig) {
     defaultImage: "/img/Adrian-170x158.jpeg",
     defaultAlt: "Adrian Parker"
   }));
+
+  eleventyConfig.addFilter("structuredData", (page) => structuredData(page, site));
+  eleventyConfig.addFilter("jsonLd", jsonLd);
 
   /*
     A warning, not a failure (#252): two pages sharing a <title> or meta
