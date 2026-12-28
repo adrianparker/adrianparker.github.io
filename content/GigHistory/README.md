@@ -159,7 +159,11 @@ single-file app with no bundler to import lib code with at runtime.
 1. parses `gig-history.md` via `lib/gig-history.mjs`, resolves each gig's
    coordinates against `Locations.md` via `lib/locations.mjs`, and splices
    the result into `gig-history.html`'s `let GIGS = [...]` line
-2. hands the result, plus `gig-history.css`, to `lib/embed-app.mjs`, which:
+2. fills the empty `#tbody` and `#subtitle` with every gig as plain HTML, so
+   the list is there without JavaScript (`renderGigRows` in
+   `lib/gig-history.mjs`). The app's own script replaces both on load. Keep
+   those two elements empty in the source: the build fails if either moves
+3. hands the result, plus `gig-history.css`, to `lib/embed-app.mjs`, which:
    1. takes the contents of `<body>` and throws the `<head>` away
    2. moves the reload controls into a hidden container (see below)
    3. gives every `<button>` an explicit `type="button"`, which the site's

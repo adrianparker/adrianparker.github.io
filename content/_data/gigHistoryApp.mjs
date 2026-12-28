@@ -18,7 +18,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 import { buildAppEmbed } from "../../lib/embed-app.mjs";
-import { parseGigHistory } from "../../lib/gig-history.mjs";
+import { parseGigHistory, renderGigRows, gigSummary } from "../../lib/gig-history.mjs";
 import { parseLocations, findLocation } from "../../lib/locations.mjs";
 import { parseGigReviews, findReviewUrl } from "../../lib/gig-reviews.mjs";
 import { parseSetlistSongs } from "../../lib/setlist-songs.mjs";
@@ -28,6 +28,9 @@ const GIGS_POSTS_DIR = path.join(import.meta.dirname, "..", "posts", "gigs");
 const SCOPE = ".gig-history-app";
 const GIGS_ASSIGNMENT = /let GIGS = \[.*\];/;
 const SETLIST_SONGS_ASSIGNMENT = /let SETLIST_SONGS = \[.*\];/;
+// Empty in the app's source and filled by its script; prefilled here (#255).
+const EMPTY_ROWS = '<tbody id="tbody"></tbody>';
+const EMPTY_SUBTITLE = '<div class="subtitle" id="subtitle"></div>';
 
 /*
   The reload controls re-read gig-history.md off disk, which is how the app
@@ -136,6 +139,12 @@ function withReviewUrls (gigs, reviews) {
   return gigs.map((gig) => ({ ...gig, reviewUrl: findReviewUrl(reviews, gig.date) }));
 }
 
+/** Fills one of the app's empty elements, failing the build if it has moved. */
+function prefill (html, empty, content) {
+  if (!html.includes(empty)) throw new Error(`gig-history.html no longer contains ${empty}`);
+  return html.replace(empty, () => empty.replace("></", () => `>${content}</`));
+}
+
 export default function () {
   const locations = parseLocations(fs.readFileSync(path.join(APP_DIR, "Locations.md"), "utf8"));
   const reviewFiles = fs.readdirSync(GIGS_POSTS_DIR)
@@ -153,9 +162,10 @@ export default function () {
     fs.readFileSync(path.join(APP_DIR, "setlist-songs.md"), "utf8")
   );
 
-  const html = fs.readFileSync(path.join(APP_DIR, "gig-history.html"), "utf8")
+  const source = fs.readFileSync(path.join(APP_DIR, "gig-history.html"), "utf8")
     .replace(GIGS_ASSIGNMENT, `let GIGS = ${JSON.stringify(gigs)};`)
     .replace(SETLIST_SONGS_ASSIGNMENT, `let SETLIST_SONGS = ${JSON.stringify(setlistSongs)};`);
+  const html = prefill(prefill(source, EMPTY_ROWS, renderGigRows(gigs)), EMPTY_SUBTITLE, gigSummary(gigs));
 
   const embed = buildAppEmbed({
     html,

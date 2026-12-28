@@ -275,8 +275,9 @@ html, label, button, input, select, textarea, .pure-g [class *="pure-u"] {
 }
 
 .sidebar {
-  /* Last in the source, after the content (#254), but first on screen:
-     left of it on desktop, above it on a phone. */
+  /* On content pages this is last in the source, after the content (#254),
+     but first on screen: left of it on desktop, above it on a phone. App
+     pages have it first in the source too (see app-layout.njk). */
   order: -1;
   position: sticky;
 

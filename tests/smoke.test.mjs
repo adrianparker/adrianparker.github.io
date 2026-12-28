@@ -571,6 +571,16 @@ describe('Smoke Tests - Apps', function () {
     expect(script, 'gig data inlined').to.match(/GIGS\s*=\s*\[\s*\{/);
   });
 
+  it('should render every gig as a table row in static HTML', function () {
+    const $ = load('Gig-History', 'index.html');
+    const rows = $('#tbody tr');
+    const source = fs.readFileSync('content/GigHistory/gig-history.md', 'utf8');
+    expect(rows.length).to.equal(source.match(/^\| \d{4}-\d{2}-\d{2} \|/gm).length);
+    expect(rows.first().find('time[datetime]').length).to.equal(1);
+    expect($('#subtitle').text()).to.match(/^\d+ gigs from \d{4}-\d{2}-\d{2} to \d{4}-\d{2}-\d{2}$/);
+    expect($('#tbody a[href^="/posts/gigs/"]').length, 'review links').to.be.greaterThan(0);
+  });
+
   it('should not publish the Gig History sources as pages of their own', function () {
     // Eleventy treats a stray .html or .md file as a template, which would put
     // orphaned, unstyled pages at their own URLs — see #45.
@@ -1115,10 +1125,19 @@ describe('Smoke Tests - Template semantics (#254)', function () {
     return out;
   };
 
-  it('should put <main> before the sidebar nav in source order', function () {
-    for (const parts of [['posts', 'Last-Ever-Last-Ever', 'index.html'], ['index.html'], ['Gig-History', 'index.html']]) {
+  it('should put <main> before the sidebar nav in source order on content pages', function () {
+    for (const parts of [['posts', 'Last-Ever-Last-Ever', 'index.html'], ['index.html']]) {
       const html = read(...parts);
       expect(html.indexOf('<main id="main">'), parts.join('/')).to.be.lessThan(html.indexOf('id="sidebar"'));
+    }
+  });
+
+  // App pages are big enough to be painted part-loaded. With the sidebar after
+  // the app, the app showed at full width and then jumped aside for it (#255).
+  it('should put the sidebar nav before <main> on app pages', function () {
+    for (const app of ['Gig-History', 'Site-Stats']) {
+      const html = read(app, 'index.html');
+      expect(html.indexOf('id="sidebar"'), app).to.be.within(0, html.indexOf('<main id="main">'));
     }
   });
 
