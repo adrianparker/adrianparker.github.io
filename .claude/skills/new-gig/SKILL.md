@@ -184,7 +184,7 @@ npm run build
 npm test
 ```
 
-`npm test` checks the search basics on every page: one H1, unique title and description, unique alt text, valid structured data, and a place in the sitemap. A new gig also changes the home page, the gigs index and the sidebar, so visual differences there are expected: report them, and refresh baselines only if Adrian says so (`update-baselines` skill).
+`npm test` checks the search basics on every page: one H1, unique title and description, unique alt text, valid structured data, and a place in the sitemap. For visual differences, follow "Visual baselines" in step 8.
 
 Check `_site/posts/gigs/<stem>/index.html` — confirm the metadata card renders, that a "Setlist" chip appears next to any performer with an id, and that the slideshow appears (one `figure.slideshow-slide` per photo) if photos were set. An unknown set name fails the build. Then confirm it shows on `_site/gigs/index.html` and the home page.
 
