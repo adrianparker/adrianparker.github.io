@@ -122,13 +122,17 @@
   same-origin (see eleventy.config.mjs), so script-src/style-src need no
   change for them; only the tile images are genuinely third-party.
 
+  img-src includes blob: for the EXIF Viewer, which previews the chosen photo
+  from an object URL (#291). A blob: URL can only be made by script already
+  running on this origin, so it opens the page to nothing new.
+
   site.mediaUrl is the CloudFront host in front of the S3 bucket that holds
   published photos (img-src) and the video/audio files (media-src). Its value
   lives in _data/site.json so the shortcodes and this policy cannot drift.
   With photos and video there, nothing on the site loads from Flickr any
   more, so there is no frame-src: it falls back to default-src 'self'.
 #}
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://*.posthog.com https://*.i.posthog.com; style-src 'self' 'unsafe-inline'; img-src 'self' {{ site.mediaUrl }} https://www.setlist.fm https://*.tile.openstreetmap.org; font-src 'self'; connect-src 'self' https://*.posthog.com https://*.i.posthog.com; media-src 'self' {{ site.mediaUrl }}; form-action 'self' https://adrianparker.us6.list-manage.com; object-src 'none'; base-uri 'self';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://*.posthog.com https://*.i.posthog.com; style-src 'self' 'unsafe-inline'; img-src 'self' blob: {{ site.mediaUrl }} https://www.setlist.fm https://*.tile.openstreetmap.org; font-src 'self'; connect-src 'self' https://*.posthog.com https://*.i.posthog.com; media-src 'self' {{ site.mediaUrl }}; form-action 'self' https://adrianparker.us6.list-manage.com; object-src 'none'; base-uri 'self';">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="generator" content="{{ eleventy.generator }}">
