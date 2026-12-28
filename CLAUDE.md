@@ -186,7 +186,7 @@ Mocha + Chai, with Playwright + pixelmatch for visual regression.
 
 See `TESTING.md` for detail, and the `update-baselines` skill for the baseline refresh procedure.
 
-**On baselines:** a visual diff after a deliberate CSS change is expected. Regenerate baselines in a **separate commit** from the change itself so the diff stays reviewable. A visual diff after a change that should have been invisible (a dependency upgrade, a refactor) is a regression — investigate, do not paper over it by regenerating.
+**On baselines:** a visual diff after a deliberate CSS change is expected. Baselines are local and gitignored: list any you refreshed in the PR description. A visual diff after a change that should have been invisible (a dependency upgrade, a refactor) is a regression — investigate, do not paper over it by regenerating.
 
 ---
 
