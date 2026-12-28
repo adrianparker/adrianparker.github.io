@@ -560,6 +560,16 @@ describe('Smoke Tests - Apps', function () {
     expect(script, 'gig data inlined').to.match(/GIGS\s*=\s*\[\s*\{/);
   });
 
+  it('should render every gig as a table row in static HTML', function () {
+    const $ = load('Gig-History', 'index.html');
+    const rows = $('#tbody tr');
+    const source = fs.readFileSync('content/GigHistory/gig-history.md', 'utf8');
+    expect(rows.length).to.equal(source.match(/^\| \d{4}-\d{2}-\d{2} \|/gm).length);
+    expect(rows.first().find('time[datetime]').length).to.equal(1);
+    expect($('#subtitle').text()).to.match(/^\d+ gigs from \d{4}-\d{2}-\d{2} to \d{4}-\d{2}-\d{2}$/);
+    expect($('#tbody a[href^="/posts/gigs/"]').length, 'review links').to.be.greaterThan(0);
+  });
+
   it('should not publish the Gig History sources as pages of their own', function () {
     // Eleventy treats a stray .html or .md file as a template, which would put
     // orphaned, unstyled pages at their own URLs — see #45.

@@ -1,5 +1,5 @@
 import { expect } from "chai";
-import { parseGigHistory } from "../../lib/gig-history.mjs";
+import { parseGigHistory, renderGigRows, gigSummary } from "../../lib/gig-history.mjs";
 
 const TABLE = [
   "# Adrian's Gig History",
@@ -55,5 +55,27 @@ describe("gig-history — parseGigHistory", () => {
 
   it("returns an empty array for an empty file", () => {
     expect(parseGigHistory("")).to.deep.equal([]);
+  });
+});
+
+describe("gig-history — renderGigRows and gigSummary", () => {
+  const gig = (over) => ({ date: "2026-01-01", performer: "A", category: "Music", city: "Wellington", country: "New Zealand", venue: "Meow", show: "", ...over });
+
+  it("renders one row per gig, newest first, with a machine-readable date", () => {
+    const html = renderGigRows([gig({ performer: "Older" }), gig({ date: "2026-02-02", performer: "Newer" })]);
+    expect(html.match(/<tr>/g)).to.have.lengthOf(2);
+    expect(html.indexOf("Newer")).to.be.lessThan(html.indexOf("Older"));
+    expect(html).to.contain('<time datetime="2026-02-02">2026-02-02</time>');
+  });
+
+  it("escapes text, unescapes commas in names, and links a review only when there is one", () => {
+    const html = renderGigRows([gig({ performer: "Yeah\\, Yeah, Simon & Co", show: "<b>", reviewUrl: "/posts/gigs/x/" })]);
+    expect(html).to.contain('<td>Yeah, Yeah, Simon &amp; Co <a href="/posts/gigs/x/">Read the review</a></td>');
+    expect(html).to.contain("<td>&lt;b&gt;</td>");
+    expect(renderGigRows([gig()])).to.not.contain("<a ");
+  });
+
+  it("summarises the count and date range", () => {
+    expect(gigSummary([gig(), gig({ date: "1986-03-04" })])).to.equal("2 gigs from 1986-03-04 to 2026-01-01");
   });
 });
