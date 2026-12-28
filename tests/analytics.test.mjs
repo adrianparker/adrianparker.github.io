@@ -80,7 +80,7 @@ describe('Analytics', function () {
     });
 
     it('loads exactly one analytics snippet per page', async function () {
-      for (const path of ['/index.html', '/ExifCmdLine/index.html']) {
+      for (const path of ['/index.html', '/exif-viewer/index.html']) {
         const context = await newContext();
         const page = await context.newPage();
         await page.goto(BASE + path, { waitUntil: 'domcontentloaded' });
@@ -227,7 +227,7 @@ describe('Analytics', function () {
     it('wires the EXIF Viewer without touching its bundle', async function () {
       const context = await newContext();
       const page = await context.newPage();
-      await page.goto(`${BASE}/ExifCmdLine/index.html`, { waitUntil: 'networkidle' });
+      await page.goto(`${BASE}/exif-viewer/index.html`, { waitUntil: 'networkidle' });
 
       const wired = await page.evaluate(() => ({
         input: !!document.getElementById('file-input'),
@@ -243,7 +243,7 @@ describe('Analytics', function () {
       // deliberately carries only type and rounded size.
       const context = await newContext();
       const page = await context.newPage();
-      await page.goto(`${BASE}/ExifCmdLine/index.html`, { waitUntil: 'domcontentloaded' });
+      await page.goto(`${BASE}/exif-viewer/index.html`, { waitUntil: 'domcontentloaded' });
 
       const source = await page.evaluate(() =>
         [...document.querySelectorAll('script')].map((s) => s.textContent || '').join('\n')

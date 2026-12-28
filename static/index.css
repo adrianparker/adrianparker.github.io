@@ -804,7 +804,7 @@ h2 {
   margin-top: 0.25em;
 }
 
-p, label, th, td, section>a, .blog-post>ul {
+p, label, th, td, section>a, .blog-post>ul, .app-copy>ul {
   font-size: 1.2em;
   line-height: 1.5em;
 }
@@ -821,7 +821,7 @@ li>a:visited {
   color: var(--color-text);
 }
 
-p, td, .blog-post>ul {
+p, td, .blog-post>ul, .app-copy>ul {
   color: var(--color-text);
 }
 
@@ -1503,6 +1503,12 @@ html.js .app-nav .theme-toggle-icon {
    it, and doubling up pushed its controls past the viewport. */
 .app-page .site-footer {
   padding: 0 4% 3em 4%;
+}
+
+/* Explanatory copy below an app, held to a readable line length. */
+.app-page .app-copy {
+  max-width: 640px;
+  margin-top: 48px;
 }
 
 /* Gig post metadata card */
