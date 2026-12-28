@@ -3,10 +3,11 @@ layout: app-layout.njk
 eleventyComputed:
   appStylesheet: "{{ exifAssets.stylesheet }}"
   appScript: "{{ exifAssets.script }}"
+permalink: /exif-viewer/index.html
 title: EXIF Viewer
 navtitle: EXIF Viewer
 summary: 'Inspect the metadata inside a photo — camera, lens, exposure, timestamps and location.'
-metadesc: Browser-only image metadata inspector. Your file never leaves your computer.
+metadesc: 'See the camera, lens, exposure, timestamps and GPS location stored inside a photo. It all runs in your browser, so your photo is never uploaded.'
 date: 2026-05-06
 tags: ['app']
 ---
@@ -67,6 +68,31 @@ tags: ['app']
     </div>
   </section>
 </div>
+
+<section class="app-copy">
+  <h2>What is EXIF data?</h2>
+  <p>Most cameras and phones tuck extra information inside every photo they take, called EXIF data. This tool lists whatever it finds, which might include:</p>
+  <ul>
+    <li><strong>Camera and lens:</strong> make, model and serial numbers</li>
+    <li><strong>Exposure:</strong> shutter speed, aperture, ISO and focal length</li>
+    <li><strong>Timestamps:</strong> when the photo was taken, and when it was last edited</li>
+    <li><strong>Location:</strong> GPS coordinates, if the device recorded them</li>
+  </ul>
+  <p>What you get varies from photo to photo. Social media, email and messaging apps often strip EXIF data out, so a photo that has been through one of those may have nothing left to show. Use the original file if you can.</p>
+
+  <h2>Common questions</h2>
+  <h3>Does my photo get uploaded?</h3>
+  <p>No. Your browser reads the file on your own device, and the photo and its EXIF data stay there. Like the rest of this site, the page records anonymous usage: in this case that a file was opened, its type and its rough size, but not its name or contents.</p>
+
+  <h3>How do I see where a photo was taken?</h3>
+  <p>Choose the photo, then type GPS in the filter box. If the device saved a location, you'll see the latitude and longitude, which you can paste into any map. If nothing appears, the photo has no location stored.</p>
+
+  <h3>What does the timezone adjustment do?</h3>
+  <p>Cameras often record the time without saying which timezone it was in, which is a nuisance if you flew somewhere and forgot to change the clock. Choose your photo first, then pick a timezone, and each date is shown as recorded, in UTC, and in the timezone you picked. This works best if the camera's clock matched your device's timezone.</p>
+
+  <h3>Does it change my photo?</h3>
+  <p>No. It only reads the file. The converted times are just for you to look at.</p>
+</section>
 </div>
 
 {#

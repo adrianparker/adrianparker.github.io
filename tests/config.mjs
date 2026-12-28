@@ -38,7 +38,7 @@ export default {
     'video-post': '/posts/Last-Ever-Last-Ever/index.html',
     'gig-post': '/posts/gigs/20090218-Datsuns-Underworld-London/index.html',
     'gig-index': '/gigs/index.html',
-    'exif-app': '/ExifCmdLine/index.html',
+    'exif-app': '/exif-viewer/index.html',
     // The bundle-less app page. Its .app-shell/.app-panel styling lives only
     // in static/index.css, so this is the only test that exercises it.
     'gighistory-app': '/Gig-History/index.html',

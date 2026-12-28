@@ -33,7 +33,7 @@ describe('EXIF Viewer photo preview', function () {
     const context = await browser.newContext();
     await context.route(/^https?:\/\/(?!localhost)/, (route) => route.abort());
     const page = await context.newPage();
-    await page.goto(`${BASE}/ExifCmdLine/index.html`, { waitUntil: 'load' });
+    await page.goto(`${BASE}/exif-viewer/index.html`, { waitUntil: 'load' });
 
     await page.setInputFiles('#file-input', 'static/img/Adrian-low.jpg');
     await page.waitForFunction(() => /^Rendered \d+ EXIF rows/.test(document.getElementById('status').textContent));

@@ -24,7 +24,7 @@ const QUERY_URL = "https://eu.posthog.com/api/projects/2097/query/";
 /*
   Every page the stats can name, so a path is shown as its title and sorted
   into the right section without a hand-kept list. A redirect stub (a
-  renamed gig) carries redirectTo, so its old URL counts towards the new one.
+  renamed gig or app) carries redirectTo, so its old URL counts towards the new one.
 */
 function sitePages() {
   const fromDir = (dir, urlPrefix, kind) => fs.readdirSync(path.join(CONTENT, dir))
@@ -44,6 +44,13 @@ function sitePages() {
       kind: "app"
     }));
 
+  // Old addresses of renamed apps, such as /ExifCmdLine/.
+  const appRedirects = fs.globSync("*/*-redirect.njk", { cwd: CONTENT })
+    .map((file) => matter.read(path.join(CONTENT, file)).data)
+    .map(({ permalink, title, redirectTo }) => ({
+      path: permalink.replace(/index\.html$/, ""), title, kind: "app", redirectTo
+    }));
+
   return [
     { path: "/", title: "Home", kind: "home" },
     { path: "/posts/", title: "Posts index", kind: "index" },
@@ -51,7 +58,8 @@ function sitePages() {
     { path: "/apps/", title: "Apps index", kind: "index" },
     ...fromDir("posts", "/posts/", "post"),
     ...fromDir(path.join("posts", "gigs"), "/posts/gigs/", "gig"),
-    ...apps
+    ...apps,
+    ...appRedirects
   ];
 }
 

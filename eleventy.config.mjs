@@ -57,7 +57,7 @@ export default function (eleventyConfig) {
   });
 
   /*
-    The EXIF Viewer (/ExifCmdLine/) is a separate project — see
+    The EXIF Viewer (/exif-viewer/) is a separate project — see
     github.com/adrianparker/ExifCmdLine. Its web bundle is a pinned npm
     dependency (see package.json); installing it builds web/dist via that
     repo's own `prepare` script, so this just copies the result out.

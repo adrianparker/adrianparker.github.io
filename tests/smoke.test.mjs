@@ -403,7 +403,7 @@ describe('Smoke Tests - Structure and accessibility', function () {
   });
 
   it('should give app pages a way back into the site', function () {
-    const $ = load('ExifCmdLine', 'index.html');
+    const $ = load('exif-viewer', 'index.html');
 
     // Desktop: the site sidebar. Mobile: the app bar and its sheet.
     [['sidebar', '.sidebar a'], ['mobile app nav', '.app-nav-bar a, .app-nav a']].forEach(([label, sel]) => {
@@ -454,7 +454,7 @@ describe('Smoke Tests - Structure and accessibility', function () {
 
   it('should load analytics exactly once per page', function () {
     // It used to be duplicated verbatim in the app layout.
-    [['index.html'], ['ExifCmdLine', 'index.html']].forEach((p) => {
+    [['index.html'], ['exif-viewer', 'index.html']].forEach((p) => {
       const $ = load(...p);
       const snippets = $('script').filter((_, s) => /posthog\.init/.test($(s).html() || ''));
       expect(snippets.length, `${p.join('/')}: one analytics snippet`).to.equal(1);
@@ -544,16 +544,16 @@ describe('Smoke Tests - Apps', function () {
     });
   });
 
-  it('should list the EXIF Viewer at its original URL', function () {
+  it('should list the EXIF Viewer at its own URL', function () {
     const $ = load('apps', 'index.html');
-    const link = $('.posts section a').filter((_, a) => $(a).attr('href') === '/ExifCmdLine/');
+    const link = $('.posts section a').filter((_, a) => $(a).attr('href') === '/exif-viewer/');
     expect(link.length, 'EXIF Viewer link').to.be.greaterThan(0);
     // The URL predates the collection; moving it would break inbound links.
-    expect(fs.existsSync(sitePath('ExifCmdLine', 'index.html'))).to.be.true;
+    expect(fs.existsSync(sitePath('exif-viewer', 'index.html'))).to.be.true;
   });
 
   it('should allow the EXIF Viewer to preview a photo from a blob: URL', function () {
-    const csp = load('ExifCmdLine', 'index.html')('meta[http-equiv="Content-Security-Policy"]').attr('content');
+    const csp = load('exif-viewer', 'index.html')('meta[http-equiv="Content-Security-Policy"]').attr('content');
     const imgSrc = csp.split(';').find((d) => d.trim().startsWith('img-src'));
     expect(imgSrc.split(/\s+/)).to.include('blob:');
   });
@@ -624,7 +624,7 @@ describe('Smoke Tests - Apps', function () {
 
   it('should drive the sidebar Apps section from the collection', function () {
     const $ = load('index.html');
-    const appLinks = $('.pure-menu-list a[href="/ExifCmdLine/"]');
+    const appLinks = $('.pure-menu-list a[href="/exif-viewer/"]');
     expect(appLinks, 'app in sidebar').to.have.lengthOf(1);
 
     const allApps = $('.pure-menu-list a[href="/apps/"]').filter((_, a) =>
@@ -637,7 +637,7 @@ describe('Smoke Tests - Apps', function () {
     const $sitemap = cheerio.load(read('sitemap.xml'), { xmlMode: true });
     const locs = $sitemap('url > loc').map((_, l) => $sitemap(l).text()).get();
     expect(locs).to.include('https://www.adrianparker.com/apps/');
-    expect(locs).to.include('https://www.adrianparker.com/ExifCmdLine/');
+    expect(locs).to.include('https://www.adrianparker.com/exif-viewer/');
 
     const $ = load('index.html');
     const mobile = $('.mobile-menu-list a').map((_, a) => $(a).attr('href')).get();
@@ -794,6 +794,19 @@ describe('Smoke Tests - Renamed app redirect stubs', function () {
     expect($('link[rel="canonical"]').attr('href')).to.equal('/Gig-History/');
     expect($('meta[name="robots"]')).to.have.lengthOf(0);
     expect($('a[href="/Gig-History/"]')).to.have.lengthOf(1);
+  });
+
+  it('should send /ExifCmdLine/ to /exif-viewer/ and keep it out of the sitemap', function () {
+    const $ = load('ExifCmdLine', 'index.html');
+    expect($('meta[http-equiv="refresh"]').attr('content')).to.equal('0; url=/exif-viewer/');
+    expect($('link[rel="canonical"]').attr('href')).to.equal('/exif-viewer/');
+    expect(read('sitemap.xml')).to.not.contain('/ExifCmdLine/');
+  });
+
+  it('should explain EXIF data and answer common questions as static HTML', function () {
+    const $ = load('exif-viewer', 'index.html');
+    expect($('.app-copy h3').length).to.be.within(3, 4);
+    expect($('.app-copy').text()).to.contain('What is EXIF data?');
   });
 
   it('should send /contact/ to the About page contact section', function () {
@@ -998,7 +1011,7 @@ describe('Smoke Tests - Site Stats', function () {
 
   it('should run no script beyond the site\'s own', function () {
     const scripts = ($) => $('script').map((_, el) => $(el).attr('src') || $(el).html()).get();
-    const own = new Set(scripts(load('ExifCmdLine', 'index.html')));
+    const own = new Set(scripts(load('exif-viewer', 'index.html')));
     for (const script of scripts(load(...SITE_STATS))) {
       expect(own.has(script), `unexpected script: ${script.slice(0, 80)}`).to.be.true;
     }
