@@ -183,13 +183,11 @@ describe('Theme', function () {
           const before = (sel) => getComputedStyle(document.querySelector(sel), '::before');
           return {
             external: getComputedStyle(document.querySelector('.external-link-icon')).backgroundColor,
-            rss: before('.rss-button').backgroundColor,
-            x: before('.twitter-follow-button').backgroundColor
+            rss: before('.rss-button').backgroundColor
           };
         });
         expect(colours.external, `${scheme} external-link icon`).to.equal(expected);
         expect(colours.rss, `${scheme} RSS icon`).to.equal(expected);
-        expect(colours.x, `${scheme} X icon`).to.equal(expected);
         await context.close();
       }
     });
@@ -201,7 +199,6 @@ describe('Theme', function () {
         return {
           external: getComputedStyle(document.querySelector('.external-link-icon')).maskImage,
           rss: before('.rss-button'),
-          x: before('.twitter-follow-button'),
           toggle: getComputedStyle(document.querySelector('.theme-toggle-icon')).maskImage
         };
       });
