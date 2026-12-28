@@ -11,7 +11,7 @@ How to run, maintain and troubleshoot the tests for adrianparker.github.io.
 | **Theme** (`tests/theme.test.mjs`) | Light/dark toggle behaviour, persistence, no-JS fallback | ~35s | no, local only |
 | **Analytics** (`tests/analytics.test.mjs`) | PostHog config, custom events, no third-party requests | ~18s | no, local only |
 | **Gig History** (`tests/gig-history.test.mjs`) | Filter "active" indicator matches real focus, in both themes | ~20s | no, local only |
-| **Visual regression** (`tests/visual-regression.test.mjs`) | Rendered appearance, against committed baseline screenshots | ~55s | no, local only |
+| **Visual regression** (`tests/visual-regression.test.mjs`) | Rendered appearance, against local baseline screenshots | ~55s | no, local only |
 
 Mocha for running, Chai for assertions, c8 for coverage, cheerio for DOM
 assertions, Playwright + pixelmatch for screenshots.
@@ -75,9 +75,13 @@ Pages are listed once in `tests/config.mjs` under `testPages`, and the suite
 crosses them with every viewport in `viewports`. Adding a page means adding
 one line; you do not touch the test file.
 
-Baselines live in `tests/screenshots/` and are committed. Actual captures go
-to `tests/screenshots-actual/`, which is gitignored, along with `diff-*.png`
-images for anything that differed.
+Baselines live in `tests/screenshots/`. They are gitignored to save disk
+space, so they exist only on the machine that made them, there is no undo, and
+they never appear in a PR. Actual captures go to `tests/screenshots-actual/`,
+also gitignored, along with `diff-*.png` images for anything that differed.
+
+A fresh clone or worktree has no baselines, and switching branches does not
+switch them. The `update-baselines` skill covers both.
 
 ### Themes
 
@@ -87,8 +91,7 @@ Every page is captured in **dark**. Only the pages in `lightThemePages`
 That is deliberate rather than lazy. Layout regressions look identical in
 either theme, so a second full set would mostly duplicate the first; colour
 bugs that survive a theme switch — a hardcoded value, an icon that cannot be
-recoloured — are asserted directly in `tests/theme.test.mjs`. And 16 baselines
-were already 11MB, with every refresh adding that again to git history.
+recoloured — are asserted directly in `tests/theme.test.mjs`.
 
 The two chosen pages between them cover entry listings, the gig metadata card
 and its hairlines, external links, images and the footer.
@@ -140,53 +143,18 @@ third-party widget image) had already been chased and eliminated. A 600px-tall
 band matching a generated 800x600 photo is a much stronger signal than any
 amount of reasoning about what *might* be racing.
 
-### Known: the mobile viewport captures a bug
-
-The mobile viewport is 768px, which is exactly where Pure.css's `-md-` grid
-tier (`min-width: 48em`) collides with the site's own `max-width: 768px`
-query. Both apply, and the page renders in a state neither is designed for.
-
-The mobile baselines therefore record that broken layout. Issue #18 owns both
-the CSS fix and moving this viewport below the breakpoint.
-
 ## Updating baselines
 
-There is an `update-baselines` skill that walks through this.
+Follow the `update-baselines` skill. It covers deciding whether a refresh is
+right, building baselines from nothing, backing up the old ones and replacing
+only those that changed.
 
-**First, decide whether you should.** A failing visual test is not
-automatically a stale baseline:
+**A failing visual test is not automatically a stale baseline.** If you
+changed a dependency, refactored or touched config, it is a **regression**:
+investigate, do not regenerate.
 
-- You changed CSS or layout deliberately → regenerating is correct.
-- You changed a dependency, refactored, or touched config → this is a
-  **regression**. Investigate. Do not regenerate.
-
-Look at the diff image in `tests/screenshots-actual/diff-*.png` and confirm
-the change is what you intended across the whole page.
-
-```bash
-npm run test:visual
-```
-
-Then copy actuals over baselines, **excluding the diff images**:
-
-```bash
-for f in tests/screenshots-actual/*.png; do
-  case "$(basename "$f")" in diff-*) continue ;; esac
-  cp "$f" tests/screenshots/
-done
-```
-
-> Do **not** use `cp tests/screenshots-actual/*.png tests/screenshots/`. That
-> is what this document used to say, and it swept `diff-*.png` into the
-> committed baseline directory — 8.5MB of them accumulated there before it was
-> caught.
-
-Check what changed, then commit baselines **separately** from the change that
-caused them, so the PR stays reviewable:
-
-```bash
-git status --short tests/screenshots/
-```
+There is nothing to commit afterwards. List the refreshed baselines, and why
+they changed, in the PR description.
 
 ### A Playwright bump invalidates every baseline
 
@@ -196,13 +164,13 @@ on the 1.59 → 1.62 bump, scaling with how much text a page carries. Index
 pages shifted most; sparse pages least. Enough to cross the 0.1% threshold on
 six of the twelve baselines.
 
-So a Playwright upgrade is always a two-part change: the bump, then a full
-baseline refresh in a separate commit.
+So a Playwright upgrade always needs a full local baseline refresh after
+merging.
 
 **This will not be caught by CI**, because visual regression only runs
 locally (#44). A Dependabot Playwright bump goes green through the PR check
-and then breaks every local visual run. Treat those PRs as needing a manual
-baseline pass before merge.
+and then breaks every local visual run. Before merging one, run the visual
+suite on its branch and check the differences are only text rendering.
 
 Also note `npx playwright install` **prunes browser builds the installed
 version does not use**. Installing browsers for a newer Playwright and then
@@ -228,8 +196,8 @@ rm -rf _site && npm run test:visual
 ## Understanding failures
 
 **`No baseline for <page> @ <viewport>`** — the page is new, or its baseline
-was deleted. Generate and commit baselines. Note this *fails*; it used to
-skip, which meant a deleted baseline silently passed.
+was deleted. Generate it (see the `update-baselines` skill). Note this
+*fails*; it used to skip, which meant a deleted baseline silently passed.
 
 **`image dimensions differ — baseline WxH, actual WxH`** — the page changed
 height or width. Almost always real: added content, or a layout change.
@@ -245,7 +213,7 @@ so they describe what is actually wrong rather than which substring vanished.
 
 **A new page under visual regression:** add one line to `testPages` in
 `tests/config.mjs`, run the suite (it will fail with "No baseline"), then
-generate and commit baselines.
+copy the new page's screenshots into `tests/screenshots/`.
 
 **New code in `lib/`:** it needs unit tests in `tests/unit/`, and the coverage
 gate will fail the build if you skip them. That is the point.

@@ -74,6 +74,26 @@ describe('Gig History setlist chip and review link', function () {
       .to.equal('https://www.setlist.fm/widgets/setlist-image-v1?id=34b29cb');
   });
 
+  it('links to setlist.fm when the setlist image fails to load, and resets for the next one', async function () {
+    let fail = true;
+    await context.route('https://www.setlist.fm/widgets/**', (route) => fail
+      ? route.fulfill({ status: 503 })
+      : route.fulfill({ contentType: 'image/png', body: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64') }));
+
+    await wasWiternRow().locator('.setlist-chip').first().click();
+    const link = page.locator('#setlist-modal-link');
+    await link.waitFor({ state: 'visible' });
+    expect(await link.getAttribute('href')).to.equal('https://www.setlist.fm/setlist/x/0/x-34b29cb.html');
+    expect(await page.locator('#setlist-modal-img').isVisible(), 'broken image hidden').to.be.false;
+
+    await page.keyboard.press('Escape');
+    fail = false;
+    await wasWiternRow().locator('.setlist-chip').first().click();
+    await page.locator('#setlist-modal-img').waitFor({ state: 'visible' });
+    await page.waitForFunction(() => document.getElementById('setlist-modal-img').naturalWidth > 0);
+    expect(await link.isVisible(), 'no error once the image loads').to.be.false;
+  });
+
   it('closes the lightbox on Escape', async function () {
     await wasWiternRow().locator('.setlist-chip').first().click();
     expect(await page.locator('#setlist-modal-overlay').getAttribute('hidden')).to.equal(null);

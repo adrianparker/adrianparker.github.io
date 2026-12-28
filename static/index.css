@@ -1001,17 +1001,9 @@ figure {
 }
 
 /*
-  RSS and X links.
-
-  These were raster PNGs set as background-image — white-on-transparent
-  artwork that simply vanished against a light background. The X icon was
-  invisible in the light-theme preview; the RSS one survived only because it
-  happened to be orange.
-
-  Now masked SVG on a ::before, so both take their colour from the same token
-  as the link text and follow the theme automatically.
+  RSS link. The icon is a masked SVG on a ::before, so it takes its colour
+  from the same token as the link text and follows the theme automatically.
 */
-.twitter-follow-button, .twitter-follow-button:visited,
 .rss-button, .rss-button:visited {
   background-color: inherit;
   color: var(--color-text);
@@ -1023,7 +1015,6 @@ figure {
   gap: 0.45em;
 }
 
-.twitter-follow-button::before,
 .rss-button::before {
   content: "";
   display: inline-block;
@@ -1038,12 +1029,7 @@ figure {
   mask: url('/img/rss.svg') no-repeat center / contain;
 }
 
-.twitter-follow-button::before {
-  -webkit-mask: url('/img/x.svg') no-repeat center / contain;
-  mask: url('/img/x.svg') no-repeat center / contain;
-}
-
-.twitter-follow-button:hover, .rss-button:hover {
+.rss-button:hover {
   background-color: inherit;
   color: var(--color-accent);
 }
@@ -1645,6 +1631,15 @@ html.js .app-nav .theme-toggle-icon {
   border-radius: 8px;
 }
 
+.gig-setlist-modal .setlist-modal-img[hidden] {
+  display: none;
+}
+
+.gig-setlist-modal .setlist-modal-error {
+  margin: 0;
+  color: var(--color-text);
+}
+
 .gig-setlist-modal .setlist-modal-hint {
   margin-top: 12px;
   font-size: 0.68rem;
@@ -1918,8 +1913,7 @@ html.js .slideshow-next {
     margin-top: 0.75em;
   }
 
-  /* Without this the Flickr / GitHub / LinkedIn / Spotify / YouTube / RSS / X
-     links are unreachable on a phone entirely, since they live only in the
+  /* Without this the GitHub / LinkedIn / Spotify / RSS links are unreachable on a phone entirely, since they live only in the
      hidden sidebar. App pages are excluded — the app nav has no Elsewhere
      links elsewhere on the page, so it should not appear there at all. */
   .site-footer-externals {
@@ -2170,6 +2164,7 @@ html.js .slideshow-next {
 .site-stats .ss-f-noise { fill: var(--color-noise); }
 .site-stats .ss-f-noise-soft { fill: var(--color-noise); fill-opacity: 0.6; }
 .site-stats .ss-f-noise-faint { fill: var(--color-noise-faint); }
+.site-stats .ss-f-ai { fill: var(--color-cat-opera); }
 .site-stats .ss-f-empty { fill: var(--color-empty); }
 .site-stats .ss-f-music { fill: var(--color-cat-music); }
 .site-stats .ss-f-orchestra { fill: var(--color-cat-orchestra); }
@@ -2250,6 +2245,7 @@ html.js .slideshow-next {
 .site-stats .ss-k-real { background: var(--color-accent); }
 .site-stats .ss-k-real-mid { background: var(--color-accent-mid); }
 .site-stats .ss-k-real-low { background: var(--color-accent-low); }
+.site-stats .ss-k-ai { background: var(--color-cat-opera); }
 .site-stats .ss-k-noise { background: var(--color-noise); }
 .site-stats .ss-k-noise-faint { background: var(--color-noise-faint); }
 .site-stats .ss-key-ring.ss-k-noise,

@@ -93,8 +93,6 @@ export default {
    *    full set would mostly duplicate the first
    *  - colour bugs that survive a theme switch (a hardcoded value, an
    *    unmaskable icon) are asserted directly in tests/theme.test.mjs
-   *  - 16 baselines are already 11MB, and every refresh adds that again to
-   *    git history
    *
    * The two chosen pages between them exercise nearly every component: entry
    * listings, the metadata card and its hairlines, external links, images and

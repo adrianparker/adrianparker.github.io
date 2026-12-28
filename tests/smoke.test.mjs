@@ -395,6 +395,11 @@ describe('Smoke Tests - Structure and accessibility', function () {
       .filter((h) => /^https?:|feed\.xml/.test(h)).sort();
     const footerSet = $('.site-footer-list a').map((_, a) => $(a).attr('href')).get().sort();
     expect(footerSet).to.deep.equal(sidebarSet);
+
+    // Accounts no longer used (#292): gone from here and the Person data.
+    const abandoned = /flickr\.com|youtube\.com|twitter\.com|\/\/x\.com/;
+    expect(sidebarSet.filter((h) => abandoned.test(h))).to.deep.equal([]);
+    expect(read('about', 'index.html')).to.not.match(abandoned);
   });
 
   it('should give app pages a way back into the site', function () {
@@ -831,8 +836,7 @@ describe('Smoke Tests - About page and author identity (#251)', function () {
     expect(person.name).to.equal('Adrian Parker');
     expect(person.sameAs).to.include.members([
       'https://www.linkedin.com/in/adrianparker',
-      'https://github.com/adrianparker',
-      'https://x.com/adriangparker'
+      'https://github.com/adrianparker'
     ]);
   });
 
@@ -983,6 +987,12 @@ describe('Smoke Tests - Site Stats', function () {
     const meta = load(...SITE_STATS)('.app-meta').text().replace(/\s+/g, ' ');
     expect(meta).to.match(/Data as of \w{3} \d{1,2} \w{3,4} \d{4}, \d{1,2}:\d{2} [ap]m NZ[DS]T/);
     expect(meta).to.match(/Covers .+ \(\d+ days\)/);
+  });
+
+  it('should show the AI assistants group, even at zero, and explain internal visits', function () {
+    const arrivals = load(...SITE_STATS)('#arrivals');
+    expect(arrivals.find('.ss-referrer-list li').text()).to.contain('AI assistants');
+    expect(arrivals.text()).to.contain('?internal=1');
   });
 
   it('should be listed as an app', function () {

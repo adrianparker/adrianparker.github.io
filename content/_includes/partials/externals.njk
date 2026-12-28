@@ -4,17 +4,17 @@
     sidebarExternals()  desktop sidebar, as <li> inside the pure-menu list
     footerExternals()   mobile footer, as a flat list
 
-  'kind' picks the link styling: "link" for plain external links, "rss" and
-  "x" for the two that carry their own background icon.
+  'kind' picks the link styling: "link" for plain external links, "rss" for
+  the feed, which carries its own icon.
 #}
 
-{% macro externalClass(kind) %}{% if kind == "rss" %}rss-button{% elif kind == "x" %}twitter-follow-button{% else %}pure-menu-link external-link{% endif %}{% endmacro %}
+{% macro externalClass(kind) %}{% if kind == "rss" %}rss-button{% else %}pure-menu-link external-link{% endif %}{% endmacro %}
 
 {#
   The "opens in new tab" marker is a decorative span inside the anchor, not a
   sibling <img>. Previously it sat outside the link — so it was not part of the
   click target — and carried alt="Opens in new tab", which a screen reader
-  announced as a separate item after every one of the seven links.
+  announced as a separate item after every one of the links.
 
   As a span it is also maskable, so it takes its colour from a token instead
   of the #666666 that used to be baked into the SVG.
