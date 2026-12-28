@@ -547,6 +547,12 @@ describe('Smoke Tests - Apps', function () {
     expect(fs.existsSync(sitePath('ExifCmdLine', 'index.html'))).to.be.true;
   });
 
+  it('should allow the EXIF Viewer to preview a photo from a blob: URL', function () {
+    const csp = load('ExifCmdLine', 'index.html')('meta[http-equiv="Content-Security-Policy"]').attr('content');
+    const imgSrc = csp.split(';').find((d) => d.trim().startsWith('img-src'));
+    expect(imgSrc.split(/\s+/)).to.include('blob:');
+  });
+
   it('should embed the Gig History from its source files', function () {
     const $ = load('Gig-History', 'index.html');
     const app = $('.gig-history-app');
