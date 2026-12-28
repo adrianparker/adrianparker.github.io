@@ -90,6 +90,8 @@ What to carry over (check these against the posts again each time rather than tr
 - **Opens with the personal angle** — why he cared about this band, his history with them, who got him there — in one short paragraph, then `<!-- excerpt -->`. The opening paragraph is the index-page excerpt, so it must stand alone.
 - Per-act `## Act Name` sections, support acts first and the headliner last, once there is more than one act worth discussing. A short single-act post can be a few plain paragraphs with no headings.
 - Honest about duds and the unremarkable ("good, but unremarkable", "this isn't bad") as readily as raves.
+- **Links to at least two related pages here**: another review of the same act or venue, a hub (`/gigs/artists/…`, `/gigs/venues/…`), or a related post. Find candidates with `grep -rl "<act or venue>" content/posts`, and only link where the sentence earns it.
+- Links the act and the venue once each to an authoritative page (their own site, Wikipedia, Discogs). Check each URL loads.
 - Compares acts to other bands and to other shows he has seen; links to his earlier posts on the same act or venue with a relative link like `/posts/gigs/<stem>/`.
 - Specific observations over adjectives — who stood where, a throwaway gesture, a detail about a band member — plus the occasional wry aside.
 - Spelling is NZ/British (favourite, colour, realised). Dashes are spaced hyphens ( - ), not em dashes.
@@ -111,13 +113,16 @@ What to carry over (check these against the posts again each time rather than tr
 
 ### Review loop
 
-1. As soon as the draft is ready, write it into `content/posts/gigs/<stem>.md` in place of the placeholder body (no approval needed first — it is only a working-tree edit), and update the front matter: `summary` (a single line, in his style), `readingtime` (word count ÷ 200, rounded up, minimum `'1 minute'`). Leave the front matter key order alone.
+1. As soon as the draft is ready, write it into `content/posts/gigs/<stem>.md` in place of the placeholder body (no approval needed first — it is only a working-tree edit), and update the front matter: `summary` (a single line, in his style), `readingtime` (word count ÷ 200, rounded up, minimum `'1 minute'`). Leave the front matter key order alone. Search engines see the summary followed by the `metadesc` sentence (`metaDescription` in `lib/head-meta.mjs`): aim for 120-155 characters combined, by adjusting the summary only.
 2. Serve it locally so Adrian can see how it looks, following "9. Serve it locally": reuse or start the dev server, load the post to confirm it renders, and open it in the built-in browser pane (`preview_start` / `navigate`) as well as giving the clickable URL.
 3. Show the draft in chat as a full candidate post body (not a diff) with the proposed `summary`, `readingtime`, and a short list at the end headed "Points covered" mapping each of Adrian's notes to where it landed, plus any review-sourced facts you added. That lets him see nothing was dropped. Include the localhost URL.
 4. Ask what to change. Iterate until he approves. Each round, rewrite the whole body in the file (don't leave him merging fragments) and reload the page so the preview matches.
-5. When approved, run `npm run spellcheck` and fix real typos. Proper nouns and his own words (a place name, a song title, a coined word) are not typos: allow-list them with a per-file `<!-- cspell:words Word1 Word2 -->` comment (README → Spell checking) rather than editing `cspell.json`.
+5. When approved, run `npm run spellcheck` and fix real typos. Proper nouns and his own words (a place name, a song title, a coined word) are not typos: allow-list them with a per-file `<!-- cspell:words Word1 Word2 -->` comment (README → Spell checking) rather than editing `cspell.json`. The spell checker skips front matter, so proofread the title, `navtitle` and `summary` yourself.
+6. Suggest one older related review or post that could link back to this one, with the exact sentence to change. Add it only if Adrian agrees.
 
 ## 6. Fallback: no gig-history row
+
+Offer to add the gig to `content/GigHistory/gig-history.md`, showing the exact row first. Adrian owns that file: change it only with his explicit yes, and add a `Locations.md` row too if the venue is new (`content/GigHistory/README.md`).
 
 Ask one question at a time, waiting for Adrian's answer before asking the next.
 
@@ -176,7 +181,10 @@ Conventions:
 
 ```bash
 npm run build
+npm test
 ```
+
+`npm test` checks the search basics on every page: one H1, unique title and description, unique alt text, valid structured data, and a place in the sitemap. For visual differences, follow "Visual baselines" in step 8.
 
 Check `_site/posts/gigs/<stem>/index.html` — confirm the metadata card renders, that a "Setlist" chip appears next to any performer with an id, and that the slideshow appears (one `figure.slideshow-slide` per photo) if photos were set. An unknown set name fails the build. Then confirm it shows on `_site/gigs/index.html` and the home page.
 

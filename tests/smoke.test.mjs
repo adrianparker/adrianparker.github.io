@@ -1242,6 +1242,38 @@ describe('Smoke Tests - Template semantics (#254)', function () {
   });
 });
 
+describe('Smoke Tests - Search basics on every page (#261)', function () {
+  this.timeout(30000);
+
+  // Every real page: not a redirect stub, and not the 404, which has no
+  // address of its own to be canonical about.
+  const pages = () => fs.readdirSync(SITE, { recursive: true })
+    .filter((file) => file.endsWith('.html') && file !== '404.html')
+    .map((file) => ({ file, $: load(file) }))
+    .filter(({ $ }) => $('meta[http-equiv="refresh"]').length === 0);
+
+  it('should give every page one absolute canonical URL, its own', function () {
+    for (const { file, $ } of pages()) {
+      const canonical = $('link[rel="canonical"]');
+      expect(canonical.length, file).to.equal(1);
+      const own = `https://www.adrianparker.com/${file.split(path.sep).join('/').replace(/index\.html$/, '')}`;
+      expect(canonical.attr('href'), file).to.equal(own);
+    }
+  });
+
+  it('should give every page its own title and description', function () {
+    for (const read of [($) => $('title').text().trim(), ($) => $('meta[name="description"]').attr('content')?.trim()]) {
+      const seen = new Map();
+      for (const { file, $ } of pages()) {
+        const value = read($);
+        expect(value, `${file} has one`).to.be.ok;
+        expect(seen.get(value), `${file} repeats "${value}"`).to.equal(undefined);
+        seen.set(value, file);
+      }
+    }
+  });
+});
+
 describe('Smoke Tests - Image alt text (#258)', function () {
   this.timeout(30000);
 
