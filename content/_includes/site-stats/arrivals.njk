@@ -10,6 +10,8 @@
         <li>{{ key(r.kind) }}<span><strong>{{ r.group }}</strong> <span class="ss-muted">{{ r.detail }}</span></span><strong class="ss-right">{{ r.n }}</strong></li>
         {%- endfor %}
       </ul>
+      <p class="ss-note">Many clicks from AI assistants arrive with no referrer, so they are counted under Direct. The AI number is a minimum. Crawlers that don't run JavaScript never appear on this page.</p>
+      <p class="ss-note">Visits from browsers I have marked as my own are left out. Opening any page with <code>?internal=1</code> marks a browser, and <code>?internal=0</code> unmarks it.</p>
     </div>
     <figure class="ss-pair-item ss-returns">
       <p class="ss-lead-stat"><span class="ss-big">{{ v.returns.cameBack }}</span> visitors came back on another day. {{ v.returns.fivePlus }} of them on five days or more.</p>

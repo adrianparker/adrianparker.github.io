@@ -1098,6 +1098,11 @@
       "visitors": 6
     },
     {
+      "group": "AI assistants",
+      "detail": "chatgpt.com 2, perplexity.ai",
+      "visitors": 3
+    },
+    {
       "group": "Shared links",
       "detail": "Microsoft Teams 3, Mailchimp, t.co, Gmail app",
       "visitors": 6
