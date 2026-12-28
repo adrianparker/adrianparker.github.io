@@ -1096,10 +1096,19 @@ describe('Smoke Tests - Template semantics (#254)', function () {
     return out;
   };
 
-  it('should put <main> before the sidebar nav in source order', function () {
-    for (const parts of [['posts', 'Last-Ever-Last-Ever', 'index.html'], ['index.html'], ['Gig-History', 'index.html']]) {
+  it('should put <main> before the sidebar nav in source order on content pages', function () {
+    for (const parts of [['posts', 'Last-Ever-Last-Ever', 'index.html'], ['index.html']]) {
       const html = read(...parts);
       expect(html.indexOf('<main id="main">'), parts.join('/')).to.be.lessThan(html.indexOf('id="sidebar"'));
+    }
+  });
+
+  // App pages are big enough to be painted part-loaded. With the sidebar after
+  // the app, the app showed at full width and then jumped aside for it (#255).
+  it('should put the sidebar nav before <main> on app pages', function () {
+    for (const app of ['Gig-History', 'Site-Stats']) {
+      const html = read(app, 'index.html');
+      expect(html.indexOf('id="sidebar"'), app).to.be.within(0, html.indexOf('<main id="main">'));
     }
   });
 
