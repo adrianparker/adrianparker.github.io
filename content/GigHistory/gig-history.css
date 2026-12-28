@@ -253,6 +253,16 @@ tbody tr:last-child td {
   display: block;
   border-radius: 8px;
 }
+.setlist-modal-img[hidden] {
+  display: none;
+}
+.setlist-modal-error {
+  margin: 0;
+  color: var(--text);
+}
+.setlist-modal-error a {
+  color: var(--accent);
+}
 .setlist-modal-hint {
   margin-top: 12px;
   font-size: 0.68rem;

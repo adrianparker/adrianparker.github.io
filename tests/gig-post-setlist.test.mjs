@@ -86,6 +86,28 @@ describe('Gig post setlist chip', function () {
     await context.close();
   });
 
+  it('links to setlist.fm when the setlist image fails to load, and resets for the next one', async function () {
+    const { context, page } = await open();
+    let fail = true;
+    await context.route('https://www.setlist.fm/widgets/**', (route) => fail
+      ? route.fulfill({ status: 503 })
+      : route.fulfill({ contentType: 'image/png', body: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64') }));
+
+    await page.locator('.setlist-chip[data-artist="W.A.S.P."]').click();
+    const link = page.locator('#setlist-modal-link');
+    await link.waitFor({ state: 'visible' });
+    expect(await link.getAttribute('href')).to.equal('https://www.setlist.fm/setlist/x/0/x-34b29cb.html');
+    expect(await page.locator('#setlist-modal-img').isVisible(), 'broken image hidden').to.be.false;
+
+    await page.keyboard.press('Escape');
+    fail = false;
+    await page.locator('.setlist-chip[data-artist="W.A.S.P."]').click();
+    await page.locator('#setlist-modal-img').waitFor({ state: 'visible' });
+    await page.waitForFunction(() => document.getElementById('setlist-modal-img').naturalWidth > 0);
+    expect(await link.isVisible(), 'no error once the image loads').to.be.false;
+    await context.close();
+  });
+
   async function expect_visible(locator) {
     await locator.page().waitForFunction(
       (el) => el && !el.hidden,
