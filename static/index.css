@@ -1639,6 +1639,15 @@ html.js .app-nav .theme-toggle-icon {
   border-radius: 8px;
 }
 
+.gig-setlist-modal .setlist-modal-img[hidden] {
+  display: none;
+}
+
+.gig-setlist-modal .setlist-modal-error {
+  margin: 0;
+  color: var(--color-text);
+}
+
 .gig-setlist-modal .setlist-modal-hint {
   margin-top: 12px;
   font-size: 0.68rem;

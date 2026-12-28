@@ -82,6 +82,7 @@ layout: base-layout.njk
         <div class="setlist-modal-label">Setlist</div>
         <div class="setlist-modal-title" id="setlist-modal-title"></div>
         <img class="setlist-modal-img" id="setlist-modal-img" src="/blank.gif" alt="">
+        <p class="setlist-modal-error" id="setlist-modal-error" hidden>The setlist image did not load. <a id="setlist-modal-link" href="https://www.setlist.fm/" target="_blank" rel="noopener">View this setlist on setlist.fm</a></p>
         <div class="setlist-modal-hint">Press Esc, or tap outside, to close.</div>
     </div>
 </div>
@@ -91,14 +92,20 @@ layout: base-layout.njk
     var overlay = document.getElementById("setlist-modal-overlay");
     var title = document.getElementById("setlist-modal-title");
     var img = document.getElementById("setlist-modal-img");
+    var error = document.getElementById("setlist-modal-error");
+    var link = document.getElementById("setlist-modal-link");
     var modal = document.getElementById("setlist-modal");
     var closeBtn = document.getElementById("setlist-modal-close");
-    if (!overlay || !title || !img || !modal || !closeBtn) return;
+    if (!overlay || !title || !img || !error || !link || !modal || !closeBtn) return;
 
     var keydownHandler = null;
 
     function openModal(artist, venue, setlistId) {
         title.textContent = artist + " — " + venue;
+        // setlist.fm redirects any slug to the real page, given the id.
+        link.href = "https://www.setlist.fm/setlist/x/0/x-" + setlistId + ".html";
+        error.hidden = true;
+        img.hidden = false;
         img.src = "https://www.setlist.fm/widgets/setlist-image-v1?id=" + setlistId;
         img.alt = artist + " setlist, " + venue;
         overlay.hidden = false;
@@ -118,6 +125,14 @@ layout: base-layout.njk
             keydownHandler = null;
         }
     }
+
+    // setlist.fm renders these on demand and sometimes answers 503 (#233).
+    // Clearing src on close also fires an error, hence the hidden check.
+    img.addEventListener("error", function () {
+        if (overlay.hidden) return;
+        img.hidden = true;
+        error.hidden = false;
+    });
 
     document.querySelectorAll(".setlist-chip").forEach(function (chip) {
         chip.addEventListener("click", function () {
