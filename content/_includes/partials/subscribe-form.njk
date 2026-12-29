@@ -1,17 +1,27 @@
-{# Mailchimp embed. The absolutely-positioned input is their bot honeypot. #}
+{#
+  Mailchimp embed. The absolutely-positioned input is their bot honeypot.
+  `subscribeForm` marks the Email updates page, whose own <h1> is the heading.
+#}
 <div id="mc_embed_signup">
     <form
         action="https://adrianparker.us6.list-manage.com/subscribe/post?u=03ecfd735d95e029717463a19&amp;id=0a7baede86"
         method="post" id="mc-embedded-subscribe-form" name="mc-embedded-subscribe-form" class="validate"
         target="_blank" novalidate>
         <div id="mc_embed_signup_scroll">
-            <label for="mce-EMAIL">Never miss a post - subscribe&colon;&nbsp;</label>
-            <input type="email" value="" name="EMAIL" class="email" id="mce-EMAIL"
-                placeholder="email address" required>
-            <div class="subscribe-honeypot" aria-hidden="true"><input type="text"
-                    name="b_03ecfd735d95e029717463a19_0a7baede86" tabindex="-1" value=""></div>
-            <input type="submit" value="Subscribe" name="subscribe" id="mc-embedded-subscribe"
-                class="button subscribe_button">
+            {%- if subscribeForm %}
+            <label for="mce-EMAIL">I write posts and gig reviews. Leave your email address and I'll reach out when something is new, which isn't often.</label>
+            {%- else %}
+            <h2 class="subscribe-heading">Never miss a post</h2>
+            <label for="mce-EMAIL">I'll reach out when something is new, which isn't often.</label>
+            {%- endif %}
+            <div class="subscribe-row">
+                <input type="email" value="" name="EMAIL" class="email" id="mce-EMAIL"
+                    placeholder="Email address" required>
+                <div class="subscribe-honeypot" aria-hidden="true"><input type="text"
+                        name="b_03ecfd735d95e029717463a19_0a7baede86" tabindex="-1" value=""></div>
+                <input type="submit" value="Subscribe" name="subscribe" id="mc-embedded-subscribe"
+                    class="button subscribe_button">
+            </div>
         </div>
     </form>
 </div>

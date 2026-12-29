@@ -93,5 +93,10 @@
 
         <li class="pure-menu-heading">Elsewhere</li>
         {{ sidebarExternals(site.externals) }}
+        {% if not hasSubscribeForm %}
+        <li class="pure-menu-item">
+            <a href="/email-updates/" class="pure-menu-link">Email updates</a>
+        </li>
+        {% endif %}
     </ul>
 </nav>

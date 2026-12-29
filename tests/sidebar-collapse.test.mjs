@@ -123,6 +123,41 @@ describe('Sidebar collapse', function () {
     await context.close();
   });
 
+  // The rail hides the sidebar's Email updates link, so the footer's stands in.
+  describe('Email updates link', function () {
+    const links = (page) => page.$$eval('.site-footer-list a',
+      (els) => els.filter((a) => a.getClientRects().length > 0).map((a) => a.textContent));
+    const blockShown = (page) => visible(page, '.site-footer-externals');
+
+    it('is the only footer link shown when a page without the form is collapsed', async function () {
+      for (const path of [APP, '/about/index.html']) {
+        const { context, page } = await open(path, { stored: 'collapsed' });
+        expect(await links(page), path).to.deep.equal(['Email updates']);
+        await context.close();
+      }
+    });
+
+    it('leaves a collapsed post, which has the form, without a footer block', async function () {
+      const { context, page } = await open(POST, { stored: 'collapsed' });
+      expect(await blockShown(page)).to.be.false;
+      await context.close();
+    });
+
+    it('shows no footer block when the sidebar is expanded', async function () {
+      for (const path of [APP, POST]) {
+        const { context, page } = await open(path);
+        expect(await blockShown(page), path).to.be.false;
+        await context.close();
+      }
+    });
+
+    it('is in the footer of an app page on a phone', async function () {
+      const { context, page } = await open(APP, { width: 390 });
+      expect(await links(page)).to.include('Email updates');
+      await context.close();
+    });
+  });
+
   describe('below the breakpoint', function () {
     it('ignores a stored collapse on a post page', async function () {
       const { context, page } = await open(POST, { width: 390, stored: 'collapsed' });

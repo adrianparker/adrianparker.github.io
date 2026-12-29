@@ -13,6 +13,6 @@
         { "title": "GitHub", "url": "https://github.com/adrianparker", "kind": "link" },
         { "title": "LinkedIn", "url": "https://www.linkedin.com/in/adrianparker", "kind": "link" },
         { "title": "Spotify", "url": "https://open.spotify.com/user/phuego?si=403b197dee3a499f", "kind": "link" },
-        { "title": "RSS Feed", "url": "/feed.xml", "kind": "rss" }
+        { "title": "RSS", "url": "/feed.xml", "kind": "rss" }
     ]
 }

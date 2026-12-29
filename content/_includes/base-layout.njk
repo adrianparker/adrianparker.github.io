@@ -1,3 +1,6 @@
+{#- Every page offers exactly one way to subscribe: the form, or else an
+    "Email updates" link in the sidebar and footer. -#}
+{%- set hasSubscribeForm = subscribeForm or (tags and ('post' in tags or 'gig' in tags)) -%}
 <!DOCTYPE html>
 <html lang="en">
 
@@ -19,7 +22,10 @@
                     {{ content | safe }}
                 </main>
 
+                {#- The Email updates page includes the form in its own content. #}
+                {% if hasSubscribeForm and not subscribeForm %}
                 {% include "partials/subscribe-form.njk" %}
+                {% endif %}
                 {% include "partials/site-footer.njk" %}
             </div>
 

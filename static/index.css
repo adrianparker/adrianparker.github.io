@@ -693,6 +693,16 @@ html.js .sidebar-collapse {
     width: 44px;
     padding: 0;
   }
+
+  /* The rail hides the sidebar's Email updates link, so show the footer's
+     copy, alone, until the sidebar gets its envelope icon. */
+  :root[data-app-nav="collapsed"] .site-footer-externals.has-email {
+    display: block;
+  }
+
+  :root[data-app-nav="collapsed"] .site-footer-list li:not(.site-footer-email) {
+    display: none;
+  }
 }
 
 /* AdrianParker.com styling */
@@ -1010,27 +1020,69 @@ figure {
   text-align: center;
 }
 
-#mc_embed_signup input {
+/* Email signup form: after posts and gigs, and on /email-updates/. */
+#mc_embed_signup {
+  max-width: 576px;
+}
+
+main + #mc_embed_signup {
+  margin-top: 40px;
+}
+
+.blog-post #mc_embed_signup {
+  margin-top: 20px;
+}
+
+.subscribe-heading {
+  font-size: 24px;
+  margin: 0 0 6px;
+}
+
+#mc_embed_signup label {
+  display: block;
+  font-size: 20px;
+  line-height: 1.6;
+  color: var(--color-text);
+}
+
+.subscribe-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+#mc_embed_signup input[type="email"] {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--color-subtle);
+  border-radius: 4px;
+  background-color: var(--color-bg-top);
+  color: var(--color-text);
+  font: inherit;
   font-size: 16px;
 }
 
+#mc_embed_signup input[type="email"]::placeholder {
+  color: var(--color-subtle);
+  opacity: 1;
+}
+
 .subscribe_button {
+  height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 4px;
   background-color: var(--color-accent);
   color: var(--color-on-accent);
+  font: inherit;
+  font-size: 16px;
+  cursor: pointer;
 }
 
 .subscribe_button:hover {
   opacity: 0.88;
-}
-
-#mc_embed_signup_sidebar {
-  text-align: left;
-}
-
-#mce-EMAIL_sidebar {
-  display: block;
-  margin-top: 0.1em;
-  width: 170px;
 }
 
 /*
@@ -1073,26 +1125,21 @@ figure {
   margin-top: 2.5em;
 }
 
-/* The externals block duplicates the sidebar's Elsewhere section, so it is
-   only wanted where the sidebar is hidden. Shown by the mobile media query. */
+/* The links block duplicates the sidebar's Elsewhere section, so it is only
+   wanted where the sidebar is hidden: the mobile media query, and the
+   collapsed rail. */
 .site-footer-externals {
   display: none;
 }
 
-.site-footer-heading {
-  color: var(--color-accent);
-  font-family: 'Bebas Neue', serif;
-  font-size: 19px;
-  margin: 0 0 0.4em 0;
-}
-
 .site-footer-list {
   list-style: none;
-  margin: 0 0 1.5em 0;
-  padding: 0;
+  margin: 24px 0 1.5em 0;
+  padding: 18px 0 0;
+  border-top: 1px solid var(--color-rule);
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5em 1.25em;
+  gap: 0 20px;
   font-size: 16px;
 }
 
@@ -1109,12 +1156,17 @@ figure {
   color: var(--color-accent);
 }
 
+.site-footer-list a:hover {
+  text-decoration: underline;
+}
+
 /* Was an <h5>, which skipped from <h1>/<h2> straight to level five. */
 .privacy-notice-heading {
-  color: var(--color-accent);
+  color: var(--color-subtle);
   font-family: 'Bebas Neue', serif;
   font-size: 17px;
-  margin: 0.5em 0 0.3em 0;
+  letter-spacing: .04em;
+  margin: 0 0 2px;
 }
 
 .privacy-notice-text {
@@ -1949,14 +2001,9 @@ html.js .slideshow-next {
   }
 
   /* Without this the GitHub / LinkedIn / Spotify / RSS links are unreachable on a phone entirely, since they live only in the
-     hidden sidebar. App pages are excluded — the app nav has no Elsewhere
-     links elsewhere on the page, so it should not appear there at all. */
+     hidden sidebar. App pages too: it is their only subscribe link. */
   .site-footer-externals {
     display: block;
-  }
-
-  .app-page .site-footer-externals {
-    display: none;
   }
 
   .entry-title {
