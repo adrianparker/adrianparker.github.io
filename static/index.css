@@ -1503,6 +1503,29 @@ html.js .app-nav .theme-toggle-icon {
 }
 
 /*
+  Gig History category pills and setlist chips: outlined, like the chip on gig
+  pages. gig-history.css fills them with a colour that maps to --color-rule,
+  which leaves the accent text under 4.5:1 in both themes. Overridden here for
+  the same reason as the headings above. The padding is 1px less than the
+  app's own on each side, to make room for the border.
+*/
+.app-page .gig-history-app .cat-tag,
+.app-page .gig-history-app .setlist-chip {
+  padding: 1px 7px;
+  border: 1px solid var(--color-rule);
+  background: transparent;
+}
+
+.app-page .gig-history-app .setlist-chip {
+  padding: 1px 8px;
+}
+
+.app-page .gig-history-app .setlist-chip:hover {
+  border-color: var(--color-accent);
+  background: transparent;
+}
+
+/*
   The table's intrinsic content width can exceed the viewport on mobile.
   With no scroll container of its own, the whole page becomes horizontally
   pannable (#89) — not just the table — which exposes raw page background

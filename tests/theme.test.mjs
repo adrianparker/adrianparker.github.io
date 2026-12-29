@@ -268,23 +268,24 @@ describe('Theme', function () {
   describe('contrast', function () {
     const measure = (page, selectors) => page.evaluate((list) => {
       const rgb = (c) => c.match(/[\d.]+/g).map(Number);
-      const lum = (c) => {
-        const [r, g, b] = rgb(c).slice(0, 3).map((v) => {
+      const lum = (channels) => {
+        const [r, g, b] = channels.slice(0, 3).map((v) => {
           const s = v / 255;
           return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
         });
         return 0.2126 * r + 0.7152 * g + 0.0722 * b;
       };
-      // The nearest ancestor with an opaque background.
+      // The nearest opaque background, with any translucent ones in front of
+      // it blended in: the light theme's --color-rule is translucent.
       const behind = (el) => {
-        for (let e = el; e; e = e.parentElement) {
-          const colour = getComputedStyle(e).backgroundColor;
-          if ((rgb(colour)[3] ?? 1) === 1) return colour;
-        }
+        const [r, g, b, alpha = 1] = rgb(getComputedStyle(el).backgroundColor);
+        if (alpha === 1) return [r, g, b];
+        const under = behind(el.parentElement);
+        return [r, g, b].map((v, i) => v * alpha + under[i] * (1 - alpha));
       };
       return Object.fromEntries(list.map((selector) => {
         const el = document.querySelector(selector);
-        const [hi, lo] = [lum(getComputedStyle(el).color), lum(behind(el))].sort((a, b) => b - a);
+        const [hi, lo] = [lum(rgb(getComputedStyle(el).color)), lum(behind(el))].sort((a, b) => b - a);
         return [selector, (hi + 0.05) / (lo + 0.05)];
       }));
     }, selectors);
@@ -296,7 +297,12 @@ describe('Theme', function () {
         '.entry-tag', '.gig-facts dt', '.setlist-chip', '.read-next time',
         '.privacy-notice-text', '.subscribe_button', '.gig-setlist-modal .setlist-modal-label'
       ],
-      'Gig-History/index.html': ['.gig-history-app .count', '.gig-history-app tbody td', '.gig-history-app thead th'],
+      'Gig-History/index.html': [
+        '.gig-history-app .count', '.gig-history-app tbody td', '.gig-history-app thead th',
+        // The pills, on a plain row and on a striped one.
+        '#tbody tr:nth-child(odd) .cat-tag', '#tbody tr:nth-child(even) .cat-tag',
+        '#tbody tr:nth-child(odd) .setlist-chip', '#tbody tr:nth-child(even) .setlist-chip'
+      ],
       'exif-viewer/index.html': ['.shell .drop-zone', '.shell .control-group']
     };
 
