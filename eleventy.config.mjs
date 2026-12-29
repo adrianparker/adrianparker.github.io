@@ -13,6 +13,7 @@ import { isArticle, metaDescription, ogImage, duplicateHeadValues } from "./lib/
 import { structuredData, jsonLd } from "./lib/structured-data.mjs";
 import { buildHubs, hubFor } from "./lib/hubs.mjs";
 import { parseGigHistory } from "./lib/gig-history.mjs";
+import { readingMinutes } from "./lib/reading-time.mjs";
 
 import site from "./content/_data/site.json" with { type: "json" };
 
@@ -133,6 +134,8 @@ export default function (eleventyConfig) {
 
   eleventyConfig.addFilter("structuredData", (page) => structuredData(page, site));
   eleventyConfig.addFilter("jsonLd", jsonLd);
+  // Worked out from the body at build, so no post has to state its own.
+  eleventyConfig.addFilter("readingMinutes", readingMinutes);
 
   /*
     A warning, not a failure (#252): two pages sharing a <title> or meta

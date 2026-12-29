@@ -4,7 +4,6 @@ navtitle: '2007 Prince'
 summary: 'The legend in his prime'
 metadesc: 'Concert review of Prince at O2 Arena, London, 17 August 2007.'
 date: 2007-08-17
-readingtime: '1 minute'
 originallyPublished: 'https://iceknife.blogspot.com/2007/08/gig-prince-o2-arena.html'
 headlineArtist: 'Prince'
 venue: 'O2 Arena'

@@ -4,7 +4,6 @@ navtitle: '2025 Pixies'
 summary: 'Playing their records Bossanova and Trompe le Monde in full, back to back.'
 metadesc: 'Concert review of Pixies at St James Theatre, Wellington, 26 November 2025.'
 date: 2025-11-26
-readingtime: '1 minute'
 headlineArtist: 'Pixies'
 supportArtists: ['Elliot & Vincent']
 venue: 'St James Theatre'

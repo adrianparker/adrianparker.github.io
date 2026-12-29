@@ -4,7 +4,6 @@ navtitle: '2007 BBC Proms 36'
 summary: 'A world premiere, a Walton viola concerto and Rachmaninov at the Proms'
 metadesc: 'Review of BBC Proms 36 with the BBC National Orchestra of Wales at Royal Albert Hall, London, 9 August 2007.'
 date: 2007-08-09
-readingtime: '1 minute'
 originallyPublished: 'https://iceknife.blogspot.com/2007/08/gig-bbc-proms-36.html'
 headlineArtist: 'BBC National Orchestra of Wales'
 venue: 'Royal Albert Hall'

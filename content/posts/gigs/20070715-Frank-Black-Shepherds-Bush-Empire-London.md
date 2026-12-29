@@ -4,7 +4,6 @@ navtitle: '2007 Frank Black'
 summary: 'A solo Pixies frontman who needed a better band'
 metadesc: 'Concert review of Frank Black at Shepherd''s Bush Empire, London, 15 July 2007.'
 date: 2007-07-15
-readingtime: '1 minute'
 originallyPublished: 'https://iceknife.blogspot.com/2007/09/frank-black-at-shepherds-bush-empire.html'
 headlineArtist: 'Frank Black'
 venue: 'Shepherd''s Bush Empire'

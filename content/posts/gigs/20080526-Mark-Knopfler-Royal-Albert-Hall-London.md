@@ -4,7 +4,6 @@ navtitle: '2008 Mark Knopfler'
 summary: 'Dire Straits king delivers a royal performance'
 metadesc: 'Concert review of Mark Knopfler at Royal Albert Hall, London, 26 May 2008.'
 date: 2008-05-26
-readingtime: '1 minute'
 originallyPublished: 'https://iceknife.blogspot.com/2008/05/gig-mark-knopfler-royal-albert-hall.html'
 headlineArtist: 'Mark Knopfler'
 supportArtists: ['Bap Kennedy']

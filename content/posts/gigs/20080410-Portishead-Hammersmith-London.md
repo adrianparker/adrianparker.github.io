@@ -4,7 +4,6 @@ navtitle: '2008 Portishead'
 summary: 'A rare chance to see a favourite act, who did not disappoint'
 metadesc: 'Concert review of Portishead at Hammersmith Apollo, London, 10 April 2008.'
 date: 2008-04-10
-readingtime: '1 minute'
 originallyPublished: 'https://iceknife.blogspot.com/2008/04/gig-portishead-hammersmith-apollo-10.html'
 headlineArtist: 'Portishead'
 venue: 'Hammersmith Apollo'
