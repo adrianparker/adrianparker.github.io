@@ -96,11 +96,11 @@ describe("slideshow — slideshowShortcode", () => {
     expect(html.match(/<figcaption/g)).to.have.lengthOf(1);
   });
 
-  it("renders prev/next buttons and a badge: a photo count the script takes over, then the label", () => {
+  it("renders prev/next buttons and a badge: a photo count the script takes over, then the label for screen readers", () => {
     expect(html).to.contain('<button type="button" class="slideshow-prev" aria-label="Previous photo">');
     expect(html).to.contain('<button type="button" class="slideshow-next" aria-label="Next photo">');
     expect(html).to.contain(
-      '<p class="slideshow-status" aria-live="polite"><span class="slideshow-count">3 photos</span> - Band &amp; Co @ Venue</p>'
+      '<p class="slideshow-status" aria-live="polite"><span class="slideshow-count">3 photos</span><span class="visually-hidden"> - Band &amp; Co @ Venue</span></p>'
     );
   });
 

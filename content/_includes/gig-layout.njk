@@ -1,79 +1,54 @@
 ---
 layout: base-layout.njk
 ---
-<div class="post">
-    <article class="blog-post">
-        <h1>{{ title }}</h1>
-        <p class="entry-meta byline">By <a href="/about/" rel="author">Adrian Parker</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<time datetime="{{ date | isoDate }}">{{ date | readableDate }}</time>{% if dateModified %}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Updated <time datetime="{{ dateModified | isoDate }}">{{ dateModified | readableDate }}</time>{% endif %}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Reading time:&nbsp;{{ page.rawInput | readingMinutes }} min</p>
-        {% if originallyPublished %}<p class="originally-published">Originally published on <a href="{{ originallyPublished }}">my old blog</a>.</p>{% endif %}
-        <p class="blog-post-summary">
-        {{ summary | safe }}
-        </p>
+{% set entryKind = 'gig' %}
+{% set setlistIds = setlistfm | setlistIds %}
+{% set allPerformers = [headlineArtist].concat(supportArtists or []) %}
+{% set hasSetlistChips = setlistIds | anySetlistChip(allPerformers) %}
 
-        {% set setlistIds = setlistfm | setlistIds %}
-        {% set allPerformers = [headlineArtist].concat(supportArtists or []) %}
-        {% set hasSetlistChips = setlistIds | anySetlistChip(allPerformers) %}
+{#- An act's name, linked to its page if it has one, and its Setlist button.
+    The hub and entry are looked up inside the macro, so a support act can't
+    pick up the headliner's. -#}
+{% macro performer(name, hubs, setlistIds, venue) %}
+{%- set hub = hubs | hubFor(name) -%}
+{%- set entry = setlistIds.get(name) -%}
+{% if hub %}<a href="/gigs/artists/{{ hub.slug }}/">{{ name }}</a>{% else %}{{ name }}{% endif %}
+{%- if entry and not entry.empty %} <button type="button" class="setlist-chip" data-artist="{{ name }}" data-setlist-id="{{ entry.id }}" data-venue="{{ venue }}" title="View setlist">Setlist</button>{% endif %}
+{%- endmacro %}
 
-        <div class="gig-metadata">
-            <table class="gig-metadata-table">
-                <tbody>
-                    <tr>
-                        <th>Headline</th>
-                        <td>
-                            {#- `or false`, as with the setlist entry: setting a name
-                                to undefined inside the support loop below would fall
-                                back to this outer value, linking every support act
-                                to the headliner's hub. -#}
-                            {% set hub = collections.artistHubs | hubFor(headlineArtist) or false %}
-                            {% if hub %}<a href="/gigs/artists/{{ hub.slug }}/">{{ headlineArtist }}</a>{% else %}{{ headlineArtist }}{% endif %}
-                            {% set entry = setlistIds.get(headlineArtist) %}
-                            {% if entry and not entry.empty %}
-                            <button type="button" class="setlist-chip" data-artist="{{ headlineArtist }}" data-setlist-id="{{ entry.id }}" data-venue="{{ venue }}" title="View setlist">Setlist <span class="setlist-chip-arrow">&#8250;</span></button>
-                            {% endif %}
-                        </td>
-                    </tr>
-                    {% if supportArtists and supportArtists.length %}
-                    <tr>
-                        <th>Support</th>
-                        <td>
-                            {% for artist in supportArtists %}
-                            {% set hub = collections.artistHubs | hubFor(artist) or false %}
-                            {% if hub %}<a href="/gigs/artists/{{ hub.slug }}/">{{ artist }}</a>{% else %}{{ artist }}{% endif %}
-                            {% set entry = setlistIds.get(artist) or false %}
-                            {% if entry and not entry.empty %}
-                            <button type="button" class="setlist-chip" data-artist="{{ artist }}" data-setlist-id="{{ entry.id }}" data-venue="{{ venue }}" title="View setlist">Setlist <span class="setlist-chip-arrow">&#8250;</span></button>
-                            {% endif %}
-                            {% if not loop.last %}, {% endif %}
-                            {% endfor %}
-                        </td>
-                    </tr>
-                    {% endif %}
-                    <tr>
-                        <th>Venue</th>
-                        {% set venueHub = collections.venueHubs | hubFor(venue) %}
-                        <td>{% if venueHub %}<a href="/gigs/venues/{{ venueHub.slug }}/">{{ venue }}</a>{% else %}{{ venue }}{% endif %}</td>
-                    </tr>
-                    <tr>
-                        <th>Location</th>
-                        <td>{{ city }}, {{ country }}</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
+<article class="blog-post article">
+    {% include "partials/article-header.njk" %}
 
+    <dl class="gig-facts">
+        <dt>Headline</dt>
+        <dd>{{ performer(headlineArtist, collections.artistHubs, setlistIds, venue) }}</dd>
+        {% if supportArtists and supportArtists.length %}
+        <dt>Support</dt>
+        <dd class="performers">
+            {% for artist in supportArtists %}
+            <span>{{ performer(artist, collections.artistHubs, setlistIds, venue) }}{% if not loop.last %},{% endif %}</span>
+            {% endfor %}
+        </dd>
+        {% endif %}
+        {% set venueHub = collections.venueHubs | hubFor(venue) %}
+        <dt>Venue</dt>
+        <dd>{% if venueHub %}<a href="/gigs/venues/{{ venueHub.slug }}/">{{ venue }}</a>{% else %}{{ venue }}{% endif %}, {{ city }}, {{ country }}</dd>
+    </dl>
+
+    <div class="prose">
         {{ content | safe }}
+    </div>
 
-        {% if photos %}
+    {% if photos %}
+    <section class="gig-photos">
         <h2>Photos from the gig</h2>
         {% slideshow photos, title %}
-        {% endif %}
+    </section>
+    {% endif %}
 
-        {% set entryCollection = collections.gig %}
-        {% set entryKind = 'gig' %}
-        {% include "partials/entry-nav.njk" %}
-
-    </article>
-</div>
+    {% set readNext = collections.gig | moreGigs(page.url, collections.artistHubs, collections.venueHubs) %}
+    {% include "partials/read-next.njk" %}
+</article>
 
 {% if hasSetlistChips %}
 <div class="setlist-modal-overlay gig-setlist-modal" id="setlist-modal-overlay" hidden>

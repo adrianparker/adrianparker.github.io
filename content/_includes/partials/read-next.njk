@@ -1,0 +1,18 @@
+{#
+  Links at the end of a post or gig. `readNext` comes from moreGigs() or
+  morePosts() in lib/read-next.mjs.
+#}
+{% if readNext.length %}
+<nav class="read-next" aria-label="Read next">
+    {% for group in readNext %}
+    <div>
+        <h2>{{ group.heading }}</h2>
+        <ul>
+            {% for item in group.items %}
+            <li><a href="{{ item.url }}">{{ item.label }}</a> <time datetime="{{ item.date | isoDate }}">{{ item.date | shortDate }}</time></li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endfor %}
+</nav>
+{% endif %}

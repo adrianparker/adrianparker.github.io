@@ -3,7 +3,7 @@
  *
  * These assert on the rendered DOM rather than on substrings of the built
  * CSS. The previous versions checked that _site/index.css contained the
- * literal text ".video-wrapper" and ".gig-metadata", which broke on any
+ * literal text ".video-wrapper" and ".gig-facts", which broke on any
  * CSS rename even when the site was perfectly correct, and passed happily
  * if the class was in the stylesheet but missing from the page.
  */
@@ -150,40 +150,45 @@ describe('Smoke Tests - Gig Post Type', function () {
     expect(fs.existsSync(sitePath(...GIG_POST))).to.be.true;
   });
 
-  it('should render the gig metadata card with its fields', function () {
-    const $ = load(...GIG_POST);
-    const card = $('.gig-metadata');
+  const factsOf = ($) => {
+    const facts = $('.article dl.gig-facts');
+    expect(facts, 'gig facts').to.have.lengthOf(1);
+    return Object.fromEntries(facts.children('dt').map((_, dt) =>
+      [[$(dt).text().trim(), $(dt).next('dd').text().replace(/\s+/g, ' ').trim()]]).get());
+  };
 
-    expect(card, 'gig metadata card').to.have.lengthOf(1);
-
-    const rows = card.find('tr');
-    expect(rows.length, 'metadata rows').to.be.greaterThan(2);
-
-    const labels = rows.map((_, tr) => $(tr).find('th').text().trim()).get();
-    expect(labels).to.include.members(['Headline', 'Venue']);
-    expect(labels, 'date shown in entry-meta only').to.not.include('Date');
-
-    expect(card.text()).to.contain('The Datsuns');
-    expect(card.text()).to.contain('Underworld');
+  it('should render the gig facts, with city and country on the venue line', function () {
+    const facts = factsOf(load(...GIG_POST));
+    // No Location or Date: location is on the Venue line, date above the title.
+    expect(Object.keys(facts)).to.deep.equal(['Headline', 'Venue']);
+    expect(facts.Headline).to.equal('The Datsuns');
+    const { data } = matter.read(path.join('content', 'posts', 'gigs', `${GIG_POST[2]}.md`));
+    expect(facts.Venue).to.equal(`Underworld, London, ${data.country}`);
   });
 
-  it('should style the gig metadata card it renders', function () {
-    const $ = load(...GIG_POST);
-    const cardClass = $('.gig-metadata').attr('class');
-    expect(cardClass).to.be.a('string');
-    expect(read('index.css')).to.include(`.${cardClass.split(/\s+/)[0]}`);
+  it('should list support acts in the gig facts', function () {
+    const facts = factsOf(load(...GIG_POST_WITH_CHIPS));
+    expect(Object.keys(facts)).to.deep.equal(['Headline', 'Support', 'Venue']);
+    expect(facts.Support).to.contain("KK's Priest");
+    expect(facts.Venue).to.match(/^The Wiltern, Los Angeles, \S/);
+  });
+
+  it('should style the gig facts it renders', function () {
+    expect(load(...GIG_POST)('dl.gig-facts')).to.have.lengthOf(1);
+    expect(read('index.css')).to.include('.gig-facts');
   });
 
   it('should not render a setlist.fm or Spotify link row on a gig post', function () {
     const $ = load(...GIG_POST_WITH_CHIPS);
-    expect($('.gig-metadata a.external-link'), 'external-link row').to.have.lengthOf(0);
-    expect($('.gig-metadata').text()).to.not.contain('setlist.fm');
-    expect($('.gig-metadata').text()).to.not.contain('Spotify');
+    expect($('.gig-facts'), 'gig facts').to.have.lengthOf(1);
+    expect($('.gig-facts a.external-link'), 'external-link row').to.have.lengthOf(0);
+    expect($('.gig-facts').text()).to.not.contain('setlist.fm');
+    expect($('.gig-facts').text()).to.not.contain('Spotify');
   });
 
   it('should render a setlist chip next to the headline and each support artist that has an id', function () {
     const $ = load(...GIG_POST_WITH_CHIPS);
-    const chips = $('.gig-metadata .setlist-chip');
+    const chips = $('.gig-facts .setlist-chip');
     expect(chips, 'setlist chips').to.have.lengthOf(2);
 
     const byArtist = chips.map((_, el) => $(el).attr('data-artist')).get();
@@ -199,14 +204,14 @@ describe('Smoke Tests - Gig Post Type', function () {
 
   it('should not render a setlist chip for a performer whose id is marked :empty', function () {
     const $ = load(...GIG_POST);
-    expect($('.gig-metadata .setlist-chip'), 'suppressed chip').to.have.lengthOf(0);
+    expect($('.gig-facts .setlist-chip'), 'suppressed chip').to.have.lengthOf(0);
   });
 
   // #208: a support act with no setlist of its own used to inherit the
   // headliner's chip, so clicking "Ivy" opened Teen Jesus's setlist.
   it('should not give a support act without a setlist the headliner\'s chip', function () {
     const $ = load('posts', 'gigs', '20260523-Teen-Jesus-and-the-Jean-Teasers-San-Fran-Wellington', 'index.html');
-    const chips = $('.gig-metadata .setlist-chip');
+    const chips = $('.gig-facts .setlist-chip');
     expect(chips.map((_, el) => $(el).attr('data-artist')).get()).to.deep.equal(['Teen Jesus & the Jean Teasers']);
   });
 
@@ -218,7 +223,7 @@ describe('Smoke Tests - Gig Post Type', function () {
       const { data } = matter(fs.readFileSync(path.join(gigsDir, file), 'utf8'));
       const ids = parseSetlistIds(data.setlistfm);
       const $ = load('posts', 'gigs', file.replace(/\.md$/, ''), 'index.html');
-      $('.gig-metadata .setlist-chip').each((_, el) => {
+      $('.gig-facts .setlist-chip').each((_, el) => {
         const artist = $(el).attr('data-artist');
         const entry = ids.get(artist);
         expect(entry, `${file}: chip for ${artist} has no setlistfm entry`).to.exist;
@@ -258,6 +263,7 @@ describe('Smoke Tests - Gig Post Type', function () {
     });
 
     expect(slideshow.find('.slideshow-status').text()).to.equal(`${manifest.photos.length} photos - The Datsuns @ Underworld, London`);
+    expect(slideshow.find('.slideshow-status .visually-hidden').text()).to.equal(' - The Datsuns @ Underworld, London');
     expect(slideshow.find('.slideshow-count').text()).to.equal(`${manifest.photos.length} photos`);
     expect(slideshow.find('.slideshow-prev, .slideshow-next')).to.have.lengthOf(2);
     expect($('script[src="/slideshow.js"]'), 'enhancement script').to.have.lengthOf(1);
@@ -1238,7 +1244,10 @@ describe('Smoke Tests - Template semantics (#254)', function () {
   });
 
   it('should give content pages a banner, and app pages exactly one', function () {
-    expect(load('posts', 'Last-Ever-Last-Ever', 'index.html')('body > #layout header, body > header')).to.have.lengthOf(1);
+    // A <header> inside these is that section's heading, not a banner landmark.
+    const $ = load('posts', 'Last-Ever-Last-Ever', 'index.html');
+    const banners = $('header').filter((_, el) => $(el).parents('article, aside, main, nav, section').length === 0);
+    expect(banners, 'one banner').to.have.lengthOf(1);
     const app = load('Gig-History', 'index.html');
     expect(app('#sidebar header'), 'no second banner in the app sidebar').to.have.lengthOf(0);
   });
@@ -1307,15 +1316,48 @@ describe('Smoke Tests - Template semantics (#254)', function () {
     expect(form.find('.subscribe-honeypot input').attr('name')).to.equal('b_03ecfd735d95e029717463a19_0a7baede86');
   });
 
-  it('should show a byline with the published date on posts and gigs', function () {
-    for (const parts of [['posts', 'Last-Ever-Last-Ever', 'index.html'], ['posts', 'gigs', '20250316-Shihad-Meow-Nui-Wellington', 'index.html']]) {
+  it('should head posts and gigs with a tag, date and reading time, and no byline', function () {
+    const cases = [
+      ['Post', '2026-01-11', ['posts', 'Last-Ever-Last-Ever', 'index.html']],
+      ['Gig', '2025-03-16', ['posts', 'gigs', '20250316-Shihad-Meow-Nui-Wellington', 'index.html']]
+    ];
+    for (const [tag, date, parts] of cases) {
       const $ = load(...parts);
-      const byline = $('.blog-post .byline');
-      expect(byline.find('a[rel="author"]').attr('href'), parts.join('/')).to.equal('/about/');
-      expect(byline.text()).to.contain('By Adrian Parker');
-      expect(byline.find('time').first().attr('datetime')).to.match(/^\d{4}-\d{2}-\d{2}$/);
-      expect(byline.text()).to.match(/Reading time:\s*\d+ min\b/);
+      const where = parts.join('/');
+      expect($('.article .byline, .article a[rel="author"]'), where).to.have.lengthOf(0);
+      expect($('.article').text().replace(/\s+/g, ' '), where).to.not.contain('By Adrian Parker');
+
+      // The author is still named for machines.
+      expect($('meta[name="author"]').attr('content'), where).to.equal('Adrian Parker');
+      const nodes = $('script[type="application/ld+json"]').map((_, el) => JSON.parse($(el).text())).get()
+        .flatMap((block) => block['@graph'] ?? [block]);
+      const entry = nodes.find((n) => ['BlogPosting', 'Review'].includes(n['@type']));
+      expect(JSON.stringify(entry?.author), where).to.match(/Adrian Parker|#person/);
+
+      const meta = $('.article .entry-meta');
+      expect(meta.find('.entry-tag').text().trim(), where).to.equal(tag);
+      expect(meta.find('time').first().attr('datetime'), where).to.equal(date);
+      expect(meta.text(), where).to.match(/\b\d+ min\b/);
     }
+  });
+
+  it('should head a gig with the act and its place, keeping the full title in <title>', function () {
+    const $ = load('posts', 'gigs', '20261029-Mudhoney-Meow-Nui-Wellington', 'index.html');
+    expect($('h1').text()).to.equal('Mudhoney');
+    expect($('.article-place').text()).to.equal('Meow Nui, Wellington');
+    expect($('title').text()).to.contain('Mudhoney @ Meow Nui, Wellington');
+  });
+
+  it('should head a gig not named "Act @ Venue" with its whole title', function () {
+    const $ = load('posts', 'gigs', '20260904-The-Night-Before-Newtown-Community-Centre-and-Moon-Wellington', 'index.html');
+    expect($('h1').text()).to.equal('The Night Before (Great Sounds Great) 2026');
+    expect($('.article-place').text()).to.equal('Newtown Community Centre & Moon, Wellington');
+  });
+
+  it('should note under the summary where an entry was originally published', function () {
+    const note = load('posts', 'Brighton-Weekend', 'index.html')('.article .blog-post-summary + .originally-published');
+    expect(note).to.have.lengthOf(1);
+    expect(note.find('a').attr('href')).to.equal('https://iceknife.blogspot.com/2007/07/brighton-weekend.html');
   });
 
   it('should show a reading time on every entry on the home page', function () {
@@ -1424,12 +1466,22 @@ describe('Smoke Tests - Internal linking (#256)', function () {
     }
   });
 
-  it('should link older and newer entries within the same collection', function () {
-    const $ = load('posts', 'gigs', '20260320-The-Datsuns-San-Fran-Wellington', 'index.html');
-    expect($('.entry-nav a[rel="prev"]').attr('href')).to.match(/^\/posts\/gigs\//);
-    expect($('.entry-nav a[rel="next"]').attr('href')).to.match(/^\/posts\/gigs\//);
-    const post = load('posts', 'Tangalooma-Wrecks', 'index.html');
-    expect(post('.entry-nav a').map((_, el) => post(el).attr('href')).get().every((h) => !h.includes('/gigs/'))).to.be.true;
+  it('should offer more to read on every entry: gigs lead to gigs, posts to posts', function () {
+    const isGig = (url) => url.startsWith('/posts/gigs/');
+    const known = new Set(entries.map((e) => e.url));
+    for (const { url, parts } of entries) {
+      const $ = load(...parts);
+      expect($('nav.read-next[aria-label]'), url).to.have.lengthOf(1);
+      const links = $('.read-next a').map((_, a) => $(a).attr('href')).get();
+      expect(links, url).to.not.be.empty;
+      expect(links, `${url}: lists itself`).to.not.include(url);
+      expect(new Set(links).size, `${url}: repeats a link`).to.equal(links.length);
+      for (const link of links) {
+        expect(known.has(link), `${url} -> ${link}: an entry`).to.be.true;
+        expect(fs.existsSync(sitePath(link, 'index.html')), `${url} -> ${link}: built`).to.be.true;
+        expect(isGig(link), `${url} -> ${link}: same collection`).to.equal(isGig(url));
+      }
+    }
   });
 
   it('should build hubs for The Datsuns and Meow Nui listing every matching review', function () {
@@ -1451,21 +1503,21 @@ describe('Smoke Tests - Internal linking (#256)', function () {
     expect(sitemap).to.contain('https://www.adrianparker.com/gigs/artists/the-datsuns/');
     expect(sitemap).to.contain('https://www.adrianparker.com/gigs/venues/meow-nui/');
     const $ = load('posts', 'gigs', '20260320-The-Datsuns-San-Fran-Wellington', 'index.html');
-    expect($('.gig-metadata a[href="/gigs/artists/the-datsuns/"]').text()).to.equal('The Datsuns');
-    expect($('.gig-metadata a[href="/gigs/venues/san-fran/"]').text()).to.equal('San Fran');
+    expect($('.gig-facts a[href="/gigs/artists/the-datsuns/"]').text()).to.equal('The Datsuns');
+    expect($('.gig-facts a[href="/gigs/venues/san-fran/"]').text()).to.equal('San Fran');
     // Warm Leather has one review, so no hub, and must not borrow the headliner's.
-    expect($('.gig-metadata a[href="/gigs/artists/the-datsuns/"]')).to.have.lengthOf(1);
+    expect($('.gig-facts a[href="/gigs/artists/the-datsuns/"]')).to.have.lengthOf(1);
   });
 });
 
 describe('Smoke Tests - Wine Cork content and gig dates (#259)', function () {
   this.timeout(30000);
 
-  // No Date row in the facts table: it was dropped as a duplicate on
-  // 2026-11-01, and the byline now carries the date in a <time> (#254).
-  it('should carry the Shihad gig date machine-readably in the byline', function () {
+  // No Date row in the facts: it was dropped as a duplicate on
+  // 2026-11-01, and the line above the title carries it in a <time> (#254).
+  it('should carry the Shihad gig date machine-readably above the title', function () {
     const $ = load('posts', 'gigs', '20250316-Shihad-Meow-Nui-Wellington', 'index.html');
-    expect($('.byline time').first().attr('datetime')).to.equal('2025-03-16');
+    expect($('.article .entry-meta time').first().attr('datetime')).to.equal('2025-03-16');
   });
 
   it('should give the Wine Cork post a quick answer and common questions', function () {
@@ -1477,8 +1529,8 @@ describe('Smoke Tests - Wine Cork content and gig dates (#259)', function () {
 
   it('should show and advertise the Wine Cork post\'s modified date', function () {
     const $ = load(...PHOTO_POST);
-    expect($('.byline').text()).to.contain('Updated');
-    expect($('.byline time').last().attr('datetime')).to.equal('2026-11-15');
+    expect($('.article .entry-meta').text()).to.contain('Updated');
+    expect($('.article .entry-meta time').last().attr('datetime')).to.equal('2026-11-15');
     expect($('meta[property="article:modified_time"]').attr('content')).to.equal('2026-11-15');
     const $sitemap = cheerio.load(read('sitemap.xml'), { xmlMode: true });
     const entry = $sitemap('url').filter((_, el) => $sitemap(el).find('loc').text().endsWith('/Wine-Cork-Notice-Board-How-To/'));

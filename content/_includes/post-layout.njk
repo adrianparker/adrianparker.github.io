@@ -1,19 +1,14 @@
 ---
 layout: base-layout.njk
 ---
-<div class="post">
-    <article class="blog-post">
-		<h1>{{ title }}</h1>
-		<p class="entry-meta byline">By <a href="/about/" rel="author">Adrian Parker</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<time datetime="{{ date | isoDate }}">{{ date | readableDate }}</time>{% if dateModified %}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Updated <time datetime="{{ dateModified | isoDate }}">{{ dateModified | readableDate }}</time>{% endif %}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Reading time:&nbsp;{{ page.rawInput | readingMinutes }} min</p>
-		{% if originallyPublished %}<p class="originally-published">Originally published on <a href="{{ originallyPublished }}">my old blog</a>.</p>{% endif %}
-		<p class="blog-post-summary">
-        {{ summary | safe }}
-		</p>
+{% set entryKind = 'post' %}
+<article class="blog-post article">
+    {% include "partials/article-header.njk" %}
 
+    <div class="prose">
         {{ content | safe }}
+    </div>
 
-        {% set entryCollection = collections.post %}
-        {% set entryKind = 'post' %}
-        {% include "partials/entry-nav.njk" %}
-	</article>
-</div>
+    {% set readNext = collections.post | morePosts(page.url) %}
+    {% include "partials/read-next.njk" %}
+</article>

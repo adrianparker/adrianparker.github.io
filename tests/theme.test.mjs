@@ -291,7 +291,8 @@ describe('Theme', function () {
 
     const PAGES = {
       'posts/gigs/20261029-Mudhoney-Meow-Nui-Wellington/index.html': [
-        '.blog-post > p:not([class])', '.blog-post > h1', '.entry-meta', '.slideshow-caption',
+        '.prose > p:not([class])', '.article h1', '.entry-meta', '.slideshow-caption',
+        '.entry-tag', '.gig-facts dt', '.setlist-chip', '.read-next time',
         '.privacy-notice-text', '.subscribe_button', '.gig-setlist-modal .setlist-modal-label'
       ],
       'Gig-History/index.html': ['.gig-history-app .count', '.gig-history-app tbody td', '.gig-history-app thead th'],

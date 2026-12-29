@@ -79,3 +79,14 @@ These follow the approved design, but the spec doesn't mention them:
 - **The default sharing image is still a small card.** The new portrait is 550px, too small for a large one. About keeps that image, not its own phone portrait.
 - **Pure's grid stylesheet is gone**, along with the external-link and RSS icons, because nothing uses them. One post had an external-link icon in its text, so that link is now plain.
 - **The sidebar no longer animates** when it collapses. The design doesn't call for it.
+
+**PR 5, articles.** All three "What to read next" examples come out exactly as the spec lists them. No page scrolls sideways at 320px, 768px or 1280px. Variations and choices:
+
+- **"Originally published on my old blog" sits 8px under the summary**, closer than the usual 28px, so the two read together.
+- **Quoted emails stay at the normal text size.** The drawn quote style is 15% larger, which suits the single line in When Grandfather Met the Queen but not the whole emails in the World Cup scam post. Quotes of more than one paragraph keep the bar and colour only.
+- **Each act stays on one line with its Setlist button.** Live Earth has 18 support acts, and names were splitting from their buttons.
+- **The gig's title is gone from the slideshow's badge**, as drawn. Screen readers still get it.
+- **Tall photos are limited to 640px high** by the size written into the page, not by the stylesheet, so they keep their shape and the text doesn't jump as they load.
+- **The subscribe form after an article is in a bordered panel**, as drawn. PR 3 left the panel out.
+- **About and Email updates use the same text spacing as articles**, so all the pages match.
+- **Artist and venue pages keep their full dates and wording.** Dates in their tables no longer break across two lines.

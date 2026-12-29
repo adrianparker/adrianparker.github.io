@@ -7,10 +7,11 @@ layout: base-layout.njk
   content/gigs/artists.njk and venues.njk; see lib/hubs.mjs.
 #}
 <div class="post">
-    <article class="blog-post hub">
+    <article class="blog-post article">
         <h1 class="page-title">{{ hubHeading }}</h1>
         <p class="blog-post-summary">{{ hubLede }}</p>
 
+        <div class="prose">
         <h2>Reviews</h2>
         <ul class="hub-reviews">
             {% for review in hub.reviews %}
@@ -38,5 +39,6 @@ layout: base-layout.njk
         {% endif %}
 
         <p><a href="/gigs/">All gig reviews</a></p>
+        </div>
     </article>
 </div>

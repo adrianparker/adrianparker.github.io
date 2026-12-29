@@ -1,5 +1,5 @@
 import { expect } from "chai";
-import { renderMarkdown, stripHeadings, readableDate, isoDate, limit, markdownLibrary } from "../../lib/filters.mjs";
+import { renderMarkdown, stripHeadings, readableDate, fullDate, shortDate, isoDate, limit, markdownLibrary } from "../../lib/filters.mjs";
 
 describe("filters — limit", () => {
   it("returns the first n items", () => {
@@ -84,6 +84,32 @@ describe("filters — readableDate", () => {
 
   it("throws on an unparseable Date", () => {
     expect(() => readableDate(new Date("not a date"))).to.throw(TypeError);
+  });
+});
+
+describe("filters — fullDate", () => {
+  it("formats without the weekday", () => {
+    expect(fullDate(new Date("2026-07-19T00:00:00Z"))).to.equal("19 July 2026");
+  });
+
+  it("throws on a non-Date or an unparseable one", () => {
+    expect(() => fullDate("2026-07-19")).to.throw(TypeError, "fullDate");
+    expect(() => fullDate(new Date("not a date"))).to.throw(TypeError, "fullDate");
+  });
+});
+
+describe("filters — shortDate", () => {
+  it("formats with a short month", () => {
+    expect(shortDate(new Date("2026-07-19T00:00:00Z"))).to.equal("19 Jul 2026");
+  });
+
+  it("shortens September to Sep, not en-GB's Sept", () => {
+    expect(shortDate(new Date("2026-09-04T00:00:00Z"))).to.equal("4 Sep 2026");
+  });
+
+  it("throws on a non-Date or an unparseable one", () => {
+    expect(() => shortDate(undefined)).to.throw(TypeError, "shortDate");
+    expect(() => shortDate(new Date("not a date"))).to.throw(TypeError, "shortDate");
   });
 });
 
