@@ -1,0 +1,21 @@
+{#
+  A page of posts and gigs, newest first: the current page of a paginated
+  list. A gig is titled as it is on its own page, by name with the venue below.
+#}
+<div class="entries">
+    {%- for entry in pagination.items %}
+    {%- set isGig = 'gig' in entry.data.tags %}
+    <article class="entry">
+        <p class="entry-meta">
+            <span class="entry-tag{{ ' is-gig' if isGig }}">{{ 'Gig' if isGig else 'Post' }}</span>
+            <time datetime="{{ entry.date | isoDate }}">{{ entry.date | shortDate }}</time>
+            <span>{{ entry.page.rawInput | readingMinutes }} min</span>
+        </p>
+        <h2 class="entry-title"><a href="{{ entry.url }}">{{ entry.data.title | gigName if isGig else entry.data.title }}</a></h2>
+        {%- if isGig %}
+        <p class="entry-place">{{ entry.data.venue }}, {{ entry.data.city }}</p>
+        {%- endif %}
+        <p class="entry-summary">{{ entry.data.summary | safe }}</p>
+    </article>
+    {%- endfor %}
+</div>

@@ -110,7 +110,7 @@ tags: ['post']
 ---
 ```
 
-Keep the key order above. Body starts with an `##` heading. Place a `<!-- excerpt -->` marker after the first paragraph or two — everything before it becomes the index-page excerpt.
+Keep the key order above. Body starts with an `##` heading. Lists show the `summary`, not the opening of the post. Older posts have an `<!-- excerpt -->` marker, which nothing reads now.
 
 Optional extra tags alongside `post`: free-form topic tags such as `diving`.
 

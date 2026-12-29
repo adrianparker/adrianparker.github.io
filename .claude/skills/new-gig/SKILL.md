@@ -50,7 +50,7 @@ npm run new-gig -- <artist> <YYYY-MM-DD> --photos
 
 `npm run new-gig` refuses to overwrite an existing file, refuses if a gig post already exists for that date, and (with `--photos`) refuses if no photo manifest exists yet for the stem.
 
-The stub's body is two placeholder paragraphs around an `<!-- excerpt -->` marker. Steps 4–5 replace it with the real review.
+The stub's body is two placeholder paragraphs. Steps 4–5 replace it with the real review.
 
 ## 4. Interview Adrian
 
@@ -87,7 +87,7 @@ Read **every** post in `content/posts/gigs/` before drafting. Skip `template.hmm
 What to carry over (check these against the posts again each time rather than trusting this list):
 
 - First person, plain and conversational, with dry self-deprecating asides ("Serves me right for dilly-dallying", "Should have done my research"). Never gushing, never reviewer-speak.
-- **Opens with the personal angle** — why he cared about this band, his history with them, who got him there — in one short paragraph, then `<!-- excerpt -->`. The opening paragraph is the index-page excerpt, so it must stand alone.
+- **Opens with the personal angle** — why he cared about this band, his history with them, who got him there — in one short paragraph.
 - Per-act `## Act Name` sections, support acts first and the headliner last, once there is more than one act worth discussing. A short single-act post can be a few plain paragraphs with no headings.
 - Honest about duds and the unremarkable ("good, but unremarkable", "this isn't bad") as readily as raves.
 - **Links to at least two related pages here**: another review of the same act or venue, a hub (`/gigs/artists/…`, `/gigs/venues/…`), or a related post. Find candidates with `grep -rl "<act or venue>" content/posts`, and only link where the sentence earns it.
@@ -156,8 +156,6 @@ photos: ''
 ---
 
 Opening paragraph.
-
-<!-- excerpt -->
 
 Rest of the review.
 ```

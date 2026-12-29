@@ -290,6 +290,7 @@ describe('Theme', function () {
     }, selectors);
 
     const PAGES = {
+      'index.html': ['.entry-meta', '.entry-place', '.entry-summary', '.entry-tag', '.pager-range', '.pager a[aria-current]'],
       'posts/gigs/20261029-Mudhoney-Meow-Nui-Wellington/index.html': [
         '.prose > p:not([class])', '.article h1', '.entry-meta', '.slideshow-caption',
         '.entry-tag', '.gig-facts dt', '.setlist-chip', '.read-next time',

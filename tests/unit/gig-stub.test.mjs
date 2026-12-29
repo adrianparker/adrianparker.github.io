@@ -194,7 +194,7 @@ describe("gig-stub — renderGigStub", () => {
     expect(data.country).to.equal("New Zealand");
     expect(data.setlistfm).to.equal("Beastwars:734cb29d, Soft Bait:634cae87:empty, Pull Down The Sun:734cae81");
     expect(data.photos).to.equal("20251122-Beastwars-Meow-Nui-Wellington");
-    expect(content).to.include("<!-- excerpt -->");
+    expect(content).to.not.include("<!-- excerpt -->");
   });
 
   it("escapes an embedded single quote YAML-style", () => {

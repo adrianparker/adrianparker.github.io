@@ -4,22 +4,14 @@ title: Apps
 metadesc: Interactive tools and web apps built by Adrian Parker, all running entirely in your browser.
 permalink: /apps/index.html
 ---
-<h1 class="visually-hidden">Apps</h1>
-<div class="posts">
-    <hr>
-
-    {% for app in collections.app | reverse %}
-
-    <section>
-        <p class="entry-meta">{{ app.data.date | readableDate }}</p>
-        <h2 class="entry-title"><a href="{{ app.page.url | url }}">{{ app.data.title }}</a></h2>
-        <p class="blog-post-summary">
-            {{ app.data.summary | safe }}
-        </p>
-
-        <a href="{{ app.page.url | url }}">Open {{ app.data.title }}...</a>
-    </section>
-    <hr>
-
-    {% endfor %}
+<div class="list-page is-apps">
+    <h1 class="page-title">Apps</h1>
+    <div class="entries">
+        {%- for app in collections.app | reverse %}
+        <article class="entry">
+            <h2 class="entry-title"><a href="{{ app.url }}">{{ app.data.title }}</a></h2>
+            <p class="entry-summary">{{ app.data.summary | safe }}</p>
+        </article>
+        {%- endfor %}
+    </div>
 </div>

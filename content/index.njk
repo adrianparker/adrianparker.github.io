@@ -1,37 +1,19 @@
 ---
 layout: base-layout.njk
-title: AdrianParker.com
-htmlTitle: 'Adrian Parker: posts, gig reviews and apps, Wellington NZ'
-metadesc: Writing by Adrian Parker, on topics like product management, finance, software, investment, and travel; adorned with whimsical anecdotes about life.
+pagination:
+  data: collections.homePagePosts
+  size: 20
+  addAllPagesToCollections: true
+permalink: "{% if pagination.pageNumber %}/page/{{ pagination.pageNumber + 1 }}{% endif %}/index.html"
+# The first page is the home page, titled for the whole site. Later pages need
+# titles and descriptions of their own.
+eleventyComputed:
+  title: "{% if pagination.pageNumber %}Posts and gigs, page {{ pagination.pageNumber + 1 }}{% else %}AdrianParker.com{% endif %}"
+  htmlTitle: "{% if not pagination.pageNumber %}Adrian Parker: posts, gig reviews and apps, Wellington NZ{% endif %}"
+  metadesc: "{% if pagination.pageNumber %}Posts and gig reviews by Adrian Parker, newest first: page {{ pagination.pageNumber + 1 }}.{% else %}Writing by Adrian Parker, on topics like product management, finance, software, investment, and travel; adorned with whimsical anecdotes about life.{% endif %}"
 ---
-{#- The home page is a front page, not an archive. Everything older stays
-    reachable through /posts/ and /gigs/, which are unbounded and linked
-    both here and in the nav. -#}
-<h1 class="visually-hidden">{{ site.name }}</h1>
-<div class="posts">
-    <hr>
-
-    {% for post in collections.homePagePosts | limit(10) %}
-
-    <section>
-        <p class="entry-meta">{{ post.data.date | readableDate }}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Reading time:&nbsp;{{ post.page.rawInput | readingMinutes }} min</p>
-        <h2 class="entry-title"><a href="{{ post.page.url | url }}">{{ post.data.title }}</a></h2>
-        <p class="blog-post-summary">
-        {{ post.data.summary | safe }}
-        </p>
-            {{ post.page.excerpt | md | stripHeadings | safe }}
-
-            <a href="{{ post.page.url | url }}">Read more...</a>
-    </section>
-    <hr>
-
-    {% endfor %}
-
-    <section class="posts-archive-links">
-        <p>
-            That's the ten most recent. There are
-            <a href="/posts/">{{ collections.post | length }} posts</a> and
-            <a href="/gigs/">{{ collections.gig | length }} gigs</a> in all.
-        </p>
-    </section>
+<div class="list-page">
+    <h1 class="page-title">Posts and gigs</h1>
+    {% include "partials/entries.njk" %}
+    {% include "partials/pager.njk" %}
 </div>

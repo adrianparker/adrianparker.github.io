@@ -1,5 +1,5 @@
 import { expect } from "chai";
-import { renderMarkdown, stripHeadings, readableDate, fullDate, shortDate, isoDate, limit, markdownLibrary } from "../../lib/filters.mjs";
+import { readableDate, fullDate, shortDate, isoDate, limit, markdownLibrary } from "../../lib/filters.mjs";
 
 describe("filters — limit", () => {
   it("returns the first n items", () => {
@@ -113,43 +113,42 @@ describe("filters — shortDate", () => {
   });
 });
 
-describe("filters — renderMarkdown", () => {
+describe("filters — markdownLibrary", () => {
   it("renders markdown to HTML", () => {
-    expect(renderMarkdown("*hello*").trim()).to.equal("<p><em>hello</em></p>");
+    expect(markdownLibrary.render("*hello*").trim()).to.equal("<p><em>hello</em></p>");
   });
 
-  it("returns empty output for empty input rather than throwing", () => {
-    expect(renderMarkdown()).to.equal("");
-    expect(renderMarkdown("")).to.equal("");
+  it("returns empty output for empty input", () => {
+    expect(markdownLibrary.render("")).to.equal("");
   });
 
   it("passes inline HTML through, which posts rely on", () => {
-    expect(renderMarkdown('<div class="x">raw</div>')).to.contain('<div class="x">raw</div>');
+    expect(markdownLibrary.render('<div class="x">raw</div>')).to.contain('<div class="x">raw</div>');
   });
 
   it("supports footnotes", () => {
-    const out = renderMarkdown("Text with a note[^1]\n\n[^1]: The note.");
+    const out = markdownLibrary.render("Text with a note[^1]\n\n[^1]: The note.");
     expect(out).to.contain("footnote");
   });
 
   it("does not leak footnote state between renders", () => {
     // Both renders share one markdown-it instance. If footnote state carried
     // over, the second render's ids would be offset from the first.
-    const first = renderMarkdown("A[^1]\n\n[^1]: one.");
-    const second = renderMarkdown("B[^1]\n\n[^1]: two.");
+    const first = markdownLibrary.render("A[^1]\n\n[^1]: one.");
+    const second = markdownLibrary.render("B[^1]\n\n[^1]: two.");
     expect(second.replace(/B|two/g, (m) => (m === "B" ? "A" : "one"))).to.equal(first);
   });
 
   it("gives repeat footnote references ids without a colon", () => {
     // html-validate's valid-id rule only allows letters, digits, - and _.
-    const out = renderMarkdown("A[^1] and again[^1]\n\n[^1]: The note.");
+    const out = markdownLibrary.render("A[^1] and again[^1]\n\n[^1]: The note.");
     expect(out).to.contain('id="fnref1"');
     expect(out).to.contain('id="fnref1-1"');
     expect(out).not.to.match(/fnref\d+:\d+/);
   });
 
   it("points each footnote backref at its repeat reference's dashed id", () => {
-    const out = renderMarkdown("A[^1] and again[^1]\n\n[^1]: The note.");
+    const out = markdownLibrary.render("A[^1] and again[^1]\n\n[^1]: The note.");
     expect(out).to.contain('href="#fnref1"');
     expect(out).to.contain('href="#fnref1-1"');
   });
@@ -159,7 +158,7 @@ describe("filters — renderMarkdown", () => {
   });
 
   it("renders aligned table columns as classes, not inline style attributes", () => {
-    const out = renderMarkdown("| L | R | C |\n|:---|---:|:---:|\n| a | b | c |\n");
+    const out = markdownLibrary.render("| L | R | C |\n|:---|---:|:---:|\n| a | b | c |\n");
     expect(out).to.contain('class="ta-left"');
     expect(out).to.contain('class="ta-right"');
     expect(out).to.contain('class="ta-center"');
@@ -167,23 +166,8 @@ describe("filters — renderMarkdown", () => {
   });
 
   it("leaves unaligned table columns without a class", () => {
-    const out = renderMarkdown("| A |\n|---|\n| a |\n");
+    const out = markdownLibrary.render("| A |\n|---|\n| a |\n");
     expect(out).to.not.contain("class=");
     expect(out).to.not.contain("style=");
-  });
-});
-
-describe("filters — stripHeadings", () => {
-  it("removes headings of every level, with their content and trailing space", () => {
-    const html = '<h2 id="a">A busy day</h2>\n<p>One</p><h3>Sub <em>head</em></h3><p>Two</p><h6>x</h6>';
-    expect(stripHeadings(html)).to.equal("<p>One</p><p>Two</p>");
-  });
-
-  it("leaves other markup, including header elements, alone", () => {
-    expect(stripHeadings("<header><p>Hi</p></header><hr>")).to.equal("<header><p>Hi</p></header><hr>");
-  });
-
-  it("returns an empty string for no input", () => {
-    expect(stripHeadings()).to.equal("");
   });
 });
