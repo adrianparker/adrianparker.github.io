@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from "node:fs";
 
 import pluginRss from "@11ty/eleventy-plugin-rss";
 
-import { markdownLibrary, readableDate, fullDate, shortDate, isoDate, limit } from "./lib/filters.mjs";
+import { markdownLibrary, readableDate, fullDate, shortDate, isoDate, nzDateTime, limit } from "./lib/filters.mjs";
 import { homePagePosts, pageRange } from "./lib/collections.mjs";
 import { photoShortcode, videoShortcode } from "./lib/shortcodes.mjs";
 import { slideshowShortcode } from "./lib/slideshow.mjs";
@@ -112,6 +112,9 @@ export default function (eleventyConfig) {
 
   // YYYY-MM-DD, for the sitemap
   eleventyConfig.addFilter("isoDate", isoDate);
+
+  // the same day as a New Zealand date and time, for the article: meta tags
+  eleventyConfig.addFilter("nzDateTime", nzDateTime);
 
   // truncate a collection — the home page and feed are both capped
   eleventyConfig.addFilter("limit", limit);

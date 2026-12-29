@@ -34,14 +34,14 @@ describe("structured-data — posts", () => {
   it("describes the post, its author and its length", () => {
     const n = node(post, "BlogPosting");
     expect(n).to.include({
-      headline: "T", description: "D", datePublished: "2026-01-01", dateModified: "2026-01-01",
+      headline: "T", description: "D", datePublished: "2026-01-01T00:00:00+13:00", dateModified: "2026-01-01T00:00:00+13:00",
       image: "https://example.com/i.jpg", mainEntityOfPage: "https://example.com/posts/X/", wordCount: 3
     });
     expect(n.author["@id"]).to.equal(PERSON_ID);
   });
 
   it("uses dateModified when there is one", () => {
-    expect(node({ ...post, dateModified: "2026-02-02" }, "BlogPosting").dateModified).to.equal("2026-02-02");
+    expect(node({ ...post, dateModified: "2026-02-02" }, "BlogPosting").dateModified).to.equal("2026-02-02T00:00:00+13:00");
   });
 });
 
@@ -53,7 +53,7 @@ describe("structured-data — gigs", () => {
 
   it("reviews the event, naming every act and the venue", () => {
     const n = node(gig, "Review");
-    expect(n).to.include({ reviewBody: "Loud, very loud", datePublished: "2026-09-11", dateModified: "2026-09-11" });
+    expect(n).to.include({ reviewBody: "Loud, very loud", datePublished: "2026-09-11T00:00:00+12:00", dateModified: "2026-09-11T00:00:00+12:00" });
     expect(n.itemReviewed).to.include({ "@type": "MusicEvent", startDate: "2026-09-11" });
     expect(n.itemReviewed.performer.map((p) => p.name)).to.deep.equal(["A", "B", "C"]);
     expect(n.itemReviewed.location).to.deep.equal({
@@ -65,7 +65,7 @@ describe("structured-data — gigs", () => {
   it("lists every venue of a multi-venue gig, and a later edit", () => {
     const n = node({ ...gig, venue: "Hall, Moon", dateModified: "2026-10-01" }, "Review");
     expect(n.itemReviewed.location.map((v) => v.name)).to.deep.equal(["Hall", "Moon"]);
-    expect(n.dateModified).to.equal("2026-10-01");
+    expect(n.dateModified).to.equal("2026-10-01T00:00:00+13:00");
   });
 });
 
