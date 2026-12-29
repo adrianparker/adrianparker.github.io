@@ -272,9 +272,9 @@ describe('Analytics', function () {
       await context.close();
     });
 
-    it('serves Pure.css and the heading webfont from this origin', async function () {
-      // Both themes render headings in Bebas Neue, so one assertion covers
-      // both colour schemes rather than needing a per-theme font.
+    it('serves Pure.css and both webfonts from this origin', async function () {
+      // Both themes use the same fonts: Bebas Neue for headings, Zilla Slab
+      // for body text.
       for (const colorScheme of ['dark', 'light']) {
         const context = await browser.newContext({ viewport: { width: 1200, height: 800 }, colorScheme });
         const page = await context.newPage();
@@ -284,14 +284,14 @@ describe('Analytics', function () {
           await document.fonts.ready;
           return {
             sheets: [...document.querySelectorAll('link[rel="stylesheet"]')].map((l) => l.getAttribute('href')),
-            fontLoaded: document.fonts.check('1em "Bebas Neue"')
+            loaded: [...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family.replace(/["']/g, ''))
           };
         });
 
         local.sheets.forEach((href) => {
           expect(href, `${href} is same-origin`).to.match(/^\//);
         });
-        expect(local.fontLoaded, `Bebas Neue available in ${colorScheme} theme`).to.be.true;
+        expect(local.loaded, `fonts loaded in ${colorScheme} theme`).to.include.members(['Bebas Neue', 'Zilla Slab']);
         await context.close();
       }
     });

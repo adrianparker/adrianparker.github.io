@@ -49,17 +49,17 @@ const QUARANTINED_CONTROLS = ["reload", "file-input", "reload-status"];
 */
 const PALETTE = {
   "--bg": "var(--color-bg-bottom)",
-  "--panel": "var(--color-bg-top)",
+  "--panel": "var(--color-surface)",
   "--border": "var(--color-rule)",
   "--text": "var(--color-text)",
-  "--muted": "var(--color-muted)",
+  "--muted": "var(--color-subtle)",
   "--accent": "var(--color-accent)",
   "--modal-overlay": "var(--color-modal-overlay)",
   "--modal-shadow": "var(--color-modal-shadow)",
   /*
     Rows sit on --panel, so the stripe and the hover both have to read as a
-    shift away from it. --color-bg-bottom is the site's other surface colour
-    and is a near neighbour in both themes, which keeps the stripe quiet;
+    shift away from it. --color-bg-bottom, the page's own colour, is a near
+    neighbour in both themes, which keeps the stripe quiet;
     --color-hairline is a translucent accent tint, stronger in light than in
     dark, so it goes on hover where being noticeable is the point.
   */
