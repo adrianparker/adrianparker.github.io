@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-12-28T02:16:19.724Z",
+  "generatedAt": "2026-12-28T22:07:37.837Z",
   "timezone": "Pacific/Auckland",
   "periodDays": 180,
-  "periodStart": "2026-07-02",
-  "periodEnd": "2026-12-28",
+  "periodStart": "2026-07-03",
+  "periodEnd": "2026-12-29",
   "totals": {
-    "pageViews": 1470,
-    "visitors": 833,
-    "outboundClicks": 19,
-    "themeToggles": 41,
-    "themeTogglePeople": 8,
+    "pageViews": 1066,
+    "visitors": 841,
+    "outboundClicks": 10,
+    "themeToggles": 16,
+    "themeTogglePeople": 5,
     "notFoundHits": 6,
     "botFlaggedVisits": 12,
     "themeCountries": [
@@ -18,12 +18,12 @@
     ]
   },
   "funnel": {
-    "reported": 833,
+    "reported": 841,
     "flaggedByPostHog": 12,
-    "inferredAutomated": 776,
-    "people": 45,
-    "viewed10Plus": 7,
-    "returned5PlusDays": 5,
+    "inferredAutomated": 787,
+    "people": 42,
+    "viewed10Plus": 5,
+    "returned5PlusDays": 3,
     "inferredMedianSeconds": 0,
     "flaggedReasons": [
       {
@@ -40,32 +40,32 @@
     "compare": [
       {
         "measure": "Sessions",
-        "nzau": 191,
-        "rest": 805,
+        "nzau": 82,
+        "rest": 810,
         "format": "int"
       },
       {
         "measure": "Pages per session",
-        "nzau": 3.38,
-        "rest": 1.02,
+        "nzau": 2.98,
+        "rest": 1.01,
         "format": "2dp"
       },
       {
         "measure": "Single-page sessions",
-        "nzau": 37.7,
-        "rest": 98.8,
+        "nzau": 45.1,
+        "rest": 99.3,
         "format": "percent"
       },
       {
         "measure": "Median time on site",
-        "nzau": 72,
+        "nzau": 53,
         "rest": 0,
         "format": "seconds"
       },
       {
         "measure": "Average time, multi-page sessions",
-        "nzau": 805,
-        "rest": 252,
+        "nzau": 721,
+        "rest": 120,
         "format": "seconds"
       }
     ],
@@ -79,8 +79,8 @@
       "nzau": [
         21,
         5,
-        6,
-        7
+        5,
+        5
       ],
       "rest": [
         0,
@@ -89,29 +89,29 @@
         0
       ]
     },
-    "humanViews": 681,
-    "heavyReaderViews": 594
+    "humanViews": 266,
+    "heavyReaderViews": 183
   },
   "countries": [
     {
       "name": "China",
-      "visitors": 211,
-      "views": 211
+      "visitors": 214,
+      "views": 214
     },
     {
       "name": "United States",
-      "visitors": 203,
-      "views": 209
+      "visitors": 208,
+      "views": 214
     },
     {
       "name": "Hong Kong",
-      "visitors": 105,
-      "views": 105
+      "visitors": 106,
+      "views": 106
     },
     {
       "name": "Singapore",
-      "visitors": 104,
-      "views": 106
+      "visitors": 105,
+      "views": 105
     },
     {
       "name": "Germany",
@@ -120,18 +120,18 @@
     },
     {
       "name": "The Netherlands",
-      "visitors": 28,
-      "views": 37
-    },
-    {
-      "name": "New Zealand",
-      "visitors": 24,
-      "views": 625
+      "visitors": 27,
+      "views": 27
     },
     {
       "name": "Japan",
       "visitors": 24,
       "views": 24
+    },
+    {
+      "name": "New Zealand",
+      "visitors": 21,
+      "views": 223
     },
     {
       "name": "South Korea",
@@ -145,7 +145,7 @@
     },
     {
       "name": "United Kingdom",
-      "visitors": 7,
+      "visitors": 6,
       "views": 13
     },
     {
@@ -174,43 +174,43 @@
       "city": "Beijing",
       "countryCode": "CN",
       "country": "China",
-      "visitors": 99
+      "visitors": 100
     },
     {
       "city": "Hong Kong",
       "countryCode": "HK",
       "country": "Hong Kong",
-      "visitors": 99
+      "visitors": 100
     },
     {
       "city": "Santa Clara",
       "countryCode": "US",
       "country": "United States",
-      "visitors": 90
+      "visitors": 92
     },
     {
       "city": null,
       "countryCode": "CN",
       "country": "China",
-      "visitors": 79
+      "visitors": 81
     },
     {
       "city": null,
       "countryCode": "SG",
       "country": "Singapore",
-      "visitors": 77
+      "visitors": 79
     },
     {
       "city": "Ashburn",
       "countryCode": "US",
       "country": "United States",
-      "visitors": 65
+      "visitors": 67
     },
     {
       "city": "Singapore",
       "countryCode": "SG",
       "country": "Singapore",
-      "visitors": 27
+      "visitors": 26
     },
     {
       "city": "Tokyo",
@@ -226,37 +226,37 @@
     },
     {
       "city": null,
-      "countryCode": "NL",
-      "country": "The Netherlands",
-      "visitors": 19
-    },
-    {
-      "city": null,
       "countryCode": "US",
       "country": "United States",
       "visitors": 19
+    },
+    {
+      "city": "Seoul",
+      "countryCode": "KR",
+      "country": "South Korea",
+      "visitors": 18
     }
   ],
   "devices": [
     {
       "name": "Chrome, Windows",
-      "visitors": 522,
-      "views": 545
+      "visitors": 529,
+      "views": 552
     },
     {
       "name": "Chrome, Mac",
-      "visitors": 179,
-      "views": 208
+      "visitors": 183,
+      "views": 212
     },
     {
       "name": "Mobile Safari, iOS",
-      "visitors": 59,
-      "views": 76
+      "visitors": 58,
+      "views": 71
     },
     {
       "name": "Chrome, Android",
-      "visitors": 29,
-      "views": 29
+      "visitors": 30,
+      "views": 30
     },
     {
       "name": "Chrome, Linux",
@@ -270,8 +270,8 @@
     },
     {
       "name": "Safari, Mac",
-      "visitors": 5,
-      "views": 160
+      "visitors": 4,
+      "views": 132
     },
     {
       "name": "Microsoft Edge, Windows",
@@ -282,7 +282,7 @@
   "windowWidths": [
     {
       "label": "<500",
-      "visitors": 55
+      "visitors": 52
     },
     {
       "label": "500–767",
@@ -290,25 +290,25 @@
     },
     {
       "label": "768–1099",
-      "visitors": 7
+      "visitors": 8
     },
     {
       "label": "1100–1499",
-      "visitors": 354
+      "visitors": 358
     },
     {
       "label": "1500+",
-      "visitors": 414
+      "visitors": 420
     }
   ],
   "languages": [
     {
       "name": "English",
-      "visitors": 474
+      "visitors": 478
     },
     {
       "name": "Chinese",
-      "visitors": 354
+      "visitors": 358
     },
     {
       "name": "Korean",
@@ -358,9 +358,9 @@
       {
         "weekOf": "2026-07-13",
         "views": [
-          9,
-          12,
-          4,
+          6,
+          8,
+          2,
           1,
           0,
           0
@@ -380,66 +380,66 @@
       {
         "weekOf": "2026-07-27",
         "views": [
-          11,
-          3,
+          7,
           0,
-          2,
-          1,
+          0,
+          0,
+          0,
           0
         ]
       },
       {
         "weekOf": "2026-08-03",
         "views": [
-          40,
-          24,
           8,
-          11,
-          15,
+          1,
+          0,
+          0,
+          0,
           6
         ]
       },
       {
         "weekOf": "2026-08-10",
         "views": [
-          17,
-          6,
           5,
-          4,
-          8,
+          0,
+          0,
+          0,
+          0,
           0
         ]
       },
       {
         "weekOf": "2026-08-17",
         "views": [
-          18,
-          1,
+          8,
           0,
           0,
-          40,
+          0,
+          3,
           0
         ]
       },
       {
         "weekOf": "2026-08-24",
         "views": [
-          16,
+          8,
           0,
           0,
           0,
-          26,
+          1,
           0
         ]
       },
       {
         "weekOf": "2026-08-31",
         "views": [
-          19,
+          17,
           10,
           6,
           1,
-          7,
+          2,
           1
         ]
       },
@@ -448,7 +448,7 @@
         "views": [
           21,
           20,
-          7,
+          6,
           3,
           11,
           0
@@ -457,40 +457,40 @@
       {
         "weekOf": "2026-09-14",
         "views": [
-          38,
-          32,
-          24,
-          6,
-          20,
+          31,
+          30,
+          15,
+          3,
+          13,
           1
         ]
       },
       {
         "weekOf": "2026-09-21",
         "views": [
-          22,
+          12,
           10,
-          22,
-          5,
-          18,
+          15,
+          4,
+          7,
           0
         ]
       },
       {
         "weekOf": "2026-09-28",
         "views": [
-          24,
+          18,
           10,
-          17,
-          6,
-          7,
+          10,
+          4,
+          5,
           0
         ]
       },
       {
         "weekOf": "2026-10-05",
         "views": [
-          19,
+          18,
           14,
           21,
           2,
@@ -501,21 +501,21 @@
       {
         "weekOf": "2026-10-12",
         "views": [
-          9,
+          8,
           10,
-          18,
-          6,
-          13,
+          17,
+          5,
+          10,
           2
         ]
       },
       {
         "weekOf": "2026-10-19",
         "views": [
-          18,
-          20,
-          31,
-          8,
+          10,
+          11,
+          23,
+          5,
           2,
           2
         ]
@@ -523,56 +523,56 @@
       {
         "weekOf": "2026-10-26",
         "views": [
-          8,
-          24,
-          23,
           6,
-          3,
+          11,
+          22,
+          6,
+          2,
           6
         ]
       },
       {
         "weekOf": "2026-11-02",
         "views": [
-          14,
-          17,
-          19,
-          16,
-          13,
+          7,
+          15,
+          18,
+          15,
+          0,
           4
         ]
       },
       {
         "weekOf": "2026-11-09",
         "views": [
-          9,
-          13,
+          5,
+          10,
           8,
           14,
-          8,
+          6,
           2
         ]
       },
       {
         "weekOf": "2026-11-16",
         "views": [
-          9,
-          14,
-          7,
-          16,
-          1,
-          3
+          3,
+          10,
+          5,
+          15,
+          0,
+          1
         ]
       },
       {
         "weekOf": "2026-11-23",
         "views": [
-          7,
-          16,
+          2,
+          15,
           4,
           11,
           0,
-          3
+          2
         ]
       },
       {
@@ -589,11 +589,11 @@
       {
         "weekOf": "2026-12-07",
         "views": [
-          8,
+          6,
           22,
           22,
           25,
-          18,
+          11,
           11
         ]
       },
@@ -611,23 +611,23 @@
       {
         "weekOf": "2026-12-21",
         "views": [
-          6,
+          4,
           7,
           7,
-          28,
-          9,
+          27,
+          5,
           15
         ]
       },
       {
         "weekOf": "2026-12-28",
         "views": [
-          0,
-          0,
-          0,
-          3,
-          0,
-          0
+          6,
+          5,
+          2,
+          7,
+          5,
+          4
         ]
       }
     ]
@@ -644,68 +644,68 @@
     ],
     "views": [
       [
-        28,
-        1,
-        1,
+        8,
         0,
         0,
         0,
         0,
-        7,
         0,
-        1,
-        16,
-        2,
-        2,
-        5,
-        1,
-        2,
+        0,
+        6,
+        0,
+        0,
         3,
-        1,
-        12,
-        12,
-        2,
+        0,
+        0,
         3,
-        7,
-        0
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        3,
+        0,
+        10
       ],
       [
-        27,
         0,
-        7,
+        0,
+        8,
         0,
         0,
         1,
+        0,
+        0,
+        2,
         0,
         4,
-        9,
-        0,
         2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
         3,
-        2,
-        0,
-        1,
-        0,
-        0,
-        0,
-        0,
-        0,
-        2,
-        12,
-        14,
-        0
+        9,
+        2
       ],
       [
-        5,
-        0,
         3,
         0,
         0,
         0,
         0,
-        5,
-        6,
-        8,
+        0,
+        0,
+        0,
+        1,
+        0,
         1,
         0,
         0,
@@ -713,13 +713,13 @@
         0,
         2,
         1,
-        5,
-        5,
         1,
-        3,
+        1,
         0,
         1,
-        0
+        0,
+        0,
+        3
       ],
       [
         18,
@@ -729,25 +729,41 @@
         0,
         0,
         0,
+        0,
         1,
-        3,
         2,
-        3,
+        0,
         14,
         9,
         5,
-        5,
+        2,
         9,
         0,
-        2,
-        10,
-        2,
-        1,
+        0,
+        0,
+        0,
+        0,
         6,
-        14,
-        0
+        13,
+        1
       ],
       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        5,
         12,
         0,
         0,
@@ -755,22 +771,6 @@
         0,
         0,
         0,
-        6,
-        0,
-        3,
-        0,
-        0,
-        0,
-        4,
-        0,
-        9,
-        15,
-        1,
-        0,
-        2,
-        0,
-        0,
-        14,
         0
       ],
       [
@@ -780,24 +780,24 @@
         0,
         0,
         2,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
         2,
         1,
-        11,
-        3,
-        1,
-        0,
-        1,
-        1,
-        0,
-        0,
-        0,
-        8,
-        8,
-        7,
-        6,
-        2,
-        1,
-        0
+        10
       ],
       [
         4,
@@ -807,22 +807,22 @@
         3,
         0,
         2,
-        4,
-        3,
-        4,
-        2,
-        6,
+        1,
+        0,
+        0,
+        0,
+        1,
         0,
         8,
         5,
         10,
-        9,
-        14,
-        24,
+        4,
         7,
-        5,
+        9,
+        7,
+        2,
         1,
-        15,
+        6,
         0
       ]
     ]
@@ -831,18 +831,13 @@
     "recent90": [
       {
         "title": "Can I Touch Your Feet?",
-        "views": 34,
-        "visitors": 33
+        "views": 32,
+        "visitors": 31
       },
       {
         "title": "Last Ever Last Ever",
         "views": 30,
-        "visitors": 30
-      },
-      {
-        "title": "When Grandfather Met the Queen",
-        "views": 29,
-        "visitors": 12
+        "visitors": 29
       },
       {
         "title": "Tangalooma Wrecks",
@@ -851,13 +846,18 @@
       },
       {
         "title": "Beqa Lagoon Shark Dive",
-        "views": 17,
-        "visitors": 10
+        "views": 14,
+        "visitors": 9
+      },
+      {
+        "title": "When Grandfather Met the Queen",
+        "views": 12,
+        "visitors": 11
       },
       {
         "title": "You're Already Not Dating Her",
-        "views": 12,
-        "visitors": 11
+        "views": 11,
+        "visitors": 10
       },
       {
         "title": "Generosity is a Customer Experience Superpower",
@@ -865,12 +865,12 @@
         "visitors": 4
       },
       {
-        "title": "How to make a Wine Cork Notice Board",
-        "views": 4,
-        "visitors": 4
+        "title": "Cognitive Reframing",
+        "views": 3,
+        "visitors": 3
       },
       {
-        "title": "Cognitive Reframing",
+        "title": "How to make a Wine Cork Notice Board",
         "views": 3,
         "visitors": 3
       }
@@ -878,27 +878,27 @@
     "allTime": [
       {
         "title": "Last Ever Last Ever",
-        "views": 102,
-        "visitors": 62
+        "views": 99,
+        "visitors": 61
       },
       {
         "title": "How to make a Wine Cork Notice Board",
-        "views": 80,
-        "visitors": 42
-      },
-      {
-        "title": "Can I Touch Your Feet?",
-        "views": 69,
-        "visitors": 52
+        "views": 77,
+        "visitors": 40
       },
       {
         "title": "You're Already Not Dating Her",
-        "views": 64,
-        "visitors": 41
+        "views": 63,
+        "visitors": 40
       },
       {
         "title": "Tangalooma Wrecks",
         "views": 60,
+        "visitors": 50
+      },
+      {
+        "title": "Can I Touch Your Feet?",
+        "views": 55,
         "visitors": 50
       },
       {
@@ -908,8 +908,8 @@
       },
       {
         "title": "My Favourite Part of My Last Vacation",
-        "views": 40,
-        "visitors": 21
+        "views": 39,
+        "visitors": 20
       },
       {
         "title": "Generosity is a Customer Experience Superpower",
@@ -917,31 +917,26 @@
         "visitors": 23
       },
       {
-        "title": "When Grandfather Met the Queen",
-        "views": 29,
-        "visitors": 12
+        "title": "Beqa Lagoon Shark Dive",
+        "views": 14,
+        "visitors": 9
       }
     ],
     "recent90WithGigs": [
       {
         "title": "Can I Touch Your Feet?",
-        "views": 34,
-        "visitors": 33
+        "views": 32,
+        "visitors": 31
       },
       {
         "title": "Last Ever Last Ever",
         "views": 30,
-        "visitors": 30
+        "visitors": 29
       },
       {
         "title": "Teen Jesus & the Jean Teasers @ San Fran, Wellington",
-        "views": 30,
-        "visitors": 30
-      },
-      {
-        "title": "When Grandfather Met the Queen",
         "views": 29,
-        "visitors": 12
+        "visitors": 29
       },
       {
         "title": "Shihad @ Meow Nui, Wellington",
@@ -959,41 +954,36 @@
         "visitors": 24
       },
       {
-        "title": "Beqa Lagoon Shark Dive",
-        "views": 17,
-        "visitors": 10
-      },
-      {
         "title": "The Night Before (Great Sounds Great) 2026",
         "views": 17,
         "visitors": 17
+      },
+      {
+        "title": "Beqa Lagoon Shark Dive",
+        "views": 14,
+        "visitors": 9
+      },
+      {
+        "title": "When Grandfather Met the Queen",
+        "views": 12,
+        "visitors": 11
       }
     ],
     "allTimeWithGigs": [
       {
         "title": "Last Ever Last Ever",
-        "views": 102,
-        "visitors": 62
+        "views": 99,
+        "visitors": 61
       },
       {
         "title": "How to make a Wine Cork Notice Board",
-        "views": 80,
-        "visitors": 42
-      },
-      {
-        "title": "Teen Jesus & the Jean Teasers @ San Fran, Wellington",
-        "views": 70,
-        "visitors": 51
-      },
-      {
-        "title": "Can I Touch Your Feet?",
-        "views": 69,
-        "visitors": 52
+        "views": 77,
+        "visitors": 40
       },
       {
         "title": "You're Already Not Dating Her",
-        "views": 64,
-        "visitors": 41
+        "views": 63,
+        "visitors": 40
       },
       {
         "title": "Tangalooma Wrecks",
@@ -1001,9 +991,19 @@
         "visitors": 50
       },
       {
+        "title": "Teen Jesus & the Jean Teasers @ San Fran, Wellington",
+        "views": 58,
+        "visitors": 50
+      },
+      {
+        "title": "Can I Touch Your Feet?",
+        "views": 55,
+        "visitors": 50
+      },
+      {
         "title": "Shihad @ Meow Nui, Wellington",
-        "views": 56,
-        "visitors": 49
+        "views": 50,
+        "visitors": 48
       },
       {
         "title": "Cognitive Reframing",
@@ -1012,26 +1012,21 @@
       },
       {
         "title": "My Favourite Part of My Last Vacation",
-        "views": 40,
-        "visitors": 21
+        "views": 39,
+        "visitors": 20
       }
     ]
   },
   "landing": [
     {
       "page": "Home",
-      "sessions": 262,
-      "singlePage": 180
+      "sessions": 197,
+      "singlePage": 166
     },
     {
       "page": "Gigs index",
-      "sessions": 183,
-      "singlePage": 177
-    },
-    {
-      "page": "Gig History app",
-      "sessions": 55,
-      "singlePage": 41
+      "sessions": 182,
+      "singlePage": 180
     },
     {
       "page": "Can I Touch Your Feet?",
@@ -1040,13 +1035,8 @@
     },
     {
       "page": "Last Ever Last Ever",
-      "sessions": 45,
-      "singlePage": 43
-    },
-    {
-      "page": "Gig: Teen Jesus & the Jean Teasers @ San Fran, Wellington",
-      "sessions": 44,
-      "singlePage": 43
+      "sessions": 46,
+      "singlePage": 44
     },
     {
       "page": "Gig: Shihad @ Meow Nui, Wellington",
@@ -1054,61 +1044,71 @@
       "singlePage": 43
     },
     {
-      "page": "Tangalooma Wrecks",
-      "sessions": 37,
-      "singlePage": 37
+      "page": "Gig: Teen Jesus & the Jean Teasers @ San Fran, Wellington",
+      "sessions": 43,
+      "singlePage": 43
     },
     {
-      "page": "Gig: W.A.S.P. @ The Wiltern, Los Angeles",
-      "sessions": 20,
-      "singlePage": 15
+      "page": "Tangalooma Wrecks",
+      "sessions": 38,
+      "singlePage": 38
+    },
+    {
+      "page": "Gig History app",
+      "sessions": 30,
+      "singlePage": 25
     },
     {
       "page": "Gig: Mudhoney @ Meow Nui, Wellington",
       "sessions": 20,
       "singlePage": 20
+    },
+    {
+      "page": "Posts index",
+      "sessions": 14,
+      "singlePage": 13
     }
   ],
   "exits": [
     {
       "page": "Gig History app",
-      "sessions": 48
+      "sessions": 14
     },
     {
       "page": "Home",
-      "sessions": 19
+      "sessions": 10
     },
     {
       "page": "Gig: Teen Jesus & the Jean Teasers @ San Fran, Wellington",
-      "sessions": 11
-    },
-    {
-      "page": "Gig: W.A.S.P. @ The Wiltern, Los Angeles",
-      "sessions": 9
-    },
-    {
-      "page": "Can I Touch Your Feet?",
       "sessions": 5
     },
     {
       "page": "Gigs index",
-      "sessions": 4
-    },
-    {
-      "page": "EXIF Viewer app",
       "sessions": 3
     },
     {
-      "page": "Gig: Prince @ O2 Arena, London",
+      "page": "Gig: W.A.S.P. @ The Wiltern, Los Angeles",
       "sessions": 3
     },
     {
-      "page": "Last Ever Last Ever",
-      "sessions": 3
+      "page": "You're Already Not Dating Her",
+      "sessions": 2
+    },
+    {
+      "page": "Can I Touch Your Feet?",
+      "sessions": 2
+    },
+    {
+      "page": "Gig: The Night Before (Great Sounds Great) 2026",
+      "sessions": 2
     },
     {
       "page": "Apps index",
-      "sessions": 2
+      "sessions": 1
+    },
+    {
+      "page": "/couragequiz/",
+      "sessions": 1
     }
   ],
   "transitions": {
@@ -1121,39 +1121,39 @@
     ],
     "counts": [
       [
-        19,
-        32,
-        27,
-        13,
-        57
-      ],
-      [
-        21,
-        53,
-        9,
+        7,
         10,
-        10
-      ],
-      [
-        10,
-        9,
-        16,
-        11,
-        6
-      ],
-      [
-        10,
-        5,
-        21,
+        8,
         1,
-        5
+        21
       ],
       [
-        28,
+        4,
+        27,
+        7,
+        3,
+        4
+      ],
+      [
+        4,
+        3,
         9,
         8,
-        4,
-        68
+        4
+      ],
+      [
+        2,
+        1,
+        7,
+        1,
+        3
+      ],
+      [
+        9,
+        3,
+        8,
+        2,
+        8
       ]
     ]
   },
@@ -1161,12 +1161,12 @@
     {
       "group": "Direct",
       "detail": "no referrer",
-      "visitors": 766
+      "visitors": 775
     },
     {
       "group": "Internal",
       "detail": "moving around the site",
-      "visitors": 43
+      "visitors": 42
     },
     {
       "group": "Search",
@@ -1192,19 +1192,19 @@
   "returns": [
     {
       "label": "1 day",
-      "visitors": 823
+      "visitors": 833
     },
     {
       "label": "2 days",
-      "visitors": 2
+      "visitors": 4
     },
     {
       "label": "3–4 days",
-      "visitors": 3
+      "visitors": 1
     },
     {
       "label": "5+ days",
-      "visitors": 5
+      "visitors": 3
     }
   ],
   "outbound": [
@@ -1214,22 +1214,10 @@
     },
     {
       "destination": "flickr.com",
-      "clicks": 3
+      "clicks": 1
     },
     {
       "destination": "github.com",
-      "clicks": 2
-    },
-    {
-      "destination": "linkedin.com",
-      "clicks": 2
-    },
-    {
-      "destination": "setlist.fm",
-      "clicks": 2
-    },
-    {
-      "destination": "members.hawkesbaynz.com",
       "clicks": 1
     },
     {
@@ -1237,11 +1225,7 @@
       "clicks": 1
     },
     {
-      "destination": "twitter.com",
-      "clicks": 1
-    },
-    {
-      "destination": "youtube.com",
+      "destination": "setlist.fm",
       "clicks": 1
     }
   ],

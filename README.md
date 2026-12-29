@@ -83,7 +83,7 @@ Where the data comes from:
   ```
 - **Tests**: `test:visual`, `test:theme` and `test:site-stats` build from the frozen fixture `tests/fixtures/site-stats-sample.json`, so live data never moves a baseline.
 
-Only `www.adrianparker.com` traffic is counted, and never events tagged `internal_user` (see `?internal=1` in `partials/analytics.njk`).
+Only `www.adrianparker.com` traffic is counted, and never anything from a browser that has ever been tagged `internal_user`, including its visits from before it was tagged (see `?internal=1` in `partials/analytics.njk`).
 
 ## Creating Posts
 
