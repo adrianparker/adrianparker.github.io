@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>How to make a Wine Cork Notice Board</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./r4.css">
+<script src="./entries3.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Zilla+Slab:ital,wght@0,400;0,600;1,400&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="{{cls}}">
+<div class="{{pageCls}}">
+<header class="side">
+<a class="home" href="{{hList}}" aria-label="AdrianParker.com home"><img class="portrait" src="./ph/portrait-a.jpg" alt="Adrian Parker"></a>
+<div class="m-top"><img class="mini m-only" src="./ph/portrait-a.jpg" alt=""><a class="bb name" href="{{hList}}">AdrianParker.com</a><button class="sw m-only" aria-label="{{themeLabel}}" onClick="{{flip}}"><sc-if value="{{dark}}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"></path></svg></sc-if><sc-if value="{{light}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"></path></svg></sc-if></button></div>
+<nav class="nav" aria-label="Sections"><a class="tab" title="All writing" href="{{hList}}"><span class="ico"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></span><span class="lbl">All writing</span><span class="count">39</span></a><a class="tab on" aria-current="page" title="Posts" href="{{hPosts}}"><span class="ico"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4L16 5l3 3L8 19z"></path></svg></span><span class="lbl">Posts</span><span class="count">13</span></a><a class="tab" title="Gigs" href="{{hGigs}}"><span class="ico"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="18" r="3"></circle><circle cx="17" cy="16" r="3"></circle><path d="M10 18V6l10-2v12"></path></svg></span><span class="lbl">Gigs</span><span class="count">26</span></a><a class="tab" title="Apps" href="{{hApps}}"><span class="ico"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6"></rect><rect x="14" y="4" width="6" height="6"></rect><rect x="4" y="14" width="6" height="6"></rect><rect x="14" y="14" width="6" height="6"></rect></svg></span><span class="lbl">Apps</span><span class="count">3</span></a><a class="tab" title="About" href="{{hAbout}}"><span class="ico"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 20c1-4 4-6 8-6s7 2 8 6"></path></svg></span><span class="lbl">About</span></a></nav>
+<div class="ext"><a href="#">GitHub</a><a href="#">LinkedIn</a><a href="#">Spotify</a><a href="#">RSS</a></div>
+<div class="ctl"><button aria-label="{{themeLabel}}" onClick="{{flip}}"><sc-if value="{{dark}}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"></path></svg></sc-if><sc-if value="{{light}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"></path></svg></sc-if><span class="lbl">{{themeName}}</span></button><button aria-label="{{navLabel}}" aria-expanded="{{open}}" onClick="{{toggle}}"><span aria-hidden="true">{{chev}}</span><span class="lbl">Collapse</span></button></div>
+</header>
+<main class="main"><article class="stack" style="gap: 28px">
+<div class="stack" style="gap: 10px">
+<div class="meta"><span class="tag">Post</span><span>28 October 2023</span><span>3 min</span></div>
+<h1 style="font-size: 56px">How to make a Wine Cork Notice Board</h1>
+</div>
+<p style="font-style: italic; color: var(--strong)">Tidy up those bits of paper and feel good about wine consumption with this easy DIY craft project</p>
+<div class="prose">
+<p class="quick-answer"><strong>Quick answer:</strong> you need about one wine cork for every 9 cm<sup>2</sup> of the frame's internal area, or one per 18 cm<sup>2</sup> if your corks are interesting enough to use both halves. Add a large blank photo frame, a lot of glue, a Stanley knife, a handful of spare corks for bad cuts, and a small person you trust with the knife.</p>
+<p>I'm not generally regarded as an arts and crafts type of person. Arts, perhaps, especially the musical kind; and crafty, sure, I can identify with that; but put the two words together and generally that's enough to make me run for the hills.</p>
+<p>However I've been collecting wine corks for seemingly forever, and the last couple of years I've been assiduously putting off this project, until last weekend when I said to myself, you know what, get it done. And so I did.</p>
+<p>I'm amazed it turned out so well, so the least I could do is share with you how easy it is to do for yourself.</p>
+<h2>What you will need</h2>
+<p>Like any good online tutorial, we begin with the ingredients. You will need:</p>
+<ul>
+<li>A large, blank photo frame - mine has a frame internal area of 3500 cm<sup>2</sup></li>
+<li>A lot of glue - I used spray on but paste will work fine I guess</li>
+<li>A Stanley knife (AKA box cutter, or utility knife)</li>
+<li>A small person - but not so small they can't be trusted with a Stanley knife</li>
+<li>About 1 cork per 9 cm<sup>2</sup> of frame internal area
+<ul>
+<li>you can use both halves of the corks if your corks are interesting on both sides</li>
+<li>if so, you can go with 1 cork per 18 cm<sup>2</sup> of frame internal area</li>
+</ul>
+</li>
+<li>Have a handful of extra corks as well, to allow for bad cuts and breakages</li>
+</ul>
+<figure><img src="./ph/IMG_7118.jpg" alt="Components of the new wine cork notice board pre-assembly"><figcaption>Components of the new wine cork notice board pre-assembly</figcaption></figure>
+<h2>Method</h2>
+<ul>
+<li>Sit your small person down with the Stanley knife and the corks</li>
+<li>Instruct small person to cut the corks length ways, preserving the most interesting details</li>
+<li>Cutting corks is easier if you cut multiple times...
+<ul>
+<li>cut the whole length each time</li>
+<li>only cut a third of the depth each time</li>
+<li>three shallow cuts is much easier that one full depth cut</li>
+<li>Set to one side any offcuts</li>
+</ul>
+</li>
+<li>If the frame has glass, take that out so you just have the backing board and the frame</li>
+<li>Test any features you plan to have, like champagne corks in the corners</li>
+<li>Glue in the feature pieces in the desired locations</li>
+<li>Spray an area on the backing board about as big as your hand, then fill it with the feature
+<ul>
+<li>Be generous with your glue!</li>
+</ul>
+</li>
+<li>Check you have enough corks to fill the left over space in the frame
+<ul>
+<li>You are aiming to fill horizontally edge to edge in the gaps between the feature pieces</li>
+<li>Remember to fill all the gaps, using offcuts cut to shape</li>
+</ul>
+</li>
+<li>Starting top left, glue in the remaining corks length ways with interesting text facing outwards
+<ul>
+<li>Aiming to fill the frame top to bottom left to right with straight corks when possible</li>
+</ul>
+</li>
+<li>Glue offcuts in the small gaps that inevitably appear until there are no gaps left</li>
+</ul>
+<figure><img src="./ph/IMG_7120.jpg" alt="The finished wine cork notice board"><figcaption>The finished wine cork notice board</figcaption></figure>
+<h2>Installation</h2>
+<p>OK all that is left to do now is install it on your wall. You may also like to pay your small person.</p>
+<p>Use a stud finder to find a suitably strong part of the wall, then measure carefully to get the notice board square and level in your space.
+Hang it, and enjoy the tranquility of being able to pin random bits of paper on the wall!</p>
+<figure><img src="./ph/IMG_7121.jpg" alt="Installed wine cork notice board above a bench, where random bits of paper tend to collect"><figcaption>Installed wine cork notice board above a bench, where random bits of paper tend to collect</figcaption></figure>
+<h2>Common questions</h2>
+<h3>How many corks do I need?</h3>
+<p>About one cork per 9 cm<sup>2</sup> of frame internal area, or one per 18 cm<sup>2</sup> if you cut each cork in half and use both halves. My frame's internal area was 3500 cm<sup>2</sup>, which works out at roughly 390 corks, or about 195 using both halves. Keep a handful of extras for bad cuts and breakages.</p>
+<h3>Which glue should I use?</h3>
+<p>I used spray-on glue, and paste will work fine I guess. Whichever you choose, be generous with it.</p>
+<h3>How do I cut wine corks?</h3>
+<p>Lengthways with a Stanley knife, preserving the most interesting details. Cut the whole length each time but only a third of the depth: three shallow cuts are much easier than one full-depth cut. Keep the offcuts, they fill the small gaps at the end.</p>
+<h3>How do I hang it?</h3>
+<p>Use a stud finder to find a suitably strong part of the wall, then measure carefully to get the notice board square and level.</p>
+</div>
+<nav class="more" aria-label="Read next"><div><h2>More posts</h2><ul><li><a href="#">My Favourite Part of My Last Vacation</a><span>17 Feb 2024</span></li><li><a href="#">You're Already Not Dating Her</a><span>12 Jul 2023</span></li><li><a href="#">Cognitive Reframing</a><span>24 May 2023</span></li><li><a href="#">Generosity is a Customer Experience Superpower</a><span>1 May 2023</span></li></ul></div></nav>
+<section class="sub"><h2>Never miss a post</h2><label for="em">I'll reach out when something is new, which isn't often.</label><div class="row"><input id="em" type="email" placeholder="Email address"><button class="go">Subscribe</button></div></section>
+<section class="priv" id="privacy"><h2>Privacy</h2><p>This site uses PostHog for analytics, which records clicks and pageviews automatically. No cookies — usage data and theme preference live in local storage. No personal information is collected.</p></section>
+<footer class="m-only m-foot"><div class="fl"><a href="#">GitHub</a><a href="#">LinkedIn</a><a href="#">Spotify</a><a href="#">RSS</a></div></footer>
+</article></main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","default":"Dark","options":["Dark","Light"]},"$preview":{"width":1280,"height":5821}}'>
+class Component extends DCLogic {
+  state = { shut: false, theme: '' };
+  componentDidMount() {
+    // The real site remembers these between pages. Here they last for the browser session, where storage is allowed.
+    try { this.setState({ shut: sessionStorage.getItem('ap-nav') === 'shut', theme: this.props.theme ? '' : (sessionStorage.getItem('ap-theme') || '') }); } catch (e) {}
+    this.t = setInterval(() => { if (window.AP_LIST3) { clearInterval(this.t); this.forceUpdate(); } }, 60);
+  }
+  componentWillUnmount() { clearInterval(this.t); }
+  keep(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
+  renderVals() {
+    const { shut } = this.state, light = (this.state.theme || this.props.theme || 'Dark') === 'Light';
+    const ph = String(this.props.phone) === 'true' ? 'R4-Phone-' : 'R4-', to = (n) => ph + n + '.dc.html';
+    return {
+      cls: 'r2 f-zilla ' + (light ? 'lt' : 'dk'), light, dark: !light, shut, open: !shut,
+      pageCls: 'page' + (shut ? ' shut' : ''), chev: shut ? '›' : '‹', navLabel: shut ? 'Expand navigation' : 'Collapse navigation', themeName: light ? 'Dark' : 'Light', themeLabel: 'Switch to ' + (light ? 'dark' : 'light') + ' theme',
+      toggle: () => { this.keep('ap-nav', shut ? 'open' : 'shut'); this.setState({ shut: !shut }); },
+      flip: () => { const t = light ? 'Dark' : 'Light'; if (!this.props.theme) this.keep('ap-theme', t); this.setState({ theme: t }); },
+      hList: to('List'), hPosts: to('Posts'), hGigs: to('Gigs'), hApps: to('Apps'), hAbout: to('About'), hEmail: to('Email'), hGig: to('Gig'), hGig2: to('Gig2'), hApp: String(this.props.phone) === 'true' ? '#' : 'R4-App.dc.html', hPost: to('Post'), hQueen: to('Queen')
+    };
+  }
+}
+</script>
+</body>
+</html>
