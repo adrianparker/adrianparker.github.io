@@ -1,5 +1,5 @@
 import { expect } from "chai";
-import { readableDate, fullDate, shortDate, isoDate, limit, markdownLibrary } from "../../lib/filters.mjs";
+import { readableDate, fullDate, shortDate, isoDate, nzDateTime, limit, markdownLibrary } from "../../lib/filters.mjs";
 
 describe("filters — limit", () => {
   it("returns the first n items", () => {
@@ -33,6 +33,26 @@ describe("filters — limit", () => {
     expect(() => limit([1, 2], -1)).to.throw(TypeError);
     expect(() => limit([1, 2], 1.5)).to.throw(TypeError);
     expect(() => limit([1, 2], "3")).to.throw(TypeError);
+  });
+});
+
+describe("filters — nzDateTime", () => {
+  const nz = (day) => nzDateTime(new Date(day));
+
+  it("is +13:00 in summer and +12:00 in winter", () => {
+    expect(nz("2026-01-15")).to.equal("2026-01-15T00:00:00+13:00");
+    expect(nz("2026-07-19")).to.equal("2026-07-19T00:00:00+12:00");
+  });
+
+  it("uses midnight's offset on the days daylight saving starts and ends", () => {
+    expect(nz("2026-09-27")).to.equal("2026-09-27T00:00:00+12:00");
+    expect(nz("2026-09-28")).to.equal("2026-09-28T00:00:00+13:00");
+    expect(nz("2026-04-05")).to.equal("2026-04-05T00:00:00+13:00");
+    expect(nz("2026-04-06")).to.equal("2026-04-06T00:00:00+12:00");
+  });
+
+  it("throws on a non-Date", () => {
+    expect(() => nzDateTime("2026-07-19")).to.throw(TypeError);
   });
 });
 

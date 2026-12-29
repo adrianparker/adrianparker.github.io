@@ -84,9 +84,9 @@
 <meta property="og:image" content="{{ socialImage.url }}">
 <meta property="og:image:alt" content="{{ socialImage.alt }}">
 {%- if article %}
-<meta property="article:published_time" content="{{ date | isoDate }}">
+<meta property="article:published_time" content="{{ date | nzDateTime }}">
 {%- if dateModified %}
-<meta property="article:modified_time" content="{{ dateModified | isoDate }}">
+<meta property="article:modified_time" content="{{ dateModified | nzDateTime }}">
 {%- endif %}
 <meta property="article:author" content="{{ site.url }}/about/">
 {%- endif %}

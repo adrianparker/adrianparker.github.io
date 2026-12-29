@@ -1254,7 +1254,7 @@ describe('Smoke Tests - Social and search head metadata (#252)', function () {
     for (const kind of ['post', 'gig']) {
       const $ = load(...PAGES[kind]);
       expect(prop($, 'og:type'), kind).to.equal('article');
-      expect(prop($, 'article:published_time'), kind).to.match(/^\d{4}-\d{2}-\d{2}$/);
+      expect(prop($, 'article:published_time'), kind).to.match(/^\d{4}-\d{2}-\d{2}T00:00:00\+1[23]:00$/);
       expect(prop($, 'article:author'), kind).to.equal('https://www.adrianparker.com/about/');
     }
     for (const kind of ['home', 'app']) {
@@ -1327,6 +1327,8 @@ describe('Smoke Tests - Structured data (#253)', function () {
       for (const key of ['headline', 'description', 'datePublished', 'dateModified', 'author', 'image', 'wordCount']) {
         expect(n?.[key], `${title}: ${key}`).to.be.ok;
       }
+      expect(n.datePublished, title).to.equal($('meta[property="article:published_time"]').attr('content'));
+      expect(n.dateModified, title).to.equal($('meta[property="article:modified_time"]').attr('content') ?? n.datePublished);
       expect(n.mainEntityOfPage).to.equal($('link[rel="canonical"]').attr('href'));
       expect(find($, 'BreadcrumbList'), title).to.exist;
     }
@@ -1338,6 +1340,8 @@ describe('Smoke Tests - Structured data (#253)', function () {
     for (const $ of gigs) {
       const n = find($, 'Review');
       const title = $('title').text();
+      expect(n.datePublished, title).to.equal($('meta[property="article:published_time"]').attr('content'));
+      expect(n.itemReviewed.startDate, `${title}: startDate`).to.equal(n.datePublished.slice(0, 10));
       for (const key of ['reviewBody', 'datePublished', 'author']) expect(n?.[key], `${title}: ${key}`).to.be.ok;
       expect(n.itemReviewed.performer.length, `${title}: performers`).to.be.greaterThan(0);
       expect(n.itemReviewed.description, `${title}: event description`).to.match(/ at .+, \d{1,2} \w+ \d{4}$/);
@@ -1690,7 +1694,7 @@ describe('Smoke Tests - Wine Cork content and gig dates (#259)', function () {
     const $ = load(...PHOTO_POST);
     expect($('.article .entry-meta').text()).to.contain('Updated');
     expect($('.article .entry-meta time').last().attr('datetime')).to.equal('2026-11-15');
-    expect($('meta[property="article:modified_time"]').attr('content')).to.equal('2026-11-15');
+    expect($('meta[property="article:modified_time"]').attr('content')).to.equal('2026-11-15T00:00:00+13:00');
     const $sitemap = cheerio.load(read('sitemap.xml'), { xmlMode: true });
     const entry = $sitemap('url').filter((_, el) => $sitemap(el).find('loc').text().endsWith('/Wine-Cork-Notice-Board-How-To/'));
     expect(entry.find('lastmod').text()).to.equal('2026-11-15');
