@@ -1,11 +1,11 @@
 {#
   App-page navigation below the breakpoint: a 48px bar with a menu button
-  that opens the four sections as a sheet pushing down from it. Hidden at
+  that opens the five sections as a sheet pushing down from it. Hidden at
   desktop width, where app pages use the site sidebar (partials/sidebar.njk)
   like every other page.
 
   The section letters are placeholders. Swap each <span class="app-nav-icon">
-  for a masked SVG in the style of theme-toggle's sun/moon once the four
+  for a masked SVG in the style of theme-toggle's sun/moon once the
   section icons exist.
 #}
 {% set isApps = page.url == '/apps/' or (tags and 'app' in tags) %}
@@ -24,12 +24,7 @@
     <ul class="app-nav-list">
         <li>
             <a href="/" class="app-nav-link{% if page.url == '/' %} is-current{% endif %}"{% if page.url == '/' %} aria-current="page"{% endif %}>
-                <span class="app-nav-icon" aria-hidden="true">H</span><span class="app-nav-text">Home</span>
-            </a>
-        </li>
-        <li>
-            <a href="/apps/" class="app-nav-link{% if isApps %} is-current{% endif %}"{% if isApps %} aria-current="page"{% endif %}>
-                <span class="app-nav-icon" aria-hidden="true">A</span><span class="app-nav-text">Apps</span>
+                <span class="app-nav-icon" aria-hidden="true">W</span><span class="app-nav-text">All writing</span>
             </a>
         </li>
         <li>
@@ -40,6 +35,11 @@
         <li>
             <a href="/gigs/" class="app-nav-link{% if isGigs %} is-current{% endif %}"{% if isGigs %} aria-current="page"{% endif %}>
                 <span class="app-nav-icon" aria-hidden="true">G</span><span class="app-nav-text">Gigs</span>
+            </a>
+        </li>
+        <li>
+            <a href="/apps/" class="app-nav-link{% if isApps %} is-current{% endif %}"{% if isApps %} aria-current="page"{% endif %}>
+                <span class="app-nav-icon" aria-hidden="true">A</span><span class="app-nav-text">Apps</span>
             </a>
         </li>
         <li>

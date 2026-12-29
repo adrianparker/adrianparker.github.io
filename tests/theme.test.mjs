@@ -34,7 +34,7 @@ describe('Theme', function () {
     await stopServer();
   });
 
-  async function open({ colorScheme = 'dark', stored = null, javaScriptEnabled = true } = {}) {
+  async function open({ colorScheme = 'dark', stored = null, nav = null, javaScriptEnabled = true } = {}) {
     const context = await browser.newContext({
       viewport: { width: 1200, height: 800 },
       colorScheme,
@@ -45,6 +45,7 @@ describe('Theme', function () {
         try { localStorage.setItem('theme', value); } catch (e) { /* ignore */ }
       }, stored);
     }
+    if (nav) await context.addInitScript((value) => localStorage.setItem('appNav', value), nav);
     const page = await context.newPage();
     await page.goto(`${BASE}/index.html`, { waitUntil: 'networkidle' });
     return { context, page };
@@ -170,60 +171,63 @@ describe('Theme', function () {
     it('still renders a usable site', async function () {
       const { context, page } = await open({ javaScriptEnabled: false });
       expect(await bg(page), 'falls back to the OS preference').to.equal(DARK_BG);
-      expect(await page.$$eval('.pure-menu-list a', (a) => a.length)).to.be.greaterThan(5);
+      const sections = await page.$$eval('.sidebar-section',
+        (links) => links.filter((a) => a.getClientRects().length > 0).length);
+      expect(sections, 'sections offered').to.equal(5);
       await context.close();
     });
   });
 
   describe('icons follow the theme', function () {
-    it('colours the masked icons from the text token in both themes', async function () {
+    it('draws the sidebar icons in their link\'s colour in both themes', async function () {
       for (const [scheme, expected] of [['dark', 'rgb(204, 204, 204)'], ['light', 'rgb(30, 42, 58)']]) {
-        const { context, page } = await open({ colorScheme: scheme });
-        const colours = await page.evaluate(() => {
-          const before = (sel) => getComputedStyle(document.querySelector(sel), '::before');
-          return {
-            external: getComputedStyle(document.querySelector('.external-link-icon')).backgroundColor,
-            rss: before('.rss-button').backgroundColor
-          };
+        // Collapsed, which is where the icons are shown.
+        const { context, page } = await open({ colorScheme: scheme, nav: 'collapsed' });
+        const colours = await page.evaluate(() => ({
+          icons: [...document.querySelectorAll('.sidebar-icon')].map((svg) => ({
+            stroke: getComputedStyle(svg).stroke,
+            link: getComputedStyle(svg.closest('a')).color,
+            current: svg.closest('a').hasAttribute('aria-current')
+          })),
+          toggle: getComputedStyle(document.querySelector('.theme-toggle-icon')).backgroundColor
+        }));
+        expect(colours.icons.length, `${scheme}: icons`).to.be.at.least(5);
+        colours.icons.forEach(({ stroke, link, current }) => {
+          expect(stroke, `${scheme}: currentColor`).to.equal(link);
+          if (!current) expect(stroke, `${scheme}: text token`).to.equal(expected);
         });
-        expect(colours.external, `${scheme} external-link icon`).to.equal(expected);
-        expect(colours.rss, `${scheme} RSS icon`).to.equal(expected);
+        expect(colours.toggle, `${scheme} theme icon`).to.equal(expected);
         await context.close();
       }
     });
 
-    it('masks every icon rather than relying on baked-in colour', async function () {
+    it('masks the theme icon rather than relying on baked-in colour', async function () {
       const { context, page } = await open();
-      const masked = await page.evaluate(() => {
-        const before = (sel) => getComputedStyle(document.querySelector(sel), '::before').maskImage;
-        return {
-          external: getComputedStyle(document.querySelector('.external-link-icon')).maskImage,
-          rss: before('.rss-button'),
-          toggle: getComputedStyle(document.querySelector('.theme-toggle-icon')).maskImage
-        };
-      });
-      Object.entries(masked).forEach(([name, value]) => {
-        expect(value, `${name} is masked`).to.not.equal('none');
-      });
+      const mask = await page.$eval('.theme-toggle-icon', (el) => getComputedStyle(el).maskImage);
+      expect(mask).to.not.equal('none');
       await context.close();
     });
   });
 
   /*
-    The sidebar's controls and rail letters. The rail letters use
-    --color-subtle; the
-    current one and every hover use the accent. Measured against the body's top colour, which is what sits behind
-    the sidebar at the top of the page.
+    The sidebar's sections, links, counts and buttons. Expanded they are text,
+    so 4.5:1; collapsed they are icons alone, so 3:1, the WCAG minimum for UI
+    components. Measured against the body's top colour, which is what sits
+    behind the sidebar at the top of the page. About has the Email updates
+    link, and a section of its own marked current.
   */
   describe('sidebar controls and rail', function () {
-    it('keeps the controls and rail readable in both themes', async function () {
+    it('keeps the sidebar readable in both themes', async function () {
       for (const scheme of ['dark', 'light']) {
-        for (const nav of ['expanded', 'collapsed']) {
+        for (const [nav, minimum, selector] of [
+          ['expanded', 4.5, '.sidebar-name, .sidebar-label, .sidebar-count, .sidebar-links a, .sidebar .theme-toggle'],
+          ['collapsed', 3, '.sidebar-icon, .sidebar .theme-toggle, .sidebar-collapse-chevron']
+        ]) {
           const context = await browser.newContext({ viewport: { width: 1200, height: 800 }, colorScheme: scheme });
           await context.addInitScript((value) => localStorage.setItem('appNav', value), nav);
           const page = await context.newPage();
-          await page.goto(`${BASE}/posts/gigs/20261029-Mudhoney-Meow-Nui-Wellington/index.html`, { waitUntil: 'networkidle' });
-          const result = await page.evaluate(() => {
+          await page.goto(`${BASE}/about/index.html`, { waitUntil: 'networkidle' });
+          const result = await page.evaluate((list) => {
             const rgb = (c) => c.match(/[\d.]+/g).slice(0, 3).map(Number);
             const lum = (c) => {
               const [r, g, b] = rgb(c).map((v) => {
@@ -243,14 +247,13 @@ describe('Theme', function () {
             const bgRgb = getComputedStyle(probe).color;
             probe.remove();
             const shown = (el) => el.getClientRects().length > 0;
-            return [...document.querySelectorAll('.sidebar .theme-toggle, #sidebar-collapse, .sidebar-rail-link')]
+            return [...document.querySelectorAll(list)]
               .filter(shown)
-              .map((el) => ({ el: el.id || el.className, ratio: ratio(getComputedStyle(el).color, bgRgb) }));
-          });
-          expect(result.length, `${scheme} ${nav}: controls shown`).to.be.greaterThan(1);
+              .map((el) => ({ el: el.getAttribute('class') || el.textContent.trim(), ratio: ratio(getComputedStyle(el).color, bgRgb) }));
+          }, selector);
+          expect(result.length, `${scheme} ${nav}: controls shown`).to.be.greaterThan(5);
           result.forEach(({ el, ratio }) => {
-            // 3:1, the WCAG minimum for UI components and large text.
-            expect(ratio, `${scheme} ${nav}: ${el}`).to.be.at.least(3);
+            expect(ratio, `${scheme} ${nav}: ${el}`).to.be.at.least(minimum);
           });
           await context.close();
         }

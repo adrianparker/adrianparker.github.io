@@ -8,11 +8,11 @@
     "_indexNowKey": "Proves to IndexNow that this site owns its submissions (#250). Served as static/<key>.txt; the two must match. Not a secret: IndexNow keys are public by design.",
     "indexNowKey": "d1339af60c95ffa5ec34691e95af21fe",
 
-    "_externals": "Rendered by partials/externals.njk in two places: the desktop sidebar and the mobile footer. 'kind' selects the presentation — plain external links, or the RSS button which carries its own icon styling.",
+    "_externals": "Rendered by partials/externals.njk in two places: the desktop sidebar and the phone footer.",
     "externals": [
-        { "title": "GitHub", "url": "https://github.com/adrianparker", "kind": "link" },
-        { "title": "LinkedIn", "url": "https://www.linkedin.com/in/adrianparker", "kind": "link" },
-        { "title": "Spotify", "url": "https://open.spotify.com/user/phuego?si=403b197dee3a499f", "kind": "link" },
-        { "title": "RSS", "url": "/feed.xml", "kind": "rss" }
+        { "title": "GitHub", "url": "https://github.com/adrianparker" },
+        { "title": "LinkedIn", "url": "https://www.linkedin.com/in/adrianparker" },
+        { "title": "Spotify", "url": "https://open.spotify.com/user/phuego?si=403b197dee3a499f" },
+        { "title": "RSS", "url": "/feed.xml" }
     ]
 }

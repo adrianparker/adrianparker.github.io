@@ -1,6 +1,5 @@
 ---
 title: 'World Cup 2010 accommodation identity theft scam'
-navtitle: 'World Cup Accommodation Scam'
 summary: 'A fake Johannesburg hostel on a legitimate booking site, and a "reservations manager" in Nairobi who wanted a Western Union deposit'
 metadesc: 'How scammers used a legitimate hostel booking site to take World Cup 2010 deposits, the emails that gave it away, and how the scam works.'
 date: 2009-12-05

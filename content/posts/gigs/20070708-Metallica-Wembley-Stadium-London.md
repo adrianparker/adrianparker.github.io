@@ -1,6 +1,5 @@
 ---
 title: 'Metallica @ Wembley Stadium, London'
-navtitle: '2007 Metallica'
 summary: 'Just in case there was any doubt, Metallica know how to rock'
 metadesc: 'Concert review of Metallica at Wembley Stadium, London, 8 July 2007.'
 date: 2007-07-08

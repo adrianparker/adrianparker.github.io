@@ -1,6 +1,5 @@
 ---
 title: 'Bert Jansch @ Somerset House, London'
-navtitle: '2007 Bert Jansch'
 summary: 'We paid to see the support acts and got a master class from the headliner'
 metadesc: 'Concert review of Bert Jansch, with Beth Orton and Bernard Butler, at Somerset House, London, 14 July 2007.'
 date: 2007-07-14

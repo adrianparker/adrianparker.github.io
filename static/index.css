@@ -84,12 +84,6 @@
   --color-text: #cccccc;
   --color-text: light-dark(#1e2a3a, #cccccc);
 
-  /* Marks the currently-viewed post/gig/app in the sidebar nav. In light mode
-     --color-subtle sits too close in hue and lightness to --color-text to
-     register as a different colour, so this uses a distinct green. See #65. */
-  --color-nav-current: #a3a3a3;
-  --color-nav-current: light-dark(#2f6b4f, #a3a3a3);
-
   /*
     These three were all --subheading-color, which was doing four jobs at
     once. They cannot share a value across themes: a mid-grey that reads as a
@@ -180,28 +174,6 @@
   --background-gradient-top-color: var(--color-bg-top);
   --background-gradient-bottom-color: var(--color-bg-bottom);
 
-  /* Width of the sidebar nav list, matching the mugshot. The theme toggle
-     uses the same value so its left edge lines up with the nav headings —
-     keep them in step by keeping them one variable. */
-  --sidebar-nav-width: 170px;
-
-  /* The desktop sidebar is a fixed-width column: an inset from the window
-     edge, the nav column, then the gap to the content. Collapsed, the same
-     three parts around a 44px rail. Keep each total in step with its parts. */
-  --sidebar-inset: 32px;
-  --sidebar-gutter: 48px;
-  --sidebar-width: 250px;      /* inset + nav width + gutter */
-  --sidebar-rail-inset: 8px;
-  --sidebar-rail-gutter: 40px;
-  --sidebar-rail-width: 92px;  /* rail inset + 44px rail + rail gutter */
-
-  /* Vertical offset of the sidebar, chosen so the top of the mugshot lines up
-     with the first rule in the content column.
-
-     That rule sits at `.posts` margin-top (60px) minus `.posts > hr`
-     margin-top (10px). Keep this in step if either changes. */
-  --content-top-offset: 50px;
-
   /* Graph paper in the light theme, set below; nothing in the dark one. */
   --body-bg-image: none;
 
@@ -259,7 +231,6 @@ html, label, button, input, select, textarea {
    sidebar beside an app, is in the body face. */
 #layout,
 #sidebar,
-#layout [class*="pure-u"],
 #layout :is(label, button, input),
 #sidebar button {
   font-family: var(--font-body);
@@ -270,9 +241,22 @@ html, label, button, input, select, textarea {
   line-height: 1.6;
 }
 
+/*
+  The page: the sidebar, a gap, then the content. Everything horizontal is a
+  multiple of 48px or 96px, the light theme's graph paper module, so its lines
+  meet the columns. The page stays left-aligned; a wide window's spare room is
+  left empty on the right.
+
+  Content pages lay out #layout, app pages the body (see .app-page).
+*/
 #layout {
-  padding: 0em 0em 5em 0em;
-  align-items: flex-start;
+  --column: minmax(0, 576px);
+  --gap: 96px;
+}
+
+.app-page {
+  --column: minmax(0, 1fr);
+  --gap: 48px;
 }
 
 .sidebar {
@@ -280,49 +264,14 @@ html, label, button, input, select, textarea {
      but first on screen: left of it on desktop, above it on a phone. App
      pages have it first in the source too (see app-layout.njk). */
   order: -1;
-  position: sticky;
-
-  /* The initial offset is a margin, NOT the sticky `top`.
-
-     A sticky element can only be shifted within its containing block, so on a
-     short page (/apps/, /404.html) there is no room to apply `top` and the
-     offset silently does not happen — the mugshot sits flush at 0 while the
-     content column still starts at 50px. A margin positions it in flow and
-     therefore behaves identically whatever the page height.
-
-     The margin also sits outside the scroll box, so unlike the old
-     `.header` margin it does not eat into max-height. */
-  margin-top: var(--content-top-offset);
-  top: 0;
-  max-height: 100vh;
-  overflow-y: auto;
-
-  /* Hide the scrollbar. macOS uses overlay scrollbars so this looks fine
-     already there, but Windows renders a permanent grey gutter — the reason
-     the sidebar looked wrong in Edge. Wheel and keyboard scrolling are
-     unaffected; only the visual track goes. */
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
-
-.sidebar::-webkit-scrollbar {
-  width: 0;
-  height: 0;
-}
-
-.header {
-  margin: 0em 0em 1em 0em;
-  text-align: center;
+  font-size: 16px;
 }
 
 .content {
-  /* Symmetric. There was previously no left padding, so content butted
-     straight against the sidebar. */
-  padding-right: 4%;
-  padding-left: 4%;
-  /* No padding-top. The sidebar's sticky offset and `.posts` margin-top
-     already position both columns; adding it here double-counted the offset
-     and pushed the first rule 48px below the mugshot. */
+  min-width: 0;
+  /* No graph paper behind text. */
+  background-color: var(--color-bg-top);
+  padding-bottom: 48px;
 }
 
 /* Accessibility */
@@ -342,9 +291,8 @@ html, label, button, input, select, textarea {
   border: 0;
 }
 
-/* The sidebar is ~20 links deep and precedes the content in DOM order on
-   every page, so without this a keyboard user traverses the whole nav on
-   every navigation. */
+/* On app pages the sidebar comes before the content in the source, so without
+   this a keyboard user traverses the whole nav on every navigation. */
 .skip-link {
   position: absolute;
   left: -9999px;
@@ -365,9 +313,7 @@ html, label, button, input, select, textarea {
    no focus indicator. */
 a:focus-visible,
 button:focus-visible,
-input:focus-visible,
-.pure-menu-link:focus-visible,
-.mobile-menu-link:focus-visible {
+input:focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 2px;
 }
@@ -384,44 +330,20 @@ input:focus-visible,
   display: none;
 }
 
-/*
-  The wrapper is what positions the button, and it has to be block-level.
-
-  The sidebar nav beside it is inline-block, so an inline-level toggle shared
-  a line box with it — and since that nav is ~760px tall, the button sat on
-  its baseline and rendered near the bottom of the nav rather than under the
-  site name.
-
-  Giving the wrapper the same width as the nav list means both are centred
-  blocks of equal width, so their left edges line up: the button starts
-  exactly where the Apps / Posts / Gigs headings start.
-
-  The top margin deliberately groups it with the nav below rather than the
-  site title above.
-*/
-/*
-  Scoped to the sidebar. The app bar renders the same partial but is a flex
-  row, where a fixed-width, auto-margined wrapper just inflates the bar.
-*/
-html.js .sidebar .theme-toggle-wrap {
-  width: var(--sidebar-nav-width);
-  margin: 2.1em auto 0.4em auto;
-  text-align: left;
-}
-
 html.js .theme-toggle,
 html.js .sidebar-collapse {
   display: inline-flex;
   align-items: center;
-  gap: 0.45em;
-  padding: 0.4em 0.8em;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 0.8em;
   min-height: 44px;
   background: transparent;
   border: 1px solid var(--color-rule);
   border-radius: 4px;
   color: var(--color-text);
   font-family: inherit;
-  font-size: 0.9em;
+  font-size: 15px;
   cursor: pointer;
 }
 
@@ -433,8 +355,8 @@ html.js .sidebar-collapse {
 
 .theme-toggle-icon {
   display: inline-block;
-  width: 1em;
-  height: 1em;
+  width: 18px;
+  height: 18px;
   background-color: currentColor;
   /* Default to the moon; the sun is swapped in below when clicking would
      take you to the light theme. */
@@ -447,261 +369,211 @@ html.js .sidebar-collapse {
   mask-image: url('/img/sun.svg');
 }
 
-/* Menu */
+/* Sidebar. One set of markup, arranged three ways: see partials/sidebar.njk.
+   What the arrangements share comes first. */
 
-.custom-restricted-width {
-  display: inline-block;
-}
-
-.mobile-menu {
-  display: none;
-  margin: 0 auto 1.5em auto;
-  padding: 0 1em;
-}
-
-.mobile-menu-list {
+.sidebar ul {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  /* Tight enough for all five sections, About included (#251), on one line
-     at phone width. The links' own min-width keeps each tap target 44px. */
-  gap: 0.25rem;
 }
 
-.mobile-menu-list li {
-  margin: 0;
-}
-
-/* Tap targets. Previously 0.15em/0.35em padding on ~1em text, which is well
-   under the 44px minimum and fiddly to hit on a phone. */
-.mobile-menu-link {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  min-width: 44px;
-  padding: 0 0.6em;
-  color: var(--color-text);
-  text-decoration: none;
+.sidebar-portrait,
+.sidebar-portrait img {
+  display: block;
   border-radius: 4px;
 }
 
-.mobile-menu-link:hover,
-.mobile-menu-link:focus {
-  color: var(--color-accent);
-}
-
-/* The desktop nav marks the current page; mobile previously had no
-   indication at all. */
-.mobile-menu-link.is-current {
-  color: var(--color-accent);
-  border-bottom: 2px solid var(--color-accent);
-}
-
-.pure-menu-list {
-  padding-top: 5%;
-  text-align: left;
-  /* to match mugshot width */
-  width: var(--sidebar-nav-width);
-}
-
-/* Replaces two <br> elements that were direct children of the sidebar <ul>,
-   which is invalid: only <li> may appear there. */
-.menu-item-spaced {
-  margin-top: 1.1em;
-}
-
-.pure-menu-heading {
-  color: var(--color-accent);
+.sidebar .sidebar-name {
   font-family: 'Bebas Neue', serif;
-  font-size: 1.2em;
-  padding: 1em 0em 0.5em 0em;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  white-space: nowrap;
 }
 
-.pure-menu-link {
+.sidebar .sidebar-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: 'Bebas Neue', serif;
+  letter-spacing: 0.03em;
+  line-height: 1.1;
   color: var(--color-text);
-  font-size: 1em;
-  padding: 0.1em 0em 0.4em 0em;
-  white-space: normal;
+  text-decoration: none;
+  white-space: nowrap;
 }
 
-.pure-menu-active>.pure-menu-link, .pure-menu-link:hover, .pure-menu-link:focus {
-  background-color: transparent;
+.sidebar .sidebar-section:hover,
+.sidebar .sidebar-section[aria-current] {
   color: var(--color-accent);
 }
 
-.pure-menu-selected>.pure-menu-link, .pure-menu-selected>.pure-menu-link:visited {
-  color: var(--color-nav-current);
+.sidebar-count {
+  font-family: var(--font-body);
+  font-size: 15px;
+  letter-spacing: 0;
+  color: var(--color-subtle);
 }
 
-/* Sidebar collapse button and rail.
-
-   Shown only at desktop width (see the min-width query below). The rail is
-   hidden everywhere until the sidebar is collapsed. */
+.sidebar-icon {
+  display: none;
+}
 
 .sidebar-collapse-chevron::before {
   content: "\2039";
-  font-size: 1.3em;
-  line-height: 1;
 }
 
 :root[data-app-nav="collapsed"] .sidebar-collapse-chevron::before {
   content: "\203A";
 }
 
-.sidebar-rail-home,
-.sidebar-rail {
-  display: none;
-}
-
-.sidebar-rail-home img {
-  display: block;
-  width: 34px;
-  height: 34px;
-  border-radius: 3px;
-  object-fit: cover;
-}
-
-.sidebar-rail-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.sidebar-rail-link {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  font-family: 'Bebas Neue', serif;
-  font-size: 1.3em;
-  color: var(--color-subtle);
-  text-decoration: none;
-}
-
-.sidebar-rail-link:hover,
-.sidebar-rail-link:focus {
-  color: var(--color-accent);
-}
-
-/* The current section: a rule on the leading edge rather than a filled
-   block, which is far too loud in the dark theme. */
-.sidebar-rail-link.is-current {
-  color: var(--color-accent);
-  border-left: 2px solid var(--color-accent);
-}
-
 /*
-  Desktop: the sidebar is a fixed-width column on every page, and the content
-  takes the rest. The gap between them lives in the sidebar's own right
-  padding, so the content needs no left padding.
-
-  48em is Pure.css's -md- tier, the exact complement of the 47.999em mobile
-  query below.
+  Desktop: a sidebar column that never moves, and the content beside it.
+  48em is the exact complement of the 47.999em phone query below.
 */
 @media only screen and (min-width: 48em) {
-  .sidebar {
-    flex: 0 0 auto;
-    width: var(--sidebar-width);
-    padding: 0 var(--sidebar-gutter) 0 var(--sidebar-inset);
-    transition: width 180ms ease, padding 180ms ease;
+  #layout,
+  .app-page {
+    display: grid;
+    grid-template-columns: var(--rail, 192px) var(--column);
+    column-gap: var(--gap);
+    padding: 48px 48px 0;
   }
 
-  .content,
-  .app-column {
-    flex: 1 1 0;
-    min-width: 0;
+  /* Pinned. The sticky top equals the page's own top padding, less the 4px
+     of margin and padding that keeps focus outlines from being clipped, so
+     the sidebar is already in its stuck position before any scrolling. The
+     space at the foot of the page belongs to the content column: on the
+     layout it would push the sidebar up at the end. */
+  .sidebar {
+    display: flex;
+    flex-direction: column;
+    align-self: start;
+    position: sticky;
+    top: 44px;
+    margin: -4px;
+    padding: 4px;
+    /* Too short a window for all of it, and it scrolls by itself. The
+       scrollbar is hidden because Windows draws a permanent grey gutter. */
+    max-height: calc(100vh - 44px);
+    overflow: hidden auto;
+    scrollbar-width: none;
+  }
+
+  .sidebar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .sidebar > * {
+    flex: none;
   }
 
   .content {
-    padding-left: 0;
+    box-shadow: 0 0 0 24px var(--color-bg-top);
+    padding-bottom: 72px;
   }
 
-  /* Theme toggle and Collapse side by side under the site name. */
-  html.js .sidebar-controls {
+  .sidebar-portrait,
+  .sidebar-portrait img {
+    width: var(--rail, 192px);
+    height: var(--rail, 192px);
+  }
+
+  /* Exactly as wide as the portrait. */
+  .sidebar .sidebar-name {
+    margin-top: 14px;
+    font-size: 30.8px;
+  }
+
+  .sidebar-sections {
+    margin-top: 22px;
+  }
+
+  .sidebar .sidebar-section {
+    min-height: 42px;
+    font-size: 21px;
+  }
+
+  .sidebar .sidebar-links {
+    margin-top: 26px;
+  }
+
+  .sidebar .sidebar-links a {
+    display: flex;
+    align-items: center;
+    min-height: 32px;
+    color: var(--color-subtle);
+    text-decoration: none;
+  }
+
+  .sidebar .sidebar-links a:hover {
+    color: var(--color-accent);
+    text-decoration: underline;
+  }
+
+  .sidebar-controls {
     display: flex;
     gap: 8px;
-    width: var(--sidebar-nav-width);
-    margin: 2.1em auto 0.4em auto;
+    margin-top: 22px;
   }
 
-  html.js .sidebar .sidebar-controls .theme-toggle-wrap {
-    width: auto;
-    margin: 0;
-  }
-
-  /* Both buttons at their usual padding are ~180px together, wider than the
-     170px column. Trimmed padding, and Collapse takes whatever is left, so
-     the pair fills the column exactly. */
-  html.js .sidebar-controls .theme-toggle,
-  html.js .sidebar-controls .sidebar-collapse {
-    padding-left: 0.5em;
-    padding-right: 0.5em;
-  }
-
-  html.js .sidebar-controls .sidebar-collapse {
-    flex: 1 1 auto;
-    justify-content: center;
-  }
-
-  /* Collapsed: the rail. */
-
-  :root[data-app-nav="collapsed"] .sidebar {
-    width: var(--sidebar-rail-width);
-    padding: 0 var(--sidebar-rail-gutter) 0 var(--sidebar-rail-inset);
-  }
-
-  :root[data-app-nav="collapsed"] .header {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-
-  :root[data-app-nav="collapsed"] .header > img,
-  :root[data-app-nav="collapsed"] .header > br,
-  :root[data-app-nav="collapsed"] .header > .site-name,
-  :root[data-app-nav="collapsed"] .custom-restricted-width,
-  :root[data-app-nav="collapsed"] .theme-toggle-label,
-  :root[data-app-nav="collapsed"] .sidebar-collapse-label {
-    display: none;
-  }
-
-  :root[data-app-nav="collapsed"] .sidebar-rail-home {
-    display: block;
-    margin-bottom: 20px;
-  }
-
-  :root[data-app-nav="collapsed"] .sidebar-rail {
-    display: block;
-  }
-
-  /* Expand above the theme toggle, as icon-only 44px squares. */
-  html.js:root[data-app-nav="collapsed"] .sidebar-controls {
-    flex-direction: column-reverse;
-    gap: 12px;
-    width: 44px;
-    margin: 24px 0 0 0;
-  }
-
-  :root[data-app-nav="collapsed"] .theme-toggle,
-  :root[data-app-nav="collapsed"] .sidebar-collapse {
-    justify-content: center;
-    width: 44px;
+  html.js .sidebar-controls button {
+    flex: 1;
     padding: 0;
   }
 
-  /* The rail hides the sidebar's Email updates link, so show the footer's
-     copy, alone, until the sidebar gets its envelope icon. */
-  :root[data-app-nav="collapsed"] .site-footer-externals.has-email {
+  /* Collapsed: a rail of icons. .sidebar-label is the text beside each. */
+
+  :root[data-app-nav="collapsed"] {
+    --rail: 48px;
+  }
+
+  :root[data-app-nav="collapsed"] #layout {
+    --gap: 48px;
+  }
+
+  :root[data-app-nav="collapsed"] :is(.sidebar-name, .sidebar-count, .sidebar-label, .sidebar .theme-toggle-label),
+  :root[data-app-nav="collapsed"] .sidebar-links li:not(.sidebar-email) {
+    display: none;
+  }
+
+  :root[data-app-nav="collapsed"] .sidebar-icon {
     display: block;
   }
 
-  :root[data-app-nav="collapsed"] .site-footer-list li:not(.site-footer-email) {
-    display: none;
+  :root[data-app-nav="collapsed"] .sidebar .sidebar-section {
+    justify-content: center;
+  }
+
+  /* The envelope follows straight on from the sections, and matches them. */
+  :root[data-app-nav="collapsed"] .sidebar .sidebar-links {
+    margin-top: 0;
+  }
+
+  :root[data-app-nav="collapsed"] .sidebar .sidebar-email a {
+    justify-content: center;
+    min-height: 42px;
+    color: var(--color-text);
+  }
+
+  :root[data-app-nav="collapsed"] .sidebar .sidebar-email a:hover {
+    color: var(--color-accent);
+  }
+
+  :root[data-app-nav="collapsed"] .sidebar-controls {
+    flex-direction: column;
+  }
+
+  html.js:root[data-app-nav="collapsed"] .sidebar-controls button {
+    min-height: 48px;
+  }
+}
+
+/* A narrow desktop window: a smaller gap, so the text column keeps its width. */
+@media only screen and (min-width: 48em) and (max-width: 59.999em) {
+  #layout {
+    --gap: 48px;
   }
 }
 
@@ -892,15 +764,14 @@ figure {
   margin-left: 0px;
 }
 
-.posts,
-.post {
-  margin-top: 60px;
-}
-
 .posts>hr {
   border-color: var(--color-rule);
-  margin-top: -10px; 
 }
+
+.posts>hr:first-child {
+  margin-top: 0;
+}
+
 .posts>section {
   margin-bottom: 50px;
 }
@@ -911,7 +782,12 @@ figure {
 }
 
 .blog-post>h1 {
-  margin-top: -0.3em;
+  margin-top: 0;
+}
+
+/* About's own portrait, on phones. On desktop the sidebar has one. */
+.about-portrait {
+  display: none;
 }
 
 .blog-post-summary {
@@ -977,28 +853,6 @@ figure {
   text-align: left;
   padding: 0.3em 1em 0.3em 0;
   border-bottom: 1px solid var(--color-rule);
-}
-
-.external-link {
-  display: inline-block;
-  padding-bottom: 0.1em;
-  vertical-align: bottom;
-}
-
-/*
-  The "opens in new tab" marker. A masked span rather than an <img>, so its
-  colour comes from a token instead of the #666666 that was baked into the
-  SVG — which would not have followed a theme switch.
-*/
-.external-link-icon {
-  display: inline-block;
-  height: 0.6em;
-  width: 0.6em;
-  margin-bottom: 2px;
-  margin-left: 7px;
-  background-color: currentColor;
-  -webkit-mask: url('/img/external-link.svg') no-repeat center / contain;
-  mask: url('/img/external-link.svg') no-repeat center / contain;
 }
 
 /* Mailchimp's bot honeypot field — kept present for screen readers to skip via aria-hidden, but off-screen for everyone else. */
@@ -1085,49 +939,13 @@ main + #mc_embed_signup {
   opacity: 0.88;
 }
 
-/*
-  RSS link. The icon is a masked SVG on a ::before, so it takes its colour
-  from the same token as the link text and follows the theme automatically.
-*/
-.rss-button, .rss-button:visited {
-  background-color: inherit;
-  color: var(--color-text);
-  font-size: 1em;
-  padding: 8px 0px;
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45em;
-}
-
-.rss-button::before {
-  content: "";
-  display: inline-block;
-  width: 1em;
-  height: 1em;
-  flex: 0 0 auto;
-  background-color: currentColor;
-}
-
-.rss-button::before {
-  -webkit-mask: url('/img/rss.svg') no-repeat center / contain;
-  mask: url('/img/rss.svg') no-repeat center / contain;
-}
-
-.rss-button:hover {
-  background-color: inherit;
-  color: var(--color-accent);
-}
-
 /* Site footer */
 
 .site-footer {
   margin-top: 2.5em;
 }
 
-/* The links block duplicates the sidebar's Elsewhere section, so it is only
-   wanted where the sidebar is hidden: the mobile media query, and the
-   collapsed rail. */
+/* The sidebar has these links on desktop. */
 .site-footer-externals {
   display: none;
 }
@@ -1185,8 +1003,6 @@ main + #mc_embed_signup {
    ============================================================================ */
 
 .app-page {
-  display: flex;
-  align-items: flex-start;
   min-height: 100vh;
 }
 
@@ -1242,14 +1058,8 @@ main + #mc_embed_signup {
   margin-top: auto;
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   gap: 0.3em;
-}
-
-/* The sidebar's fixed-width, auto-margined toggle wrapper would inflate the
-   sheet; in here it is just a block. */
-html.js .app-nav .theme-toggle-wrap {
-  width: auto;
-  margin: 0;
 }
 
 html.js .app-nav .theme-toggle {
@@ -1270,10 +1080,6 @@ html.js .app-nav .theme-toggle-icon {
    The sidebar becomes a 48px bar and the nav a sheet that pushes down from it.
    --------------------------------------------------------------------------- */
 @media only screen and (max-width: 47.999em) {
-  .app-page {
-    display: block;
-  }
-
   .app-page .sidebar {
     display: none;
   }
@@ -1381,24 +1187,20 @@ html.js .app-nav .theme-toggle-icon {
 }
 
 .app-column {
-  flex: 1 1 auto;
   min-width: 0;
   padding-top: var(--app-content-top);
   padding-left: var(--app-gutter);
 }
 
-/* Desktop: the sidebar's own right padding is the gap to the app.
+/* Desktop: the page's own padding and gap place the column.
 
    The top padding puts the app <h1>'s capitals level with a post <h1>'s,
-   which start 53.6px down (48px Bebas Neue in a 55.2px line box, below the
-   .post offset). The app <h1> is trimmed to its capitals (text-box, see
-   .app-header) and sits under the .app-shell's 2px top padding, so 52px
-   lands it at 54px. */
+   which sit a little below the top of their line box. The app <h1> is trimmed
+   to its capitals (text-box, see .app-header). */
 @media only screen and (min-width: 48em) {
   .app-column {
-    padding-top: 52px;
-    padding-left: 0;
-    padding-right: 24px;
+    padding: 6px 0 72px;
+    background-color: var(--color-bg-top);
   }
 }
 .app-page .app-shell,
@@ -1576,6 +1378,13 @@ html.js .app-nav .theme-toggle-icon {
    it, and doubling up pushed its controls past the viewport. */
 .app-page .site-footer {
   padding: 0 4% 3em 4%;
+}
+
+/* On desktop the app column starts at the page's own edge, and so does this. */
+@media only screen and (min-width: 48em) {
+  .app-page .site-footer {
+    padding: 0;
+  }
 }
 
 /* Explanatory copy below an app, held to a readable line length. */
@@ -1965,43 +1774,102 @@ html.js .slideshow-next {
   below 48em avoids the overlap.
 */
 @media only screen and (max-width: 47.999em) {
+  #layout {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    padding: 14px 20px 0;
+  }
+
+  /* The sidebar as a header: portrait, name and theme button in one row, the
+     sections in the next. A stored collapse changes nothing here: its rules
+     are all in the min-width query. */
   .sidebar {
-    position: static;
-    max-height: none;
-    overflow-y: visible;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
   }
 
-  /* No .header margin here — .sidebar's margin-top already provides the top
-     gap, and it applies at every width. Setting one here stacked the two and
-     pushed every mobile page down by an extra 50px. */
-
-  .mobile-menu {
-    display: block;
+  .sidebar-portrait {
+    margin-right: 12px;
   }
 
-  /* The collapse and the rail are desktop-only, so a desktop choice never
-     follows the reader onto a phone: without the min-width query's rules the
-     collapsed attribute changes nothing here. */
+  .sidebar-portrait.is-desktop-only,
+  .sidebar-count,
+  .sidebar-links,
   html.js .sidebar-collapse {
     display: none;
   }
 
-  /* Desktop sidebar nav is hidden here; mobile-nav and the footer externals
-     block cover navigation instead. */
-  .custom-restricted-width {
+  .sidebar-portrait img {
+    width: 44px;
+    height: 44px;
+  }
+
+  .sidebar .sidebar-name {
+    grid-column: 2;
+    justify-self: start;
+    padding-top: 3px;
+    font-size: 27px;
+  }
+
+  .sidebar-controls {
+    grid-area: 1 / 3;
+  }
+
+  html.js .sidebar .theme-toggle {
+    width: 44px;
+    padding: 0;
+  }
+
+  .sidebar .theme-toggle-label {
     display: none;
   }
 
-  /* With the nav hidden there is nothing to align to, so the toggle goes back
-     to being centred like the rest of the mobile header. */
-  html.js .sidebar .theme-toggle-wrap {
-    width: auto;
-    text-align: center;
-    margin-top: 0.75em;
+  .sidebar-sections {
+    grid-column: 1 / -1;
+    margin-top: 8px;
+    border-bottom: 1px solid var(--color-rule);
   }
 
-  /* Without this the GitHub / LinkedIn / Spotify / RSS links are unreachable on a phone entirely, since they live only in the
-     hidden sidebar. App pages too: it is their only subscribe link. */
+  .sidebar-sections ul {
+    display: flex;
+    gap: 0 18px;
+  }
+
+  .sidebar .sidebar-section {
+    min-height: 44px;
+    margin-bottom: -1px;
+    border-bottom: 3px solid transparent;
+    font-size: 20px;
+  }
+
+  .sidebar .sidebar-section[aria-current] {
+    border-bottom-color: var(--color-accent);
+  }
+
+  .about-portrait {
+    display: block;
+    float: right;
+    width: 136px;
+    margin: 27px 0 10px 18px;
+    border-radius: 8px;
+  }
+
+  .about-portrait ~ h2 {
+    clear: both;
+  }
+
+  /* Small enough to fit a 320px screen without scrolling sideways. */
+  :where(.content) table {
+    font-size: 16px;
+  }
+
+  .hub-history th,
+  .hub-history td {
+    padding-right: 0.6em;
+  }
+
   .site-footer-externals {
     display: block;
   }
@@ -2033,8 +1901,12 @@ html.js .slideshow-next {
     right: 0.4em;
   }
 
-  .posts>hr {
-    margin-top: 20px;
+}
+
+/* The narrowest phones: all five sections still fit on one row. */
+@media only screen and (max-width: 359.98px) {
+  .sidebar-sections ul {
+    gap: 0 12px;
   }
 }
 

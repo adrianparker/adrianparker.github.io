@@ -1,72 +1,103 @@
+{% from "partials/externals.njk" import externalLinks %}
 {#
-  The site sidebar. At desktop width every page, content and app alike, uses
-  it. Below the breakpoint, content pages keep it as the centred mobile
-  header and app pages hide it in favour of partials/app-nav.njk's bar.
+  The site sidebar: portrait, name, sections, links, then the Theme and
+  Collapse buttons. One set of markup, which static/index.css arranges as:
 
-  It collapses to a rail of section letters. The state is written to
-  <html data-app-nav="collapsed|expanded"> by the inline script in head.njk
-  before paint, so the choice follows the reader from page to page without
-  the sidebar opening and then snapping shut on every load. The name dates
-  from when only app pages could collapse; it is kept so preferences readers
-  have already set carry over.
+    - the full sidebar at desktop width, on content and app pages alike
+    - an icon rail, when the reader collapses it
+    - the phone header, on content pages. App pages hide it there, in favour
+      of partials/app-nav.njk's bar.
 
-  The rail is plain markup shown and hidden by CSS on that attribute. It
-  repeats the mugshot (as a small home link) rather than restyling the large
-  one, because the large one is not a link and the site name beside it is.
+  The collapsed state is written to <html data-app-nav="collapsed|expanded">
+  by the inline script in head.njk before paint, so the choice follows the
+  reader from page to page without the sidebar opening and then snapping shut
+  on every load. The name dates from when only app pages could collapse; it is
+  kept so preferences readers have already set carry over.
 
-  The rail letters are placeholders. Swap each letter for a masked SVG in the
-  style of theme-toggle's sun/moon once the section icons exist.
-
-  A section is current on its own index page and on any entry in it, the same
-  logic as partials/mobile-nav.njk. The home page, and pages in none of the
-  three, mark none.
+  A section is current on its own index and on any entry in it. The artist and
+  venue pages under /gigs/ have no tag, so Gigs goes by address as well.
 #}
-{% set isApps = page.url == '/apps/' or (tags and 'app' in tags) %}
-{% set isPosts = page.url == '/posts/' or (tags and 'post' in tags) %}
-{% set isGigs = page.url == '/gigs/' or (tags and 'gig' in tags) %}
+{% set navSections = [
+  {
+    title: 'All writing', url: '/', count: collections.homePagePosts | length, noun: 'entries',
+    current: page.url == '/',
+    icon: '<path d="M4 6h16M4 12h16M4 18h16"/>'
+  },
+  {
+    title: 'Posts', url: '/posts/', count: collections.post | length, noun: 'entries',
+    current: page.url == '/posts/' or (tags and 'post' in tags),
+    icon: '<path d="M4 20l1-4L16 5l3 3L8 19z"/>'
+  },
+  {
+    title: 'Gigs', url: '/gigs/', count: collections.gig | length, noun: 'entries',
+    current: (page.url or '').startsWith('/gigs/') or (tags and 'gig' in tags),
+    icon: '<circle cx="7" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path d="M10 18V6l10-2v12"/>'
+  },
+  {
+    title: 'Apps', url: '/apps/', count: collections.app | length, noun: 'apps',
+    current: page.url == '/apps/' or (tags and 'app' in tags),
+    icon: '<rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><rect x="14" y="14" width="6" height="6"/>'
+  },
+  {
+    title: 'About', url: '/about/',
+    current: page.url == '/about/',
+    icon: '<circle cx="12" cy="8" r="4"/><path d="M4 20c1-4 4-6 8-6s7 2 8 6"/>'
+  }
+] %}
 
-{#- The sidebar's top block is the page banner on content pages. App pages
-    already have app-nav.njk's <header>, so there it stays a <div> rather
-    than become a second banner landmark. -#}
-{% set headerTag = 'div' if sidebarOnApp else 'header' %}
-<div class="sidebar pure-u-1" id="sidebar">
-    <{{ headerTag }} class="header">
-        <a href="/" class="sidebar-rail-home" aria-label="{{ site.name }} - home">
-            <img src="/img/Adrian-170x158.jpeg" alt="" width="170" height="158"/>
-        </a>
-        <img src="/img/Adrian-170x158.jpeg" alt="Adrian Parker" width="170" height="158"/>
-        <br/>
-        <a href="/" class="site-name" aria-label="{{ site.name }} - home">{{ site.name }}</a>
-        <br/>
+{% macro navIcon(shapes) -%}
+<svg class="sidebar-icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{{ shapes | safe }}</svg>
+{%- endmacro %}
 
-        <nav class="sidebar-rail" aria-label="Section shortcuts">
-            <ul class="sidebar-rail-list">
-                <li><a href="/apps/" class="sidebar-rail-link{% if isApps %} is-current{% endif %}" aria-label="Apps"{% if isApps %} aria-current="true"{% endif %}>A</a></li>
-                <li><a href="/posts/" class="sidebar-rail-link{% if isPosts %} is-current{% endif %}" aria-label="Posts"{% if isPosts %} aria-current="true"{% endif %}>P</a></li>
-                <li><a href="/gigs/" class="sidebar-rail-link{% if isGigs %} is-current{% endif %}" aria-label="Gigs"{% if isGigs %} aria-current="true"{% endif %}>G</a></li>
-            </ul>
-        </nav>
+{#- The sidebar is the page banner on content pages. App pages already have
+    app-nav.njk's <header>, so there it stays a <div> rather than become a
+    second banner landmark. -#}
+{% set sidebarTag = 'div' if sidebarOnApp else 'header' %}
+<{{ sidebarTag }} class="sidebar" id="sidebar">
+    {#- About shows a larger portrait of its own on phones, so this one goes. #}
+    <a href="/" class="sidebar-portrait{% if page.url == '/about/' %} is-desktop-only{% endif %}" aria-label="{{ site.name }} - home">
+        <img src="/img/adrian-parker.jpg" alt="" width="550" height="550">
+    </a>
+    <a href="/" class="sidebar-name" aria-label="{{ site.name }} - home">{{ site.name }}</a>
 
-        <div class="sidebar-controls">
-            {% set themeToggleId = 'theme-toggle' %}
-            {% include "partials/theme-toggle.njk" %}
+    <nav class="sidebar-sections" aria-label="{{ 'Sidebar sections' if sidebarOnApp else 'Sections' }}">
+        <ul>
+            {%- for section in navSections %}
+            <li><a href="{{ section.url }}" class="sidebar-section" title="{{ section.title }}" aria-label="{{ section.title }}{% if section.noun %}, {{ section.count }} {{ section.noun }}{% endif %}"{% if section.current %} aria-current="{{ 'page' if page.url == section.url else 'true' }}"{% endif %}>
+                {{ navIcon(section.icon) }}
+                <span class="sidebar-label">{{ section.title }}</span>
+                {%- if section.noun %}
+                <span class="sidebar-count">{{ section.count }}</span>
+                {%- endif %}
+            </a></li>
+            {%- endfor %}
+        </ul>
+    </nav>
 
-            {#
-              Hidden without JavaScript, like the theme toggle: the collapse
-              cannot be persisted or applied, so it is not offered.
-            #}
-            <button type="button" class="sidebar-collapse" id="sidebar-collapse" aria-expanded="true" aria-controls="sidebar">
-                <span class="sidebar-collapse-chevron" aria-hidden="true"></span>
-                <span class="sidebar-collapse-label">Collapse</span>
-            </button>
-        </div>
+    <ul class="sidebar-links">
+        {{ externalLinks(site.externals) }}
+        {%- if not hasSubscribeForm %}
+        <li class="sidebar-email"><a href="/email-updates/" title="Email updates" aria-label="Email updates">
+            {{ navIcon('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 7l8 6 8-6"/>') }}
+            <span class="sidebar-label">Email updates</span>
+        </a></li>
+        {%- endif %}
+    </ul>
 
-        {% if not sidebarOnApp %}
-        {% include "partials/mobile-nav.njk" %}
-        {% endif %}
-        {% include "partials/sidebar-nav.njk" %}
-    </{{ headerTag }}>
-</div>
+    <div class="sidebar-controls">
+        {% set themeToggleId = 'theme-toggle' %}
+        {% include "partials/theme-toggle.njk" %}
+
+        {#
+          Hidden without JavaScript, like the theme toggle: the collapse
+          cannot be persisted or applied, so it is not offered.
+        #}
+        <button type="button" class="sidebar-collapse" id="sidebar-collapse" aria-expanded="true" aria-controls="sidebar">
+            <span class="sidebar-collapse-chevron" aria-hidden="true"></span>
+            <span class="sidebar-label">Collapse</span>
+        </button>
+    </div>
+</{{ sidebarTag }}>
 
 <script>
     (function () {

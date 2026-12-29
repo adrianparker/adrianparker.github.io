@@ -1,9 +1,7 @@
-{% from "partials/externals.njk" import footerExternals %}
+{% from "partials/externals.njk" import externalLinks %}
 {#
-  Page footer. The links block is mobile-only: below the breakpoint the
-  desktop sidebar is hidden, and without this the GitHub / LinkedIn / Spotify /
-  RSS links would be unreachable on a phone entirely. A collapsed sidebar also
-  shows its Email updates item (see static/index.css).
+  Page footer. The links are for phones, where the sidebar's own copy of them
+  is hidden.
 
   Same site.externals data as the sidebar, different presentation.
 #}
@@ -16,8 +14,13 @@
         </p>
     </div>
 
-    <nav class="site-footer-externals{% if not hasSubscribeForm %} has-email{% endif %}" aria-label="Elsewhere">
-        {{ footerExternals(site.externals, not hasSubscribeForm) }}
+    <nav class="site-footer-externals" aria-label="Elsewhere">
+        <ul class="site-footer-list">
+            {{ externalLinks(site.externals) }}
+            {%- if not hasSubscribeForm %}
+            <li><a href="/email-updates/">Email updates</a></li>
+            {%- endif %}
+        </ul>
     </nav>
 
 </footer>

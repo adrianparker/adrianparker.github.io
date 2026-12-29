@@ -117,7 +117,7 @@ What to carry over (check these against the posts again each time rather than tr
 2. Serve it locally so Adrian can see how it looks, following "9. Serve it locally": reuse or start the dev server, load the post to confirm it renders, and open it in the built-in browser pane (`preview_start` / `navigate`) as well as giving the clickable URL.
 3. Show the draft in chat as a full candidate post body (not a diff) with the proposed `summary` and a short list at the end headed "Points covered" mapping each of Adrian's notes to where it landed, plus any review-sourced facts you added. That lets him see nothing was dropped. Include the localhost URL.
 4. Ask what to change. Iterate until he approves. Each round, rewrite the whole body in the file (don't leave him merging fragments) and reload the page so the preview matches.
-5. When approved, run `npm run spellcheck` and fix real typos. Proper nouns and his own words (a place name, a song title, a coined word) are not typos: allow-list them with a per-file `<!-- cspell:words Word1 Word2 -->` comment (README → Spell checking) rather than editing `cspell.json`. The spell checker skips front matter, so proofread the title, `navtitle` and `summary` yourself.
+5. When approved, run `npm run spellcheck` and fix real typos. Proper nouns and his own words (a place name, a song title, a coined word) are not typos: allow-list them with a per-file `<!-- cspell:words Word1 Word2 -->` comment (README → Spell checking) rather than editing `cspell.json`. The spell checker skips front matter, so proofread the title and `summary` yourself.
 6. Suggest one older related review or post that could link back to this one, with the exact sentence to change. Add it only if Adrian agrees.
 
 ## 6. Fallback: no gig-history row
@@ -143,7 +143,6 @@ Filename: `content/posts/gigs/YYYYMMDD-Artist-Venue-City.md`, using the gig date
 ```yaml
 ---
 title: 'Artist @ Venue, City'
-navtitle: 'YYYY Artist'
 summary: 'One line summary'
 metadesc: 'Concert review of Artist at Venue, City, D Month YYYY.'
 date: YYYY-MM-DD
@@ -170,7 +169,6 @@ The placeholder body is replaced in step 5 once the interview is done.
 Conventions:
 
 - `title` — always `Artist @ Venue, City`.
-- `navtitle` — always `<year> <Artist>`, e.g. `2026 Teen Jesus`. Shorten long artist names; this appears in a 170px sidebar.
 - `metadesc` — always `Concert review of <Artist> at <Venue>, <City>, <D Month YYYY>.`
 - `setlistfm` — one `Performer Name:id` pair per performer with a setlist, comma-separated (`\,` escapes a literal comma in a name, an optional `:empty` suffix suppresses that performer's chip) — the exact same format as the `Setlist.fm ID` column in `content/GigHistory/gig-history.md`. The performer name must match `headlineArtist` or the relevant `supportArtists` entry exactly, or its chip won't render.
 - **Omit optional keys entirely rather than leaving them as empty strings.** The layout guards each with `{% if %}`, and an empty string is truthy enough to render a broken link.

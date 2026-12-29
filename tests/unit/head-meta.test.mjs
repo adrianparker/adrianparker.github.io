@@ -69,6 +69,11 @@ describe("head-meta — firstContentImage", () => {
     expect(firstContentImage(html, MEDIA)).to.equal(null);
   });
 
+  it("skips the site portrait, which the default image covers", () => {
+    const html = `<img src="/img/adrian-parker-about.jpg" alt="Adrian"><img src="${MEDIA}/a.jpeg" alt="Next">`;
+    expect(firstContentImage(html, MEDIA)).to.deep.equal({ src: `${MEDIA}/a.jpeg`, alt: "Next" });
+  });
+
   it("returns null for empty or missing content", () => {
     expect(firstContentImage("", MEDIA)).to.equal(null);
     expect(firstContentImage(undefined, MEDIA)).to.equal(null);

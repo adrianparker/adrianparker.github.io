@@ -1,6 +1,5 @@
 ---
 title: 'Can I Touch Your Feet?'
-navtitle: 'Can I Touch Your Feet?'
 summary: 'The strangest pre-dive gear-up encounter'
 metadesc: 'Strange things can happen when you are gearing up for a dive'
 date: 2026-07-19

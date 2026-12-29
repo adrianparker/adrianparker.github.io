@@ -1,6 +1,5 @@
 ---
 title: 'The Datsuns @ San Fran, Wellington'
-navtitle: '2026 The Datsuns'
 summary: 'The Datsuns park up at San Fran with their ugly warm leather'
 metadesc: 'Concert review of The Datsuns at San Fran, Wellington, 20 March 2026.'
 date: 2026-03-20
