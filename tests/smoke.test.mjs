@@ -1006,6 +1006,34 @@ describe('Smoke Tests - About page and author identity (#251)', function () {
     ]);
   });
 
+  it('should credit the portrait photographer in the source, not on the page', function () {
+    const credit = '<!-- Portrait of Adrian Parker by John Cranney, 26 November 2026 -->';
+    for (const parts of [['index.html'], ['about', 'index.html'], ['Gig-History', 'index.html']]) {
+      const html = read(...parts);
+      const portraits = html.match(/<img[^>]+src="\/img\/adrian-parker[^>]*>/g);
+      expect(portraits, parts.join('/')).to.not.be.null;
+      for (const img of portraits) {
+        const before = html.slice(0, html.indexOf(img)).trimEnd();
+        expect(before.endsWith(credit), `${parts.join('/')}: comment before ${img}`).to.be.true;
+      }
+      const $ = load(...parts);
+      $('script').remove();
+      expect($('body').text(), `${parts.join('/')}: not visible`).to.not.contain('Cranney');
+    }
+
+    const $ = load('about', 'index.html');
+    const person = $('script[type="application/ld+json"]').map((_, el) => JSON.parse($(el).text())).get()
+      .find((b) => b['@type'] === 'Person');
+    const shown = $('img[src^="/img/adrian-parker"]').map((_, el) => `https://www.adrianparker.com${$(el).attr('src')}`).get();
+    expect(person.image.map((i) => i.contentUrl)).to.have.members(shown);
+    for (const image of person.image) {
+      expect(image['@type']).to.equal('ImageObject');
+      expect(image.creator).to.deep.equal({ '@type': 'Person', name: 'John Cranney' });
+      expect(image.creditText).to.equal('John Cranney');
+      expect(image.dateCreated).to.equal('2026-11-26');
+    }
+  });
+
   it('should link the About page from the sidebar and app nav, not the footer', function () {
     const $ = load('posts', 'Last-Ever-Last-Ever', 'index.html');
     expect($('.sidebar-sections a[href="/about/"]'), 'sidebar').to.have.lengthOf(1);
