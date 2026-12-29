@@ -1,24 +1,23 @@
 {% from "partials/externals.njk" import footerExternals %}
 {#
-  Page footer. The externals block is mobile-only: below the breakpoint the
+  Page footer. The links block is mobile-only: below the breakpoint the
   desktop sidebar is hidden, and without this the GitHub / LinkedIn / Spotify /
-  RSS links would be unreachable on a phone entirely.
+  RSS links would be unreachable on a phone entirely. A collapsed sidebar also
+  shows its Email updates item (see static/index.css).
 
   Same site.externals data as the sidebar, different presentation.
-
 #}
 <footer class="site-footer">
 
-    <div class="site-footer-externals">
-        <h2 class="site-footer-heading">Elsewhere</h2>
-        {{ footerExternals(site.externals) }}
-    </div>
-
     <div class="privacy-notice">
-        <h2 class="privacy-notice-heading">Privacy Notice</h2>
+        <h2 class="privacy-notice-heading">Privacy</h2>
         <p class="privacy-notice-text">
             This site uses PostHog for analytics, which records clicks and pageviews automatically. No cookies — usage data and theme preference live in local storage. No personal information is collected.
         </p>
     </div>
+
+    <nav class="site-footer-externals{% if not hasSubscribeForm %} has-email{% endif %}" aria-label="Elsewhere">
+        {{ footerExternals(site.externals, not hasSubscribeForm) }}
+    </nav>
 
 </footer>

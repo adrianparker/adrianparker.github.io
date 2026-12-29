@@ -62,3 +62,10 @@ These follow the approved design, but the spec doesn't mention them:
 - **The sidebar has the new font but its old sizes**, because PR 4 rebuilds it. The current page is marked in a readable grey in the dark theme until then.
 - **The privacy text is 14px on app pages too**, because the footer is shared.
 - The headline contrast figures in the spec are now tests, on real pages and in both themes.
+
+**PR 3, email updates.** A smoke test now checks that every page has either the form or the link. Variations:
+
+- **App pages show the footer links on phones.** They were hidden there, which would have left no way to subscribe.
+- **With the sidebar collapsed on a desktop**, pages without the form show "Email updates" alone at the foot of the page. PR 4 replaces that with the envelope icon.
+- **"RSS Feed" is now "RSS"** in the sidebar as well as the footer, as drawn. They share one list.
+- **The footer's "Elsewhere" heading is gone**, as drawn. It stays as a label for screen readers.

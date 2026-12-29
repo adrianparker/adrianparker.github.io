@@ -394,7 +394,8 @@ describe('Smoke Tests - Structure and accessibility', function () {
     const sidebarSet = $('.pure-menu-list a').map((_, a) => $(a).attr('href')).get()
       .filter((h) => /^https?:|feed\.xml/.test(h)).sort();
     const footerSet = $('.site-footer-list a').map((_, a) => $(a).attr('href')).get().sort();
-    expect(footerSet).to.deep.equal(sidebarSet);
+    expect(footerSet).to.deep.equal([...sidebarSet, '/email-updates/'].sort());
+    expect($('.pure-menu-list a[href="/email-updates/"]'), 'sidebar').to.have.lengthOf(1);
 
     // Accounts no longer used (#292): gone from here and the Person data.
     const abandoned = /flickr\.com|youtube\.com|twitter\.com|\/\/x\.com/;
@@ -1228,6 +1229,50 @@ describe('Smoke Tests - Template semantics (#254)', function () {
       const $ = load(...parts);
       expect($('.posts section :header:not(.entry-title)'), parts.join('/')).to.have.lengthOf(0);
     }
+  });
+
+  it('should offer exactly one way to subscribe on every page', function () {
+    // Posts and gigs by source file; excluded ones are redirect stubs.
+    const entries = ['posts', path.join('posts', 'gigs')].flatMap((dir) =>
+      fs.readdirSync(path.join('content', dir))
+        .filter((f) => f.endsWith('.md'))
+        .filter((f) => !matter.read(path.join('content', dir, f)).data.eleventyExcludeFromCollections)
+        .map((f) => path.join(dir, f.replace(/\.md$/, ''), 'index.html')));
+    const withForm = [];
+
+    for (const [file, html] of pages()) {
+      const $ = cheerio.load(html);
+      const forms = $('#mc-embedded-subscribe-form').length;
+      const links = [
+        $('#sidebar a[href="/email-updates/"]').length,
+        $('footer.site-footer a[href="/email-updates/"]').length
+      ];
+      expect([0, 1], `${file}: form count`).to.include(forms);
+      expect(links, `${file}: sidebar and footer links`).to.deep.equal(forms ? [0, 0] : [1, 1]);
+      if (!forms) continue;
+
+      withForm.push(file);
+      const label = $('#mc-embedded-subscribe-form label');
+      expect(label.attr('for'), `${file}: label`).to.equal('mce-EMAIL');
+      expect($('input#mce-EMAIL[type="email"]'), `${file}: labelled input`).to.have.lengthOf(1);
+    }
+
+    expect(withForm.sort()).to.deep.equal([...entries, path.join('email-updates', 'index.html')].sort());
+  });
+
+  it('should have an Email updates page with the signup form and the feed', function () {
+    const $ = load('email-updates', 'index.html');
+    expect($('title').text()).to.contain('Email updates');
+    expect($('h1').text()).to.equal('Email updates');
+    expect($('main label[for="mce-EMAIL"]').text()).to.equal('I write posts and gig reviews. Leave your email address and I\'ll reach out when something is new, which isn\'t often.');
+    expect($('main a[href="/feed.xml"]').text()).to.equal('Use the RSS feed');
+    expect(read('sitemap.xml')).to.contain('<loc>https://www.adrianparker.com/email-updates/</loc>');
+
+    // Mailchimp's side of the contract.
+    const form = $('#mc-embedded-subscribe-form');
+    expect(form.attr('action')).to.equal('https://adrianparker.us6.list-manage.com/subscribe/post?u=03ecfd735d95e029717463a19&id=0a7baede86');
+    expect(form.find('input#mce-EMAIL').attr('name')).to.equal('EMAIL');
+    expect(form.find('.subscribe-honeypot input').attr('name')).to.equal('b_03ecfd735d95e029717463a19_0a7baede86');
   });
 
   it('should show a byline with the published date on posts and gigs', function () {
