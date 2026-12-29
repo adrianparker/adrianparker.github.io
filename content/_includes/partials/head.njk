@@ -142,7 +142,7 @@
     lib/structured-data.mjs. The Person node itself is on the About page. -#}
 {%- set schema = {
   url: page.url, tags: tags, title: title, description: description, summary: summary,
-  date: date, dateModified: dateModified, imageUrl: socialImage.url, markdown: page.rawInput,
+  date: date, dateModified: dateModified, imageUrl: socialImage.url, hasOwnImage: socialImage.large, markdown: page.rawInput,
   headlineArtist: headlineArtist, supportArtists: supportArtists, venue: venue, city: city, country: country,
   dataset: dataset
 } | structuredData %}
