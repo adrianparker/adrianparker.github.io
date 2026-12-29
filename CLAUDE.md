@@ -116,7 +116,7 @@ Optional extra tags alongside `post`: free-form topic tags such as `diving`.
 
 ### Gig
 
-File: `content/posts/gigs/YYYYMMDD-Artist-Venue-City.md`. There is a blank template at `content/posts/gigs/template.hmmm` (gitignored, so it never builds).
+File: `content/posts/gigs/YYYYMMDD-Artist-Venue-City.md`.
 
 ```yaml
 ---

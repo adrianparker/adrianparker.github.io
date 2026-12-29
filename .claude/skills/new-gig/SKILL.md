@@ -82,7 +82,7 @@ If reviews are found:
 
 ### Learn the voice first
 
-Read **every** post in `content/posts/gigs/` before drafting. Skip `template.hmmm`, `gigs.11tydata.json`, and any file whose front matter is `layout: redirect-layout.njk`. The posts run from a few lines to a few hundred words; read the whole set so the draft doesn't just echo the most recent one.
+Read **every** post in `content/posts/gigs/` before drafting. Skip `gigs.11tydata.json` and any file whose front matter is `layout: redirect-layout.njk`. The posts run from a few lines to a few hundred words; read the whole set so the draft doesn't just echo the most recent one.
 
 What to carry over (check these against the posts again each time rather than trusting this list):
 
