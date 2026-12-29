@@ -90,3 +90,11 @@ These follow the approved design, but the spec doesn't mention them:
 - **The subscribe form after an article is in a bordered panel**, as drawn. PR 3 left the panel out.
 - **About and Email updates use the same text spacing as articles**, so all the pages match.
 - **Artist and venue pages keep their full dates and wording.** Dates in their tables no longer break across two lines.
+
+**PR 6, lists.** Home, Posts, Gigs and Apps match the drawings. Today there are two pages of everything (39), one of posts (13) and two of gigs (26). Variations and choices:
+
+- **Home keeps its search title and description.** Only the later pages are titled "Posts and gigs, page 2", with a description of their own.
+- **The heading on later pages is the same as on the first**, such as "Gigs", as drawn. The page number is in the browser tab and at the foot of the list.
+- **Site Stats needed one change, not two.** Addresses such as `/gigs/page/2/` are turned into the list's own address before anything is counted, so `sitePages()` stays as it was.
+- **The `<!-- excerpt -->` markers now do nothing.** They stay in the existing posts, but new posts and gigs no longer get one, and the code that read them is gone.
+- **The reading time on Cognitive Reframing is 9 minutes**, not the 10 drawn. The build works it out from the text.

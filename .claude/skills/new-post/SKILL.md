@@ -1,6 +1,6 @@
 ---
 name: new-post
-description: Scaffold a new blog post for adrianparker.com with correct front matter, filename, and excerpt marker. Use when Adrian asks to start, draft, or create a new blog post (not a gig — use new-gig for concerts).
+description: Scaffold a new blog post for adrianparker.com with correct front matter and filename. Use when Adrian asks to start, draft, or create a new blog post (not a gig — use new-gig for concerts).
 ---
 
 # New blog post
@@ -54,14 +54,12 @@ tags: ['post']
 
 First paragraph.
 
-<!-- excerpt -->
-
 Rest of the post.
 ```
 
 - `date` — today, unless Adrian says otherwise.
 - Body starts with `##`, not `#` — the layout already renders the title as the `<h1>`.
-- The `<!-- excerpt -->` marker sets what appears on index pages. Put it after the first paragraph or two — enough to draw someone in, not the whole opening section.
+- Lists show the `summary`, not the opening of the post. Older posts have an `<!-- excerpt -->` marker, which nothing reads now.
 
 **How-to, travel and dive posts** also get a quick answer straight after the opening, and 2-4 common questions as headings near the end. `Wine-Cork-Notice-Board-How-To.md` is the model. Don't force either onto a personal story.
 

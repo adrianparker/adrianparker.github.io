@@ -14,18 +14,19 @@
   on every load. The name dates from when only app pages could collapse; it is
   kept so preferences readers have already set carry over.
 
-  A section is current on its own index and on any entry in it. The artist and
+  A section is current on its own list, however many pages that has, and on
+  any entry in it. The artist and
   venue pages under /gigs/ have no tag, so Gigs goes by address as well.
 #}
 {% set navSections = [
   {
     title: 'All writing', url: '/', count: collections.homePagePosts | length, noun: 'entries',
-    current: page.url == '/',
+    current: page.url == '/' or (page.url or '').startsWith('/page/'),
     icon: '<path d="M4 6h16M4 12h16M4 18h16"/>'
   },
   {
     title: 'Posts', url: '/posts/', count: collections.post | length, noun: 'entries',
-    current: page.url == '/posts/' or (tags and 'post' in tags),
+    current: page.url == '/posts/' or (page.url or '').startsWith('/posts/page/') or (tags and 'post' in tags),
     icon: '<path d="M4 20l1-4L16 5l3 3L8 19z"/>'
   },
   {

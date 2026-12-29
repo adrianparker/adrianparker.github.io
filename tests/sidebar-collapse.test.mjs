@@ -141,6 +141,8 @@ describe('Sidebar', function () {
       ['a gig page', POST, [['Gigs', 'true']]],
       ['a venue page', '/gigs/venues/meow-nui/', [['Gigs', 'true']]],
       ['the gigs index', '/gigs/', [['Gigs', 'page']]],
+      ['page 2 of All writing', '/page/2/', [['All writing', 'true']]],
+      ['page 2 of the gigs index', '/gigs/page/2/', [['Gigs', 'true']]],
       ['the 404 page', '/404.html', []]
     ].forEach(([label, path, expected]) => {
       it(`is right on ${label}`, async function () {

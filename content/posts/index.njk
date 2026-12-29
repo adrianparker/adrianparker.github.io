@@ -1,8 +1,14 @@
 ---
 layout: base-layout.njk
-title: Posts
-metadesc: All posts by Adrian Parker, including the most recent and popular blog posts.
-permalink: /posts/index.html
+pagination:
+  data: collections.post
+  size: 20
+  reverse: true
+  addAllPagesToCollections: true
+permalink: "/posts/{% if pagination.pageNumber %}page/{{ pagination.pageNumber + 1 }}/{% endif %}index.html"
+eleventyComputed:
+  title: "Posts{% if pagination.pageNumber %}, page {{ pagination.pageNumber + 1 }}{% endif %}"
+  metadesc: "{% if pagination.pageNumber %}Posts by Adrian Parker, newest first: page {{ pagination.pageNumber + 1 }}.{% else %}All posts by Adrian Parker, including the most recent and popular blog posts.{% endif %}"
 # posts.11tydata.json applies to every file in this directory, including this
 # one. Without this the index page joins collections.post and lists itself —
 # and having no front-matter date, breaks the home page's date filter.
@@ -11,23 +17,8 @@ permalink: /posts/index.html
 # a plain `tags: []` here would still inherit ['post'].
 override:tags: []
 ---
-<h1 class="visually-hidden">Posts</h1>
-<div class="posts">
-    <hr>
-
-    {% for post in collections.post | reverse %}
-
-    <section>
-        <p class="entry-meta">{{ post.data.date | readableDate }}</p>
-        <h2 class="entry-title"><a href="{{ post.page.url | url }}">{{ post.data.title }}</a></h2>
-        <p class="blog-post-summary">
-            {{ post.data.summary | safe }}
-        </p>
-        {{ post.page.excerpt | md | stripHeadings | safe }}
-
-        <a href="{{ post.page.url | url }}">Read more...</a>
-    </section>
-    <hr>
-
-    {% endfor %}
+<div class="list-page">
+    <h1 class="page-title">Posts</h1>
+    {% include "partials/entries.njk" %}
+    {% include "partials/pager.njk" %}
 </div>

@@ -2,8 +2,8 @@ import { existsSync, readFileSync } from "node:fs";
 
 import pluginRss from "@11ty/eleventy-plugin-rss";
 
-import { markdownLibrary, renderMarkdown, stripHeadings, readableDate, fullDate, shortDate, isoDate, limit } from "./lib/filters.mjs";
-import { homePagePosts } from "./lib/collections.mjs";
+import { markdownLibrary, readableDate, fullDate, shortDate, isoDate, limit } from "./lib/filters.mjs";
+import { homePagePosts, pageRange } from "./lib/collections.mjs";
 import { photoShortcode, videoShortcode } from "./lib/shortcodes.mjs";
 import { slideshowShortcode } from "./lib/slideshow.mjs";
 import { injectCspHashes } from "./lib/csp-hash.mjs";
@@ -104,10 +104,6 @@ export default function (eleventyConfig) {
   eleventyConfig.addWatchTarget("content/GigHistory/Locations.md");
   eleventyConfig.addWatchTarget("content/GigHistory/setlist-songs.md");
 
-  // render a markdown string as HTML in place
-  eleventyConfig.addFilter("md", renderMarkdown);
-  eleventyConfig.addFilter("stripHeadings", stripHeadings);
-
   // how dates are displayed: lists, the top of an entry, beside a link
   eleventyConfig.addFilter("readableDate", readableDate);
   eleventyConfig.addFilter("fullDate", fullDate);
@@ -118,6 +114,7 @@ export default function (eleventyConfig) {
 
   // truncate a collection — the home page and feed are both capped
   eleventyConfig.addFilter("limit", limit);
+  eleventyConfig.addFilter("pageRange", pageRange);
 
   // parses a gig post's `setlistfm` front matter into a Map of performer
   // name -> { id, empty }, for the setlist chip next to each performer name
@@ -157,12 +154,6 @@ export default function (eleventyConfig) {
 
   // enable RSS
   eleventyConfig.addPlugin(pluginRss);
-
-  // makes the content before the <!-- excerpt --> of each post available
-  eleventyConfig.setFrontMatterParsingOptions({
-    excerpt: true,
-    excerpt_separator: "<!-- excerpt -->"
-  });
 
   // posts and gigs merged, newest first, for the home page and RSS feed
   eleventyConfig.addCollection("homePagePosts", homePagePosts);

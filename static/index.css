@@ -639,16 +639,75 @@ h2 {
   font-size: 44px;
 }
 
-/* Index-page entry titles.
+/* Lists: everything, posts, gigs and apps. The gaps do the spacing. */
+.list-page,
+.entries,
+.entry {
+  display: flex;
+  flex-direction: column;
+}
 
-   These used to be <h1>, one per entry — roughly 10 per page — with an <h3>
-   of metadata above them, so every index emitted a heading order of h3, h1,
-   h3, h1... They are now <h2> under a single page-level <h1>, styled to keep
-   the original appearance. */
+.list-page {
+  gap: 44px;
+}
+
+.list-page.is-apps {
+  gap: 32px;
+}
+
+.entries {
+  gap: 48px;
+}
+
+.entry {
+  gap: 7px;
+}
+
+.list-page :is(h1, h2, p) {
+  margin: 0;
+}
+
 .entry-title {
   font-size: 34px;
-  margin-bottom: 0em;
-  margin-top: 0.3em;
+}
+
+.entry-place {
+  color: var(--color-strong);
+}
+
+.pager,
+.pager nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.pager a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  height: 44px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  font-size: 16px;
+  text-decoration: none;
+}
+
+.pager a:hover {
+  border-color: var(--color-accent);
+}
+
+.pager a[aria-current] {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.list-page .pager-range {
+  margin-left: auto;
+  font-size: 15px;
+  color: var(--color-subtle);
 }
 
 /* The title links to the entry itself. Default colour falls out of the
@@ -666,7 +725,7 @@ h2 {
   text-decoration: underline;
 }
 
-/* The line above a title: a tag on articles, then the date and reading time. */
+/* The line above a title: a tag, then the date and reading time. */
 .entry-meta {
   display: flex;
   flex-wrap: wrap;
@@ -926,18 +985,6 @@ figure {
   margin-left: 0px;
 }
 
-.posts>hr {
-  border-color: var(--color-rule);
-}
-
-.posts>hr:first-child {
-  margin-top: 0;
-}
-
-.posts>section {
-  margin-bottom: 50px;
-}
-
 .site-name {
   color: var(--color-accent);
   font-size: 1.5em;
@@ -1002,6 +1049,15 @@ figure {
 main + #mc_embed_signup,
 .content .site-footer {
   margin-top: 28px;
+}
+
+/* The same gap as between the blocks of the list above it. */
+.content:has(.list-page) .site-footer {
+  margin-top: 44px;
+}
+
+.content:has(.is-apps) .site-footer {
+  margin-top: 32px;
 }
 
 #mc_embed_signup label {
@@ -1968,8 +2024,16 @@ html.js .slideshow-next {
     display: block;
   }
 
+  .entries {
+    gap: 40px;
+  }
+
   .entry-title {
     font-size: 29px;
+  }
+
+  .list-page .pager-range {
+    width: 100%;
   }
 
   .blog-post-summary {

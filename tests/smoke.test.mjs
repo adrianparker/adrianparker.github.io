@@ -33,23 +33,26 @@ const DEFAULT_IMAGE = 'https://www.adrianparker.com/img/adrian-parker.jpg';
 
 const SECTIONS = [['All writing', '/'], ['Posts', '/posts/'], ['Gigs', '/gigs/'], ['Apps', '/apps/'], ['About', '/about/']];
 
-/** How many source files carry `tag`, counted without asking Eleventy. */
-function sourceCount(tag) {
+/** Every source file carrying `tag`, read without asking Eleventy. */
+function sourceEntries(tag) {
   const gigsDir = path.join('content', 'posts', 'gigs');
   // Gigs sit inside posts/, so their directory data replaces the inherited tags.
   const gigTags = JSON.parse(fs.readFileSync(path.join(gigsDir, 'gigs.11tydata.json'), 'utf8'))['override:tags'];
   return fs.readdirSync('content', { recursive: true })
     .filter((f) => /\.(md|njk)$/.test(f) && !f.startsWith('_'))
-    .filter((f) => {
+    .flatMap((f) => {
       const { data } = matter(fs.readFileSync(path.join('content', f), 'utf8'));
       const dir = path.dirname(path.join('content', f));
       // posts/ adds its own tag to whatever the file says.
       const postsData = dir === path.join('content', 'posts') ? ['post'] : [];
       // override:tags, where set, replaces rather than adds.
       const tags = data['override:tags'] ?? (dir === gigsDir ? gigTags : [data.tags, postsData].flat());
-      return !data.eleventyExcludeFromCollections && tags.includes(tag);
-    }).length;
+      if (data.eleventyExcludeFromCollections || !tags.includes(tag)) return [];
+      return [{ url: `/${f.split(path.sep).join('/').replace(/(index)?\.(md|njk)$/, '').replace(/\/?$/, '/')}`, data }];
+    });
 }
+
+const sourceCount = (tag) => sourceEntries(tag).length;
 
 describe('Smoke Tests - Build Validation', function () {
   this.timeout(30000);
@@ -279,27 +282,19 @@ describe('Smoke Tests - Gig Post Type', function () {
   });
 
   it('should list the gig post on the gigs index, linked to its own URL', function () {
-    const $ = load('gigs', 'index.html');
-
-    const section = $('.posts section').filter((_, s) =>
-      $(s).find('.entry-title').text().includes('The Datsuns @ Underworld')
-    );
-    expect(section, 'gigs index section for the gig').to.have.lengthOf(1);
-
-    expect(section.find('a').attr('href'))
-      .to.equal('/posts/gigs/20090218-Datsuns-Underworld-London/');
+    const href = '/posts/gigs/20090218-Datsuns-Underworld-London/';
+    const entry = listPages('/gigs/')
+      .flatMap(({ $ }) => $('.entries .entry').map((_, e) => $(e)).get())
+      .filter((e) => e.find(`.entry-title a[href="${href}"]`).length);
+    expect(entry, 'entry for the gig').to.have.lengthOf(1);
+    expect(entry[0].find('.entry-title').text()).to.equal('The Datsuns');
+    expect(entry[0].find('.entry-place').text()).to.equal('Underworld, London');
   });
 
   it('should interleave gigs with posts on the home page', function () {
-    // Deliberately not asserting a specific entry: the home page is capped at
-    // 10, so naming one pins the test to publishing order. What matters is
-    // that both content types reach the front page at all.
+    // No specific entry: naming one would pin the test to publishing order.
     const $ = load('index.html');
-
-    const hrefs = $('.posts section')
-      .map((_, s) => $(s).find('a').attr('href'))
-      .get()
-      .filter(Boolean);
+    const hrefs = $('.entries .entry-title a').map((_, a) => $(a).attr('href')).get();
 
     expect(hrefs.some((h) => h.startsWith('/posts/gigs/')), 'a gig on the home page').to.be.true;
     expect(
@@ -505,67 +500,148 @@ describe('Smoke Tests - Structure and accessibility', function () {
   });
 });
 
-describe('Smoke Tests - Bounded home page and feed', function () {
+/** The pages of a list, found by following its pager links as a reader would. */
+function listPages(base) {
+  const open = (url) => ({ url, $: load(...url.split('/').filter(Boolean), 'index.html') });
+  const first = open(base);
+  const hrefs = first.$('nav[aria-label="Pages"] a').map((_, a) => first.$(a).attr('href')).get();
+  return [first, ...hrefs.filter((h) => h !== base).map(open)];
+}
+
+describe('Smoke Tests - Paginated lists', function () {
   this.timeout(30000);
 
-  const HOME_LIMIT = 10;
+  const PAGE_SIZE = 20;
+  const LISTS = [
+    ['/', 'Posts and gigs', ['post', 'gig']],
+    ['/posts/', 'Posts', ['post']],
+    ['/gigs/', 'Gigs', ['gig']]
+  ];
+
+  const day = (date) => new Date(date).toISOString().slice(0, 10);
+  const squash = (text) => text.replace(/\s+/g, ' ').trim();
+  const expected = (tags) => tags.flatMap((tag) => sourceEntries(tag).map((e) => ({ ...e, isGig: tag === 'gig' })));
+  const entriesOf = (pages) => pages.flatMap(({ $ }) => $('.entries .entry').map((_, e) => $(e)).get());
+  const hrefOf = (entry) => entry.find('.entry-title a').attr('href');
+
+  for (const [base, heading, tags] of LISTS) {
+    describe(base, function () {
+      let source;
+      let pages;
+
+      before(function () {
+        source = expected(tags);
+        pages = listPages(base);
+      });
+
+      it(`should hold at most ${PAGE_SIZE} entries a page`, function () {
+        expect(pages).to.have.lengthOf(Math.ceil(source.length / PAGE_SIZE));
+        for (const { url, $ } of pages) {
+          expect($('.entries .entry').length, url).to.be.within(1, PAGE_SIZE);
+        }
+      });
+
+      it('should list every entry exactly once, newest first across the pages', function () {
+        const listed = entriesOf(pages);
+        expect(listed.map(hrefOf).sort()).to.deep.equal(source.map((e) => e.url).sort());
+
+        const dates = listed.map((e) => e.find('time').attr('datetime'));
+        expect(dates).to.deep.equal([...dates].sort().reverse());
+      });
+
+      it('should say which entries each page holds, and how many there are', function () {
+        let before = 0;
+        for (const { url, $ } of pages) {
+          const count = $('.entries .entry').length;
+          expect($('.pager-range').text(), url).to.equal(`${before + 1} to ${before + count} of ${source.length}`);
+          before += count;
+        }
+        expect(before).to.equal(source.length);
+      });
+
+      it('should link every page from every page, marking the current one', function () {
+        const hrefs = pages.length > 1 ? pages.map((_, i) => (i ? `${base}page/${i + 1}/` : base)) : [];
+        for (const { url, $ } of pages) {
+          const nav = $('nav[aria-label="Pages"]');
+          expect(nav.length, `${url}: nav`).to.equal(hrefs.length ? 1 : 0);
+          expect(nav.find('a').map((_, a) => $(a).attr('href')).get(), url).to.deep.equal(hrefs);
+          expect(nav.find('a[aria-current="page"]').map((_, a) => $(a).attr('href')).get(), `${url}: current`)
+            .to.deep.equal(hrefs.length ? [url] : []);
+        }
+      });
+
+      it('should give each page a canonical link, sitemap entry, title and description of its own', function () {
+        const sitemap = read('sitemap.xml');
+        const titles = new Set();
+        const descriptions = new Set();
+        for (const { url, $ } of pages) {
+          const own = `https://www.adrianparker.com${url}`;
+          expect($('link[rel="canonical"]').attr('href'), url).to.equal(own);
+          expect(sitemap, url).to.include(`<loc>${own}</loc>`);
+          titles.add($('title').text().trim());
+          descriptions.add($('meta[name="description"]').attr('content'));
+        }
+        expect(titles.size, 'titles').to.equal(pages.length);
+        expect(descriptions.size, 'descriptions').to.equal(pages.length);
+      });
+
+      it('should put every entry it lists in the sitemap', function () {
+        const sitemap = read('sitemap.xml');
+        for (const entry of entriesOf(pages)) {
+          expect(sitemap).to.include(`<loc>https://www.adrianparker.com${hrefOf(entry)}</loc>`);
+        }
+      });
+
+      it('should show each entry\'s tag, date, reading time, title and summary', function () {
+        const byUrl = new Map(source.map((e) => [e.url, e]));
+        for (const entry of entriesOf(pages)) {
+          const url = hrefOf(entry);
+          const { data, isGig } = byUrl.get(url);
+          const meta = entry.find('.entry-meta');
+
+          expect(meta.find('.entry-tag').text(), url).to.equal(isGig ? 'Gig' : 'Post');
+          expect(meta.find('time').attr('datetime'), url).to.equal(day(data.date));
+          expect(squash(meta.text()), url).to.match(/\b\d+ min$/);
+          expect(entry.find('.entry-title').text(), url).to.equal(isGig ? data.title.split(' @ ')[0] : data.title);
+          expect(entry.find('.entry-place').text(), url).to.equal(isGig ? `${data.venue}, ${data.city}` : '');
+          expect(squash(entry.find('.entry-summary').text()), url).to.equal(squash(cheerio.load(data.summary).text()));
+        }
+      });
+
+      it('should show no excerpt, "Read more", image or extra heading', function () {
+        for (const { url, $ } of pages) {
+          const extras = $('.entry > :not(.entry-meta, .entry-title, .entry-place, .entry-summary)');
+          expect(extras, `${url}: excerpt`).to.have.lengthOf(0);
+          expect($('.entries img'), `${url}: image`).to.have.lengthOf(0);
+          expect($('.entries :header:not(.entry-title)'), `${url}: heading`).to.have.lengthOf(0);
+          expect($('main').text(), url).to.not.match(/read more\.\.\./i);
+        }
+      });
+
+      it(`should head every page "${heading}", visibly`, function () {
+        for (const { url, $ } of pages) {
+          expect($('h1').text(), url).to.equal(heading);
+          expect($('h1').closest('.visually-hidden'), url).to.have.lengthOf(0);
+        }
+      });
+    });
+  }
+
+  it('should list no gigs on /posts/ and no posts on /gigs/', function () {
+    const hrefs = (base) => entriesOf(listPages(base)).map(hrefOf);
+    expect(hrefs('/posts/').filter((h) => h.startsWith('/posts/gigs/'))).to.deep.equal([]);
+    expect(hrefs('/gigs/').filter((h) => !h.startsWith('/posts/gigs/'))).to.deep.equal([]);
+  });
+});
+
+describe('Smoke Tests - Feed', function () {
+  this.timeout(30000);
+
   const FEED_LIMIT = 20;
-
-  it(`should show at most ${HOME_LIMIT} entries on the home page`, function () {
-    const $ = load('index.html');
-    // Entries are the sections carrying a title; the archive-links section has none.
-    const entries = $('.posts section').filter((_, s) => $(s).find('.entry-title').length > 0);
-    expect(entries.length).to.be.at.most(HOME_LIMIT);
-  });
-
-  it('should link to the full archives from the home page', function () {
-    const $ = load('index.html');
-    const archive = $('.posts-archive-links');
-
-    expect(archive, 'archive links section').to.have.lengthOf(1);
-    expect(archive.find('a[href="/posts/"]').length, 'link to all posts').to.equal(1);
-    expect(archive.find('a[href="/gigs/"]').length, 'link to all gigs').to.equal(1);
-  });
-
-  it('should state accurate totals in the archive links', function () {
-    const $ = load('index.html');
-    const $posts = load('posts', 'index.html');
-    const $gigs = load('gigs', 'index.html');
-
-    const text = $('.posts-archive-links').text();
-    const postCount = $posts('.posts section .entry-title').length;
-    const gigCount = $gigs('.posts section .entry-title').length;
-
-    // Guards against the counts drifting from what the indexes actually list.
-    expect(text).to.contain(`${postCount} posts`);
-    expect(text).to.contain(`${gigCount} gigs`);
-  });
 
   it(`should cap the feed at ${FEED_LIMIT} entries`, function () {
     const $ = cheerio.load(read('feed.xml'), { xmlMode: true });
     expect($('entry').length).to.be.at.most(FEED_LIMIT);
-  });
-
-  it('should keep everything reachable despite the caps', function () {
-    // Nothing may fall off the site just because it fell off the front page.
-    const $posts = load('posts', 'index.html');
-    const $gigs = load('gigs', 'index.html');
-    const $sitemap = cheerio.load(read('sitemap.xml'), { xmlMode: true });
-
-    // Direct children only — anchors nested inside an excerpt belong to the
-    // post's prose and can point anywhere, including off-site.
-    const listed = $posts('.posts section > a').map((_, a) => $posts(a).attr('href')).get()
-      .concat($gigs('.posts section > a').map((_, a) => $gigs(a).attr('href')).get());
-
-    expect(listed.length, 'entries found across both indexes').to.be.greaterThan(15);
-
-    const inSitemap = $sitemap('url > loc')
-      .map((_, l) => $sitemap(l).text().replace('https://www.adrianparker.com', ''))
-      .get();
-
-    listed.forEach((href) => {
-      expect(inSitemap, `${href} present in sitemap`).to.include(href);
-    });
   });
 });
 
@@ -576,21 +652,25 @@ describe('Smoke Tests - Apps', function () {
     expect(fs.existsSync(sitePath('apps', 'index.html')), '/apps/ page').to.be.true;
 
     const $ = load('apps', 'index.html');
-    const sections = $('.posts section');
-    expect(sections.length, 'app entries').to.be.greaterThan(0);
+    expect($('h1').text()).to.equal('Apps');
+    expect($('h1').closest('.visually-hidden')).to.have.lengthOf(0);
+    const entries = $('.entries .entry');
+    expect(entries.length, 'app entries').to.equal(sourceCount('app'));
+    // Apps carry a title and summary only.
+    expect(entries.find('.entry-meta, .entry-tag, time')).to.have.lengthOf(0);
+    expect(entries.text()).to.not.match(/\b\d+ min\b/);
 
-    sections.each((_, s) => {
-      const $s = $(s);
-      expect($s.find('.entry-title').text().trim(), 'app title').to.not.be.empty;
-      expect($s.find('.blog-post-summary').text().trim(), 'app summary').to.not.be.empty;
-      expect($s.find('a').attr('href'), 'link to the app').to.match(/^\//);
+    entries.each((_, e) => {
+      const $e = $(e);
+      expect($e.find('.entry-title').text().trim(), 'app title').to.not.be.empty;
+      expect($e.find('.entry-summary').text().trim(), 'app summary').to.not.be.empty;
+      expect($e.find('.entry-title a').attr('href'), 'link to the app').to.match(/^\//);
     });
   });
 
   it('should list the EXIF Viewer at its own URL', function () {
     const $ = load('apps', 'index.html');
-    const link = $('.posts section a').filter((_, a) => $(a).attr('href') === '/exif-viewer/');
-    expect(link.length, 'EXIF Viewer link').to.be.greaterThan(0);
+    expect($('.entry-title a[href="/exif-viewer/"]'), 'EXIF Viewer link').to.have.lengthOf(1);
     // The URL predates the collection; moving it would break inbound links.
     expect(fs.existsSync(sitePath('exif-viewer', 'index.html'))).to.be.true;
   });
@@ -1268,7 +1348,8 @@ describe('Smoke Tests - Template semantics (#254)', function () {
   it('should show no excerpt headings on the index pages', function () {
     for (const parts of [['index.html'], ['posts', 'index.html'], ['gigs', 'index.html']]) {
       const $ = load(...parts);
-      expect($('.posts section :header:not(.entry-title)'), parts.join('/')).to.have.lengthOf(0);
+      expect($('.entries .entry').length, parts.join('/')).to.be.greaterThan(0);
+      expect($('.entries :header:not(.entry-title)'), parts.join('/')).to.have.lengthOf(0);
     }
   });
 
@@ -1362,9 +1443,10 @@ describe('Smoke Tests - Template semantics (#254)', function () {
 
   it('should show a reading time on every entry on the home page', function () {
     const $ = load('index.html');
-    const lines = $('.posts section .entry-meta');
+    const lines = $('.entries .entry .entry-meta');
     expect(lines.length).to.be.greaterThan(0);
-    lines.each((_, el) => expect($(el).text()).to.match(/Reading time:\s*\d+ min\b/));
+    expect(lines.length).to.equal($('.entries .entry').length);
+    lines.each((_, el) => expect($(el).text()).to.match(/\b\d+ min\b/));
   });
 });
 

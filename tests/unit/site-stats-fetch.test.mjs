@@ -51,6 +51,22 @@ describe("site-stats-fetch — pages and sections", () => {
     expect(normalisePath("/")).to.equal("/");
   });
 
+  it("counts a later page of a list as the list itself", () => {
+    expect(normalisePath("/page/2/")).to.equal("/");
+    expect(normalisePath("/posts/page/2")).to.equal("/posts/");
+    expect(normalisePath("/gigs/page/12/")).to.equal("/gigs/");
+    expect(sectionOf("/page/2/", INDEX)).to.equal(0);
+    expect(sectionOf("/gigs/page/12/", INDEX)).to.equal(3);
+    expect(pageLabel("/page/2/", INDEX)).to.equal("Home");
+    expect(pageLabel("/gigs/page/2/", INDEX)).to.equal("Gigs index");
+  });
+
+  it("leaves an address that only resembles a list page alone", () => {
+    for (const path of ["/posts/page/", "/posts/gigs/page/2/", "/apps/page/2/"]) {
+      expect(normalisePath(path)).to.equal(path);
+    }
+  });
+
   it("indexes a redirect stub as its target, and drops one with no target", () => {
     expect(INDEX.get("/posts/gigs/20250316-shihad/").title).to.equal("Shihad @ Meow Nui, Wellington");
     expect(INDEX.has("/posts/gigs/gone/")).to.equal(false);
@@ -220,7 +236,7 @@ const ROWS = {
   heatmap: [[1, 23, 33], [7, 0, 20]],
   postsRecent: [["/posts/last-ever-last-ever/", 31, 25]],
   postsAllTime: [["/posts/last-ever-last-ever/", 81, 41], ["/posts/gigs/20250316-shihad-wellington/", 40, 30]],
-  landing: [["/", 260, 173], ["/posts/gigs/20250316-shihad/", 20, 20], ["/posts/gigs/20250316-shihad-wellington/", 8, 8]],
+  landing: [["/", 260, 173], ["/posts/gigs/20250316-shihad/", 20, 20], ["/posts/gigs/20250316-shihad-wellington/", 8, 8], ["/gigs/", 5, 3], ["/gigs/page/2/", 2, 1]],
   exits: [["/gig-history/", 43]],
   transitions: [["/", "/posts/x/", 33], ["/", "/", 47], ["/contact/", "/", 3], ["/", "/apps/", 5]],
   referrers: [["Direct", "$direct", "", 351]],
@@ -310,10 +326,11 @@ describe("site-stats-fetch — fetchSnapshot", () => {
     expect(snapshot.posts.allTimeWithGigs.map((p) => p.title)).to.deep.equal(["Last Ever Last Ever", "Shihad @ Meow Nui, Wellington"]);
   });
 
-  it("merges a renamed page's landings and labels exits", () => {
+  it("merges the landings of a renamed page and of a paginated list, and labels exits", () => {
     expect(snapshot.landing).to.deep.equal([
       { page: "Home", sessions: 260, singlePage: 173 },
-      { page: "Gig: Shihad @ Meow Nui, Wellington", sessions: 28, singlePage: 28 }
+      { page: "Gig: Shihad @ Meow Nui, Wellington", sessions: 28, singlePage: 28 },
+      { page: "Gigs index", sessions: 7, singlePage: 4 }
     ]);
     expect(snapshot.exits).to.deep.equal([{ page: "Gig History app", sessions: 43 }]);
   });

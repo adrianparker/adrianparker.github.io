@@ -1,0 +1,11 @@
+{#- Page numbers for a paginated list, and which entries this page holds. -#}
+<div class="pager">
+    {%- if pagination.pages.length > 1 %}
+    <nav aria-label="Pages">
+        {%- for href in pagination.hrefs %}
+        <a href="{{ href }}" aria-label="Page {{ loop.index }}"{% if loop.index0 == pagination.pageNumber %} aria-current="page"{% endif %}>{{ loop.index }}</a>
+        {%- endfor %}
+    </nav>
+    {%- endif %}
+    <p class="pager-range">{{ pagination | pageRange }}</p>
+</div>
