@@ -239,6 +239,7 @@ html, label, button, input, select, textarea {
 #layout .content {
   font-size: 20px;
   line-height: 1.6;
+  color: var(--color-text);
 }
 
 /*
@@ -665,48 +666,209 @@ h2 {
   text-decoration: underline;
 }
 
-/* Date and reading time. */
+/* The line above a title: a tag on articles, then the date and reading time. */
 .entry-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
   font-size: 15px;
   line-height: 1.5;
   color: var(--color-subtle);
   margin-bottom: 0;
 }
 
-/* Quoted text (the scam emails) styled like a Slack / Teams quote: tinted
-   panel, accent bar on the left, rounded on the right. */
-.blog-post blockquote {
-  margin: 1.25em 0;
-  padding: 0.75em 1.1em;
-  background: var(--color-hairline);
-  border-left: 4px solid var(--color-accent);
-  border-radius: 0 6px 6px 0;
-  overflow-wrap: anywhere;
+.entry-tag {
+  padding: 4px 7px 2px;
+  border: 1px solid var(--color-subtle);
+  border-radius: 4px;
+  font-family: 'Bebas Neue', serif;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  color: var(--color-text);
 }
 
-/* The how-to posts' Quick answer (#259): the quote panel, as a callout. */
-.blog-post .quick-answer {
-  margin: 1.25em 0;
-  padding: 0.75em 1.1em;
-  background: var(--color-hairline);
-  border-left: 4px solid var(--color-accent);
-  border-radius: 0 6px 6px 0;
+.entry-tag.is-gig {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-on-accent);
 }
 
-.blog-post blockquote > :first-child {
+/*
+  Articles: posts, gigs, About, the artist and venue pages and the 404 page.
+  A column of blocks 28px apart, one of which is the writing itself, .prose.
+  The gaps do all the spacing, so the blocks have no margins of their own.
+*/
+.article,
+.article-header,
+.prose,
+.read-next {
+  display: flex;
+  flex-direction: column;
+}
+
+.article {
+  gap: 28px;
+}
+
+.article-header {
+  gap: 10px;
+}
+
+.article :is(h1, h2, h3, p, figure) {
+  margin: 0;
+}
+
+.article-place {
+  font-size: 21px;
+  color: var(--color-strong);
+}
+
+.article .blog-post-summary {
+  color: var(--color-strong);
+}
+
+/* Quiet provenance note under the summary on posts moved over from the old
+   Blogspot blog. */
+.article .originally-published {
+  margin-top: 8px;
+  font-size: 15px;
+  color: var(--color-subtle);
+}
+
+.prose {
+  gap: 1.25em;
+}
+
+.article .gig-photos h2 {
+  margin-bottom: 14px;
+}
+
+.article .prose h2 {
+  margin: 0.7em 0 -0.35em;
+}
+
+.article .prose h3 {
+  margin: 0.3em 0 -0.6em;
+}
+
+.prose > :is(h2, h3):first-child {
   margin-top: 0;
 }
 
-.blog-post blockquote > :last-child {
-  margin-bottom: 0;
+.prose :is(ul, ol) {
+  margin: 0;
+  padding-left: 1.25em;
 }
 
-/* Quiet provenance note under the date line on posts moved over from the
-   old Blogspot blog. */
-.originally-published {
+.prose li {
+  margin: 0.3em 0;
+}
+
+.prose :is(li, blockquote) > p + p {
+  margin-top: 1em;
+}
+
+.prose li > a:visited {
+  color: var(--color-accent);
+}
+
+.prose li > a:is(:hover, :active) {
+  color: var(--color-strong);
+}
+
+.prose sup {
+  font-size: 0.7em;
+  line-height: 0;
+}
+
+.prose figure img {
+  display: block;
+  border-radius: 8px;
+}
+
+.article figcaption {
+  margin-top: 8px;
+}
+
+.prose blockquote {
+  margin: 0;
+  padding: 0.4em 0 0.4em 1.2em;
+  border-left: 4px solid var(--color-accent);
+  overflow-wrap: anywhere;
+}
+
+/* One line pulled out, rather than a whole email quoted. */
+.prose blockquote:has(> p:only-child) {
+  font-size: 1.15em;
+}
+
+.prose blockquote,
+.prose blockquote p {
+  color: var(--color-strong);
+}
+
+/* The how-to posts' Quick answer (#259). */
+.prose .quick-answer {
+  padding: 16px 20px;
+  border: 1px solid var(--color-rule);
+  border-radius: 8px;
+}
+
+/* The rule belongs to the list itself, not the <hr> before it. */
+.footnotes-sep {
+  display: none;
+}
+
+.footnotes {
+  color: var(--color-subtle);
+  padding-top: 14px;
+  border-top: 1px solid var(--color-rule);
+}
+
+.footnotes a {
+  overflow-wrap: anywhere;
+}
+
+/* What to read next (lib/read-next.mjs). */
+.read-next {
+  gap: 26px;
+  padding-top: 24px;
+  border-top: 1px solid var(--color-rule);
+}
+
+.read-next h2 {
+  font-size: 24px;
+}
+
+.read-next ul {
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.read-next li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 44px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--color-hairline);
+}
+
+.read-next a:visited {
+  color: var(--color-accent);
+}
+
+.read-next a:is(:hover, :active) {
+  color: var(--color-strong);
+}
+
+.read-next time {
+  flex: none;
   font-size: 15px;
   color: var(--color-subtle);
-  margin-top: 0.25em;
 }
 
 /* App pages only: content pages set one size for everything on .content.
@@ -742,7 +904,7 @@ li>a:visited {
   color: var(--color-text);
 }
 
-p, td, .blog-post>ul, .app-copy>ul {
+p, td, .app-copy>ul {
   color: var(--color-text);
 }
 
@@ -781,10 +943,6 @@ figure {
   font-size: 1.5em;
 }
 
-.blog-post>h1 {
-  margin-top: 0;
-}
-
 /* About's own portrait, on phones. On desktop the sidebar has one. */
 .about-portrait {
   display: none;
@@ -795,57 +953,19 @@ figure {
   font-style: italic;
 }
 
-/* Internal linking (#256): older/newer navigation at the foot of every post
-   and gig, and the artist and venue hub pages. */
-.hub-reviews {
-  padding-left: 1.2em;
-}
-
-/* Keep visited review links accent-coloured like links elsewhere, rather
-   than the text colour the generic li>a:visited rule gives them. */
-.hub-reviews li>a:visited {
-  color: var(--color-accent);
-}
-
-.hub-reviews li>a:hover,
-.hub-reviews li>a:active {
-  color: var(--color-strong);
-}
-
 .hub-review-date {
   color: var(--color-subtle);
   font-size: 15px;
   white-space: nowrap;
 }
 
-.entry-nav {
-  margin-top: 2.5em;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 1em 2em;
-  margin-bottom: 2em;
-  padding-top: 1em;
-  border-top: 1px solid var(--color-rule);
-}
-
-.entry-nav a {
-  flex: 1 1 14em;
-}
-
-.entry-nav-newer {
-  text-align: right;
-}
-
-.entry-nav-label {
-  display: block;
-  font-family: 'Bebas Neue', serif;
-  color: var(--color-text);
-}
-
 .hub-history {
   width: 100%;
   border-collapse: collapse;
+}
+
+.hub-history time {
+  white-space: nowrap;
 }
 
 .hub-history th,
@@ -879,17 +999,9 @@ figure {
   max-width: 576px;
 }
 
-main + #mc_embed_signup {
-  margin-top: 40px;
-}
-
-.blog-post #mc_embed_signup {
-  margin-top: 20px;
-}
-
-.subscribe-heading {
-  font-size: 24px;
-  margin: 0 0 6px;
+main + #mc_embed_signup,
+.content .site-footer {
+  margin-top: 28px;
 }
 
 #mc_embed_signup label {
@@ -897,6 +1009,22 @@ main + #mc_embed_signup {
   font-size: 20px;
   line-height: 1.6;
   color: var(--color-text);
+}
+
+/* After an article, a panel of its own. */
+main + #mc_embed_signup {
+  padding: 20px 24px 22px;
+  border: 1px solid var(--color-rule);
+  border-radius: 8px;
+}
+
+main + #mc_embed_signup label {
+  font-size: 17px;
+}
+
+.subscribe-heading {
+  font-size: 24px;
+  margin: 0 0 6px;
 }
 
 .subscribe-row {
@@ -941,7 +1069,7 @@ main + #mc_embed_signup {
 
 /* Site footer */
 
-.site-footer {
+:where(.site-footer) {
   margin-top: 2.5em;
 }
 
@@ -1393,81 +1521,59 @@ html.js .app-nav .theme-toggle-icon {
   margin-top: 48px;
 }
 
-/* Gig post metadata card */
-
-.gig-metadata {
-  border: 1px solid var(--color-rule);
-  border-radius: 4px;
-  margin: 1.2em 0;
-  padding: 0;
-  overflow: hidden;
-  display: inline-block;
-  max-width: 520px;
-}
-
-.gig-metadata-table {
-  border-collapse: collapse;
-  width: 100%;
+/* Who played and where, on a gig. */
+.gig-facts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 20px;
+  margin: 0;
+  padding: 14px 0;
+  border: solid var(--color-rule);
+  border-width: 1px 0;
   font-size: 17px;
 }
 
-.gig-metadata-table th,
-.gig-metadata-table td {
-  padding: 0.3em 0.75em;
-  text-align: left;
-  vertical-align: middle;
-  line-height: 1.4;
-}
-
-.gig-metadata-table th {
-  color: var(--color-accent);
+.gig-facts dt {
+  padding-top: 2px;
   font-family: 'Bebas Neue', serif;
-  font-size: 1em;
   letter-spacing: 0.05em;
-  white-space: nowrap;
-  width: 5.5em;
+  color: var(--color-subtle);
 }
 
-.gig-metadata-table td {
-  color: var(--color-text);
+.gig-facts dd {
+  margin: 0;
 }
 
-.gig-metadata-table tr + tr th,
-.gig-metadata-table tr + tr td {
-  border-top: 1px solid var(--color-hairline);
+/* Each act stays together with its Setlist button and comma. */
+.gig-facts .performers {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 0.3em;
 }
 
-/* Setlist chip and modal — same look as the Gig History's own (see
+/* Setlist chip and modal — the Gig History has its own of each (see
    content/GigHistory/gig-history.css .setlist-chip/.setlist-modal*), but
    built from the site's own theme tokens rather than the app's, since this
    markup lives directly on the page rather than inside the scoped
-   .gig-history-app embed. Scoped to .gig-metadata / .gig-setlist-modal so these
+   .gig-history-app embed. Scoped to .gig-facts / .gig-setlist-modal so these
    rules don't also restyle the embedded Gig History's own chips and modal,
    which share the class names. */
-.gig-metadata .setlist-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  margin-left: 0.4em;
-  padding: 2px 9px;
-  min-height: 22px;
-  line-height: 1.7;
-  border: none;
+.gig-facts .setlist-chip {
+  min-height: 32px;
+  margin-left: 8px;
+  padding: 0 12px;
+  border: 1px solid var(--color-rule);
   border-radius: 999px;
-  background: var(--color-rule);
+  background: transparent;
   color: var(--color-accent);
-  font-size: 0.72rem;
-  font-weight: 600;
-  font-family: inherit;
+  font: inherit;
+  font-size: 15px;
   cursor: pointer;
 }
 
-.gig-metadata .setlist-chip:hover {
-  background: var(--color-hairline);
-}
-
-.gig-metadata .setlist-chip-arrow {
-  font-size: 0.63rem;
+.gig-facts .setlist-chip:hover {
+  border-color: var(--color-accent);
 }
 
 .setlist-modal-overlay.gig-setlist-modal {
@@ -1546,12 +1652,8 @@ html.js .app-nav .theme-toggle-icon {
 
 /* The frame owns sizing and the border that makes the embed read as a
    player rather than bare page content; .video-wrapper underneath just
-   holds the 16:9 box the video is positioned into. Left-aligned with the
-   text, like the slideshow: on a wide viewport the column is wider than
-   800px and a centred frame drifted away from it. */
+   holds the 16:9 box the video is positioned into. */
 .video-wrapper-frame {
-  max-width: 800px;
-  margin: 1.5em 0;
   border: 1px solid var(--color-rule);
   border-radius: 8px;
   overflow: hidden;
@@ -1566,10 +1668,8 @@ html.js .app-nav .theme-toggle-icon {
 /* Icon+text badge over the video, naming what it is before playback. Fixed
    dark/white rather than theme tokens on purpose: the video canvas itself
    is always dark regardless of site theme, so the badge should read the
-   same against it either way. The slideshow's photo counter is the same
-   badge in the same corner, for the same reason. */
-.video-label,
-.slideshow-status {
+   same against it either way. */
+.video-label {
   position: absolute;
   top: 0.75em;
   left: 0.75em;
@@ -1608,15 +1708,6 @@ html.js .app-nav .theme-toggle-icon {
 
 /* Photo slideshow — see lib/slideshow.mjs for the markup and
    static/slideshow.js for the enhancement. */
-
-/* Same width, border and corner radius as the video frame above, so a
-   post's photos and its video read as one family of embedded media. Not
-   centred, though: on a wide viewport the content column is wider than
-   800px and a centred frame drifted away from the text's left edge. */
-.slideshow {
-  max-width: 800px;
-  margin: 1.5em 0;
-}
 
 /* A size container so the prev/next buttons can centre on the photo area
    (whose height is a fixed share of the width) rather than on photo plus
@@ -1674,8 +1765,6 @@ html.js .slideshow-track::-webkit-scrollbar {
   display: block;
   width: 100%;
   aspect-ratio: 4 / 3;
-  box-sizing: border-box;
-  border: 1px solid var(--color-rule);
   border-radius: 8px;
   overflow: hidden;
   background: #111111;
@@ -1688,23 +1777,18 @@ html.js .slideshow-track::-webkit-scrollbar {
   object-fit: contain;
 }
 
-/* A caption, when the manifest has one, sits below its photo rather than
-   over it, so it never hides part of the picture. Styled like the image
-   shortcode's figcaptions. */
-.slideshow-caption {
-  margin: 0;
-  padding: 0.5em 0 0;
-}
-
-/* The badge carries the post title after the count. A long title on a
-   phone-width frame would otherwise run out past the frame's edge, so it
-   ends in an ellipsis instead; the count comes first and always survives. */
+/* The position, "3 / 11". On a dark ground in either theme, like the video's
+   badge. The label after it is for screen readers. */
 .slideshow-status {
-  display: block;
-  max-width: calc(100% - 1.5em);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.65);
+  color: #ffffff;
+  font-size: 14px;
+  pointer-events: none;
 }
 
 /* Prev/next: hidden until static/slideshow.js runs, the same gate as the
@@ -1730,17 +1814,17 @@ html.js .slideshow-next {
   border-radius: 50%;
   background: rgba(0, 0, 0, 0.55);
   color: #ffffff;
-  font-size: 2em;
+  font-size: 26px;
   line-height: 1;
   cursor: pointer;
 }
 
 html.js .slideshow-prev {
-  left: 0.75em;
+  left: 12px;
 }
 
 html.js .slideshow-next {
-  right: 0.75em;
+  right: 12px;
 }
 
 /* The arrow glyphs sit visually low in most fonts; nudge them up. */
@@ -1852,12 +1936,22 @@ html.js .slideshow-next {
     display: block;
     float: right;
     width: 136px;
-    margin: 27px 0 10px 18px;
+    margin: 7px 0 10px 18px;
     border-radius: 8px;
   }
 
-  .about-portrait ~ h2 {
+  /* A flex column can't wrap text round the portrait. */
+  .about-prose {
+    display: block;
+  }
+
+  .article .about-prose > * + :not(h2, .about-portrait + p) {
+    margin-top: 1.25em;
+  }
+
+  .article .about-prose h2 {
     clear: both;
+    margin-top: 1.6em;
   }
 
   /* Small enough to fit a 320px screen without scrolling sideways. */
@@ -1883,22 +1977,9 @@ html.js .slideshow-next {
     min-height: 2em;
   }
 
-  /* Smaller, tighter prev/next on a phone: the frame is the full width and
-     44px buttons at 0.75em ate a noticeable strip of every photo. Swipe is
-     the primary gesture here anyway. */
-  html.js .slideshow-prev,
-  html.js .slideshow-next {
-    width: 36px;
-    height: 36px;
-    font-size: 1.6em;
-  }
-
-  html.js .slideshow-prev {
-    left: 0.4em;
-  }
-
-  html.js .slideshow-next {
-    right: 0.4em;
+  .read-next li {
+    flex-direction: column;
+    gap: 0;
   }
 
 }

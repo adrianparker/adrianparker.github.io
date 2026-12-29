@@ -1,0 +1,24 @@
+{#
+  The top of a post or gig: tag, date and reading time, then the title. A gig's
+  is just its name, with the venue under it; <title> keeps the whole thing.
+#}
+<header class="article-header">
+    <p class="entry-meta">
+        <span class="entry-tag{{ ' is-gig' if entryKind == 'gig' }}">{{ entryKind | capitalize }}</span>
+        <time datetime="{{ date | isoDate }}">{{ date | fullDate }}</time>
+        <span>{{ page.rawInput | readingMinutes }} min</span>
+        {%- if dateModified %}
+        <span>Updated <time datetime="{{ dateModified | isoDate }}">{{ dateModified | fullDate }}</time></span>
+        {%- endif %}
+    </p>
+    <h1>{{ title | gigName if entryKind == 'gig' else title }}</h1>
+    {%- if entryKind == 'gig' %}
+    <p class="article-place">{{ venue }}, {{ city }}</p>
+    {%- endif %}
+</header>
+<div class="article-intro">
+    <p class="blog-post-summary">{{ summary | safe }}</p>
+    {%- if originallyPublished %}
+    <p class="originally-published">Originally published on <a href="{{ originallyPublished }}">my old blog</a>.</p>
+    {%- endif %}
+</div>

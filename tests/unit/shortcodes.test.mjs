@@ -11,7 +11,8 @@ import {
   pictureElement,
   IMAGE_WIDTHS,
   IMAGE_FORMATS,
-  IMAGE_SIZES
+  IMAGE_SIZES,
+  IMAGE_MAX_HEIGHT
 } from "../../lib/shortcodes.mjs";
 
 describe("shortcodes — stringifyAttributes", () => {
@@ -160,6 +161,14 @@ describe("shortcodes — pictureHtml", () => {
     expect(pictureHtml(metadata, "x")).to.equal(`<figure>${picture}<figcaption>x</figcaption></figure>`);
     expect(picture).to.match(/^<picture /);
     expect(picture.trim()).to.match(/<\/picture>$/);
+  });
+
+  it("scales a tall photo's width and height down to the maximum height, keeping its shape", () => {
+    const sized = (width, height) =>
+      pictureElement({ jpeg: [{ url: "/t.jpeg", width, height, sourceType: "image/jpeg", srcset: "/t.jpeg 800w" }] }, "x");
+    expect(IMAGE_MAX_HEIGHT).to.equal(640);
+    expect(sized(800, 1067)).to.contain('width="480" height="640"');
+    expect(sized(800, 600)).to.contain('width="800" height="600"');
   });
 
   it("lets pictureElement override the lazy default, which the slideshow's first slide needs", () => {

@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from "node:fs";
 
 import pluginRss from "@11ty/eleventy-plugin-rss";
 
-import { markdownLibrary, renderMarkdown, stripHeadings, readableDate, isoDate, limit } from "./lib/filters.mjs";
+import { markdownLibrary, renderMarkdown, stripHeadings, readableDate, fullDate, shortDate, isoDate, limit } from "./lib/filters.mjs";
 import { homePagePosts } from "./lib/collections.mjs";
 import { photoShortcode, videoShortcode } from "./lib/shortcodes.mjs";
 import { slideshowShortcode } from "./lib/slideshow.mjs";
@@ -11,6 +11,7 @@ import { parseSetlistIds, anyVisibleChip } from "./lib/setlist-ids.mjs";
 import { siteStatsView } from "./lib/site-stats.mjs";
 import { isArticle, metaDescription, ogImage, duplicateHeadValues } from "./lib/head-meta.mjs";
 import { structuredData, jsonLd } from "./lib/structured-data.mjs";
+import { gigName, moreGigs, morePosts } from "./lib/read-next.mjs";
 import { buildHubs, hubFor } from "./lib/hubs.mjs";
 import { parseGigHistory } from "./lib/gig-history.mjs";
 import { readingMinutes } from "./lib/reading-time.mjs";
@@ -107,8 +108,10 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("md", renderMarkdown);
   eleventyConfig.addFilter("stripHeadings", stripHeadings);
 
-  // the site's one date format, used wherever a date is displayed
+  // how dates are displayed: lists, the top of an entry, beside a link
   eleventyConfig.addFilter("readableDate", readableDate);
+  eleventyConfig.addFilter("fullDate", fullDate);
+  eleventyConfig.addFilter("shortDate", shortDate);
 
   // YYYY-MM-DD, for the sitemap
   eleventyConfig.addFilter("isoDate", isoDate);
@@ -173,6 +176,11 @@ export default function (eleventyConfig) {
   eleventyConfig.addCollection("artistHubs", (api) => buildHubs(api.getFilteredByTag("gig"), gigHistoryRows(), "performer"));
   eleventyConfig.addCollection("venueHubs", (api) => buildHubs(api.getFilteredByTag("gig"), gigHistoryRows(), "venue"));
   eleventyConfig.addFilter("hubFor", hubFor);
+
+  // a gig's name without its venue, and what to read after an entry
+  eleventyConfig.addFilter("gigName", gigName);
+  eleventyConfig.addFilter("moreGigs", moreGigs);
+  eleventyConfig.addFilter("morePosts", morePosts);
 
   // A photo from a set already published to the media bucket, referenced
   // as `<set-id>/<name>` — see README → Photos.
