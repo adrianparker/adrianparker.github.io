@@ -107,7 +107,6 @@ navtitle: 'Short Title For Sidebar'
 summary: 'One line shown on the index and at the top of the article'
 metadesc: 'A brief description for search engines'
 date: 2026-07-19
-readingtime: '2 minutes'
 tags: ['post']
 ---
 ```
@@ -128,7 +127,6 @@ navtitle: '2026 Artist'
 summary: 'One line summary'
 metadesc: 'Concert review of Artist at Venue, City, D Month YYYY.'
 date: 2026-05-23
-readingtime: '1 minute'
 tags: ['gig']
 headlineArtist: 'Artist'
 supportArtists: ['Support One']

@@ -1237,8 +1237,15 @@ describe('Smoke Tests - Template semantics (#254)', function () {
       expect(byline.find('a[rel="author"]').attr('href'), parts.join('/')).to.equal('/about/');
       expect(byline.text()).to.contain('By Adrian Parker');
       expect(byline.find('time').first().attr('datetime')).to.match(/^\d{4}-\d{2}-\d{2}$/);
-      expect(byline.text()).to.contain('Reading time');
+      expect(byline.text()).to.match(/Reading time:\s*\d+ min\b/);
     }
+  });
+
+  it('should show a reading time on every entry on the home page', function () {
+    const $ = load('index.html');
+    const lines = $('.posts section .entry-meta');
+    expect(lines.length).to.be.greaterThan(0);
+    lines.each((_, el) => expect($(el).text()).to.match(/Reading time:\s*\d+ min\b/));
   });
 });
 

@@ -49,7 +49,6 @@ navtitle: 'Short Title For Sidebar'
 summary: 'One line shown on the index and at the top of the article'
 metadesc: 'A brief description for search engines'
 date: YYYY-MM-DD
-readingtime: 'N minutes'
 tags: ['post']
 ---
 
@@ -63,7 +62,6 @@ Rest of the post.
 ```
 
 - `date` — today, unless Adrian says otherwise.
-- `readingtime` — word count ÷ 200, rounded up. `'1 minute'` singular, `'N minutes'` plural. Recalculate this if you substantially edit the post later.
 - Body starts with `##`, not `#` — the layout already renders the title as the `<h1>`.
 - The `<!-- excerpt -->` marker sets what appears on index pages. Put it after the first paragraph or two — enough to draw someone in, not the whole opening section.
 

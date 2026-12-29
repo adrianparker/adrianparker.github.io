@@ -4,7 +4,6 @@ navtitle: '2026 Fat Freddy''s Drop'
 summary: 'Fat Freddy''s Drop play 21 years of Based On A True Story, front to back'
 metadesc: 'Concert review of Fat Freddy''s Drop at Michael Fowler Centre, Wellington, 1 May 2026.'
 date: 2026-05-01
-readingtime: '2 minutes'
 headlineArtist: 'Fat Freddy''s Drop'
 venue: 'Michael Fowler Centre'
 city: 'Wellington'

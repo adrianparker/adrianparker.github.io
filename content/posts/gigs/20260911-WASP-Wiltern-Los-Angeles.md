@@ -5,7 +5,6 @@ navtitle: '2026 W.A.S.P.'
 summary: 'The most outrageous band in the world play a home town show'
 metadesc: 'Concert review of W.A.S.P. at The Wiltern, Los Angeles, 11 September 2026.'
 date: 2026-09-11
-readingtime: '1 minute'
 tags: ['gig']
 headlineArtist: 'W.A.S.P.'
 supportArtists: ['KK''s Priest']

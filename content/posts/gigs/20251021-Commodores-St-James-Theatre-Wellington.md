@@ -4,7 +4,6 @@ navtitle: '2025 Commodores'
 summary: 'Sequins, slow grooves and a Komodo dive trip theme song, live at the St James.'
 metadesc: 'Concert review of Commodores at St James Theatre, Wellington, 21 October 2025.'
 date: 2025-10-21
-readingtime: '2 minutes'
 headlineArtist: 'Commodores'
 venue: 'St James Theatre'
 city: 'Wellington'

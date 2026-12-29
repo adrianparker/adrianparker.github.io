@@ -4,7 +4,6 @@ navtitle: '2026 Transvision Vamp'
 summary: 'Wendy James still has the attitude, but a thin mix left Transvision Vamp short of nasty'
 metadesc: 'Concert review of Transvision Vamp at Meow Nui, Wellington, 27 February 2026.'
 date: 2026-02-27
-readingtime: '3 minutes'
 headlineArtist: 'Transvision Vamp'
 supportArtists: ['Dropper']
 venue: 'Meow Nui'

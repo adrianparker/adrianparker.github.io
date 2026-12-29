@@ -128,7 +128,6 @@ describe("gig-stub — gigFrontMatter", () => {
       summary: "Riffs for days",
       metadesc: "Concert review of Beastwars at Meow Nui, Wellington, 22 November 2025.",
       date: "2025-11-22",
-      readingtime: "1 minute",
       headlineArtist: "Beastwars",
       supportArtists: ["Soft Bait", "Pull Down The Sun"],
       venue: "Meow Nui",
@@ -190,7 +189,6 @@ describe("gig-stub — renderGigStub", () => {
     expect(data.summary).to.equal("Riffs for days");
     expect(data.metadesc).to.equal("Concert review of Beastwars at Meow Nui, Wellington, 22 November 2025.");
     expect(data.date.toISOString().slice(0, 10)).to.equal("2025-11-22");
-    expect(data.readingtime).to.equal("1 minute");
     expect(data.headlineArtist).to.equal("Beastwars");
     expect(data.supportArtists).to.deep.equal(["Soft Bait", "Pull Down The Sun"]);
     expect(data.venue).to.equal("Meow Nui");

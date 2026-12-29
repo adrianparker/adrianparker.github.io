@@ -4,7 +4,6 @@ navtitle: '2008 Black Crowes'
 summary: 'Blues rock jam night at Brixton'
 metadesc: 'Concert review of The Black Crowes at Brixton Academy, London, 9 April 2008.'
 date: 2008-04-09
-readingtime: '1 minute'
 originallyPublished: 'https://iceknife.blogspot.com/2008/05/black-crowes-brixton-academy-9-april.html'
 headlineArtist: 'The Black Crowes'
 venue: 'Brixton Academy'

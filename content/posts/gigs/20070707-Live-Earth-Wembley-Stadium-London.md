@@ -4,7 +4,6 @@ navtitle: '2007 Live Earth'
 summary: 'A day of sun, VIP leather seats, Madonna and a lecture on light bulbs'
 metadesc: 'Review of the Live Earth concert at Wembley Stadium, London, 7 July 2007.'
 date: 2007-07-07
-readingtime: '1 minute'
 originallyPublished: 'https://iceknife.blogspot.com/2007/07/yesterday-j-and-i-went-to-live-earth.html'
 headlineArtist: 'Madonna'
 supportArtists: ['Red Hot Chili Peppers', 'Genesis', 'Duran Duran', 'Metallica', 'Foo Fighters', 'Beastie Boys', 'Snow Patrol', 'Keane', 'Black Eyed Peas', 'John Legend', 'David Gray', 'Damien Rice', 'Corinne Bailey Rae', 'James Blunt', 'Kasabian', 'Bloc Party', 'Paolo Nutini', 'Pussycat Dolls']

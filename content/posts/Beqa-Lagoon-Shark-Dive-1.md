@@ -5,7 +5,6 @@ navtitle: 'Beqa Lagoon Shark Dive'
 summary: 'Leo and I went on the world famous shark dive at Beqa Lagoon, in Fiji.'
 metadesc: 'Video of our shark dives at Beqa Lagoon, Fiji: bull sharks, nurse sharks and more up close.'
 date: 2025-09-20
-readingtime: '1 minute'
 tags: ['post', 'diving']
 featured: true
 ---

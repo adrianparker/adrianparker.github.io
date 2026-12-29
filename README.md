@@ -101,7 +101,6 @@ navtitle: My Post
 summary: Displayed on homepage entry and at top or article
 metadesc: A brief description for search engines
 date: YYYY-MM-DD
-readingtime: N minutes
 tags: ['post']
 ---
 

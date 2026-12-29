@@ -4,7 +4,6 @@ navtitle: 'Wine Cork Notice Board'
 summary: 'Tidy up those bits of paper and feel good about wine consumption with this easy DIY craft project'
 metadesc: 'A step by step guide to making a wine cork notice board made from recycled wine corks.'
 date: 2023-10-28
-readingtime: '4 minutes'
 dateModified: 2026-11-15
 ---
 <p class="quick-answer"><strong>Quick answer:</strong> you need about one wine cork for every 9 cm<sup>2</sup> of the frame's internal area, or one per 18 cm<sup>2</sup> if your corks are interesting enough to use both halves. Add a large blank photo frame, a lot of glue, a Stanley knife, a handful of spare corks for bad cuts, and a small person you trust with the knife.</p>

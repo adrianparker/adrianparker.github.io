@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mudhoney</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./r4.css">
+<script src="./entries3.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Zilla+Slab:ital,wght@0,400;0,600;1,400&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="{{cls}}">
+<div class="{{pageCls}}">
+<header class="side">
+<a class="home" href="{{hList}}" aria-label="AdrianParker.com home"><img class="portrait" src="./ph/portrait-a.jpg" alt="Adrian Parker"></a>
+<div class="m-top"><img class="mini m-only" src="./ph/portrait-a.jpg" alt=""><a class="bb name" href="{{hList}}">AdrianParker.com</a><button class="sw m-only" aria-label="{{themeLabel}}" onClick="{{flip}}"><sc-if value="{{dark}}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"></path></svg></sc-if><sc-if value="{{light}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"></path></svg></sc-if></button></div>
+<nav class="nav" aria-label="Sections"><a class="tab" title="All writing" href="{{hList}}"><span class="ico"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></span><span class="lbl">All writing</span><span class="count">39</span></a><a class="tab" title="Posts" href="{{hPosts}}"><span class="ico"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4L16 5l3 3L8 19z"></path></svg></span><span class="lbl">Posts</span><span class="count">13</span></a><a class="tab on" aria-current="page" title="Gigs" href="{{hGigs}}"><span class="ico"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="18" r="3"></circle><circle cx="17" cy="16" r="3"></circle><path d="M10 18V6l10-2v12"></path></svg></span><span class="lbl">Gigs</span><span class="count">26</span></a><a class="tab" title="Apps" href="{{hApps}}"><span class="ico"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6"></rect><rect x="14" y="4" width="6" height="6"></rect><rect x="4" y="14" width="6" height="6"></rect><rect x="14" y="14" width="6" height="6"></rect></svg></span><span class="lbl">Apps</span><span class="count">3</span></a><a class="tab" title="About" href="{{hAbout}}"><span class="ico"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 20c1-4 4-6 8-6s7 2 8 6"></path></svg></span><span class="lbl">About</span></a></nav>
+<div class="ext"><a href="#">GitHub</a><a href="#">LinkedIn</a><a href="#">Spotify</a><a href="#">RSS</a></div>
+<div class="ctl"><button aria-label="{{themeLabel}}" onClick="{{flip}}"><sc-if value="{{dark}}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"></path></svg></sc-if><sc-if value="{{light}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"></path></svg></sc-if><span class="lbl">{{themeName}}</span></button><button aria-label="{{navLabel}}" aria-expanded="{{open}}" onClick="{{toggle}}"><span aria-hidden="true">{{chev}}</span><span class="lbl">Collapse</span></button></div>
+</header>
+<main class="main"><article class="stack" style="gap: 28px">
+<div class="stack" style="gap: 10px">
+<div class="meta"><span class="tag gig">Gig</span><span>29 October 2026</span><span>4 min</span></div>
+<h1 style="font-size: 56px">Mudhoney</h1>
+<p class="place" style="font-size: 21px">Meow Nui, Wellington</p>
+</div>
+<figure><img class="hero" src="./ph/m-hero.jpg" alt="Mudhoney on stage"><figcaption>Mudhoney at Meow Nui, Wellington on October 29 2026</figcaption></figure>
+<p style="font-style: italic; color: var(--strong)">Seattle grunge dads Mudhoney rock out like it's their mate's garage, with Delaney Davidson's looping postmodern blues in support.</p>
+<dl class="facts"><dt>Headline</dt><dd>Mudhoney <button class="chip">Setlist</button></dd><dt>Support</dt><dd>Delaney Davidson</dd><dt>Venue</dt><dd><a href="#">Meow Nui</a>, Wellington, New Zealand</dd></dl>
+<div class="prose">
+<p>Back in the 90s I bought a stack of vinyl from Colin Morris Records on Lambton Quay before it shut down, and one of those records was Green River's <strong>Come On Down</strong> EP. I'd vaguely heard of them because of their Pearl Jam connection, but I played that record a lot. It was raw grunge - simple, angry, discordant - and you could feel the anti-establishment in it, the backlash against the overly produced radio rock of the late 80s. From there I found my way to Mother Love Bone, the Melvins, Mad Season, Temple of the Dog... it was an early milestone of a record. Mudhoney themselves I never really gave too much time to, but half of them - Mark Arm and Steve Turner - were in Green River, and that link was enough to get me along to this show. I was glad I did.</p>
+<p>I went by myself. Meow Nui didn't feel as full as other nights I've been there, and I don't think it was sold out.</p>
+<h2>Delaney Davidson</h2>
+<p>Delaney Davidson is a solo blues guy, and he was looking pretty dapper in a shirt and tie. He played a Fender Jazzmaster (I think - possibly a Jaguar) through an Orange amp, with lots of distortion and feedback. Postmodern blues, heavy loop pedal use, growly tones and growly vocals, and quite percussive, with that &quot;railway train&quot; style of blues dominating. The sound reminded me of Cam Cole quite a bit, with a bit of Lou Reed's <strong>Waiting for the Man</strong> mixed in too. He also played a Mudhoney cover, <strong>Sweet Young Thing (Ain't Sweet No More)</strong>, a song Mudhoney then played themselves in their own set. For the last song he mixed it up, going much more electronica and experimental, quite crazy with the samples and loops. A couple of times during the set he encouraged the crowd to vote in the upcoming election, too.</p>
+<p>He's no spring chicken, but there are still plenty of years to go. The good thing about blues musicians is they tend to get better the older they get, and Delaney is no exception. I'd heard of him a fair bit before now, but this was my first time hearing him live, and on this evidence I'd be keen to catch him do a headline show at some small, intimate little venue if I ever get the chance.</p>
+<p>I recorded his set on my phone, feel free to <a href="https://d200vq1iaq5hh.cloudfront.net/20261029+Delaney+Davidson.mp3">download the recording of Delaney Davidson's set (MP3)</a> if you like - the Mudhoney cover is at 13 minutes in.</p>
+<h2>Mudhoney</h2>
+<p>Mudhoney and Pearl Jam share the same roots. But where Pearl Jam found stardom on the back of the huge singles from their debut album <strong>Ten</strong>, Mudhoney never did, and on the evidence of this gig, nearly forty years into their career, I think I can see why. Mudhoney feel like a band that never wanted to be stars. You get the sense they could have written a bunch of smash hit grunge anthems, they just didn't want to. There's no rock star about them at all, no airs or graces.</p>
+<p>They walked out on stage casual as anything, like they live just down the road and this is a rehearsal space show. Then they laid down a primo set of phat guitar based rock - edgy, with that Seattle whine through the lyrics and the tones, hitting riffs, easy on the lead solos, and just enough originality in the arrangements to stand it out from the rock of yesteryear. No hype, no drama, no high production - just four guys having a rock out in the garage. A bit arty, a lot angry. Well, used to be angry a couple of decades back, more reminiscent now than raging.</p>
+<p>They present like a bunch of dads, and it really does feel like you're sitting in your mate's band's rehearsal space. You have physics teacher dad on lead guitar (Steve Turner), I'll-fix-your-car-if-you-ask-me-to dad on bass (Guy Maddison), and I'm-going-bald-but-I'm-not-admitting-it-so-I'm-wearing-a-small-hat dad on drums (Dan Peters). And on vocals and guitar, Mark Arm, who looks a bit like an elf - as if Legolas from Lord of the Rings thought to himself, to heck with this forest and sword shit, I'm gonna go play guitar in a garage grunge band. A bit older than Legolas, and with a touch of Iggy Pop about him too - elf Iggy Pop bastard child dad, if you like.</p>
+<p>Any one of them looks like the kind of guy you'd like to have a beer with.</p>
+<p>It took Mark ages to crack even one smile. Six or seven songs went by, very serious, until he put his guitar down for a few tracks and just sang, and some life came into him then. Consummate professional of course, he just didn't interact, never smiled, said very little to the crowd. Plenty of personality, just not a lot of warmth.</p>
+<p>So Mudhoney are basically just four guys having a rock. But they fit together so well because it's four guys who have been having that same rock, more or less, every day for decades - although Guy only joined in 2001. The songs that met with the most crowd approval - <strong>Suck You Dry</strong>, <strong>Touch Me I'm Sick</strong>, <strong>In 'n' Out of Grace</strong> - could have been the B sides of smash hits. As it turned out they ARE the hits, and that's fine too.</p>
+<p>When you include a song about not liking the chardonnay on the rider backstage, you do have to cede a little of your anti-establishment ancestry. That, along with the song about the band owning little dogs, shows how the years, and the steady income stream that comes with who they've become, have inevitably moved these four dad rock grungers into the middle class mainstream. Just like most of their audience. Looking around the room there were plenty of silver foxes rocking out, and I'd say most people there had a history of Doc Martens, ripped jeans and flannel shirts from their heyday, just like me.</p>
+<p>All in all a great show. I'd highly recommend seeing Mudhoney if you get the chance, but you probably do want to be a bit of a fan, or at least a fan of the Seattle sound, for it to really resonate.</p>
+<p>I recorded their set too, feel free to <a href="https://d200vq1iaq5hh.cloudfront.net/20261029+Mudhoney.mp3">download the recording of Mudhoney's set (MP3)</a> if you want.</p>
+
+<div class="setimg">Setlist image from setlist.fm</div>
+</div>
+<section class="stack" style="gap: 14px"><h2 style="font-size: 28px">Photos from the gig</h2><figure><div class="show"><sc-if value="{{s0}}" hint-placeholder-val="{{ true }}"><img src="./ph/m-2123.jpg" alt="Delaney Davidson at Meow Nui"></sc-if><sc-if value="{{s1}}" hint-placeholder-val="{{ false }}"><img src="./ph/m-2137.jpg" alt="Mudhoney at Meow Nui"></sc-if><sc-if value="{{s2}}" hint-placeholder-val="{{ false }}"><img src="./ph/m-2144.jpg" alt="Mudhoney at Meow Nui"></sc-if><sc-if value="{{s3}}" hint-placeholder-val="{{ false }}"><img src="./ph/m-2147.jpg" alt="Mudhoney at Meow Nui"></sc-if><sc-if value="{{s4}}" hint-placeholder-val="{{ false }}"><img src="./ph/m-2148.jpg" alt="Mudhoney at Meow Nui"></sc-if><sc-if value="{{s5}}" hint-placeholder-val="{{ false }}"><img src="./ph/m-2156.jpg" alt="Mudhoney at Meow Nui"></sc-if><sc-if value="{{s6}}" hint-placeholder-val="{{ false }}"><img src="./ph/m-2162.jpg" alt="Mudhoney at Meow Nui"></sc-if><sc-if value="{{s7}}" hint-placeholder-val="{{ false }}"><img src="./ph/m-2167.jpg" alt="Mudhoney at Meow Nui"></sc-if><sc-if value="{{s8}}" hint-placeholder-val="{{ false }}"><img src="./ph/m-2169.jpg" alt="Mudhoney at Meow Nui"></sc-if><sc-if value="{{s9}}" hint-placeholder-val="{{ false }}"><img src="./ph/m-2172.jpg" alt="Mudhoney at Meow Nui"></sc-if><sc-if value="{{s10}}" hint-placeholder-val="{{ false }}"><img src="./ph/m-2174.jpg" alt="Mudhoney at Meow Nui"></sc-if><button style="left: 12px" aria-label="Previous photo" onClick="{{prev}}">‹</button><button style="right: 12px" aria-label="Next photo" onClick="{{next}}">›</button><span class="badge">{{pos}}</span></div><figcaption>{{cap}}</figcaption></figure></section>
+<nav class="more" aria-label="Read next"><div><h2>More from Meow Nui</h2><ul><li><a href="#">Transvision Vamp</a><span>27 Feb 2026</span></li><li><a href="#">Beastwars</a><span>22 Nov 2025</span></li><li><a href="#">Shihad</a><span>16 Mar 2025</span></li></ul></div><div><h2>More gigs</h2><ul><li><a href="#">W.A.S.P.</a><span>11 Sep 2026</span></li><li><a href="#">The Night Before</a><span>4 Sep 2026</span></li><li><a href="#">Teen Jesus &amp; the Jean Teasers</a><span>23 May 2026</span></li></ul></div></nav>
+<section class="sub"><h2>Never miss a post</h2><label for="em">I'll reach out when something is new, which isn't often.</label><div class="row"><input id="em" type="email" placeholder="Email address"><button class="go">Subscribe</button></div></section>
+<section class="priv" id="privacy"><h2>Privacy</h2><p>This site uses PostHog for analytics, which records clicks and pageviews automatically. No cookies — usage data and theme preference live in local storage. No personal information is collected.</p></section>
+<footer class="m-only m-foot"><div class="fl"><a href="#">GitHub</a><a href="#">LinkedIn</a><a href="#">Spotify</a><a href="#">RSS</a></div></footer>
+</article></main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","default":"Dark","options":["Dark","Light"]},"$preview":{"width":1280,"height":5823}}'>
+class Component extends DCLogic {
+  state = { shut: false, theme: '', i: 0 };
+  componentDidMount() {
+    // The real site remembers these between pages. Here they last for the browser session, where storage is allowed.
+    try { this.setState({ shut: sessionStorage.getItem('ap-nav') === 'shut', theme: this.props.theme ? '' : (sessionStorage.getItem('ap-theme') || '') }); } catch (e) {}
+    this.t = setInterval(() => { if (window.AP_LIST3) { clearInterval(this.t); this.forceUpdate(); } }, 60);
+  }
+  componentWillUnmount() { clearInterval(this.t); }
+  keep(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
+  renderVals() {
+    const { shut } = this.state, light = (this.state.theme || this.props.theme || 'Dark') === 'Light';
+    const ph = String(this.props.phone) === 'true' ? 'R4-Phone-' : 'R4-', to = (n) => ph + n + '.dc.html';
+    const i = this.state.i, n = 11;
+    return {
+      cls: 'r2 f-zilla ' + (light ? 'lt' : 'dk'), light, dark: !light, shut, open: !shut,
+      pageCls: 'page' + (shut ? ' shut' : ''), chev: shut ? '›' : '‹', navLabel: shut ? 'Expand navigation' : 'Collapse navigation', themeName: light ? 'Dark' : 'Light', themeLabel: 'Switch to ' + (light ? 'dark' : 'light') + ' theme',
+      toggle: () => { this.keep('ap-nav', shut ? 'open' : 'shut'); this.setState({ shut: !shut }); },
+      flip: () => { const t = light ? 'Dark' : 'Light'; if (!this.props.theme) this.keep('ap-theme', t); this.setState({ theme: t }); },
+      hList: to('List'), hPosts: to('Posts'), hGigs: to('Gigs'), hApps: to('Apps'), hAbout: to('About'), hEmail: to('Email'), hGig: to('Gig'), hGig2: to('Gig2'), hApp: String(this.props.phone) === 'true' ? '#' : 'R4-App.dc.html', hPost: to('Post'), hQueen: to('Queen'), ...Object.fromEntries(Array.from({ length: n }, (_, k) => ['s' + k, k === i])), pos: (i + 1) + ' / ' + n, cap: (i === 0 ? 'Delaney Davidson' : 'Mudhoney') + ' at Meow Nui, Wellington on October 29 2026',
+      prev: () => this.setState({ i: (i + n - 1) % n }), next: () => this.setState({ i: (i + 1) % n })
+    };
+  }
+}
+</script>
+</body>
+</html>

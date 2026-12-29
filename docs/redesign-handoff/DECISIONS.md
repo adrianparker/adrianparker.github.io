@@ -1,0 +1,54 @@
+# Site redesign: decisions and variations
+
+A running record of where the build differs from the handoff, for the design review after the last pull request.
+
+`README.md` and `IMPLEMENTATION-PLAN.md` stay as they were handed over. Where this file and either of them disagree, **this file wins**. Each pull request adds its own variations here.
+
+## Adrian's decisions, 29 December 2026
+
+| # | Question | Decision | Compared with the spec |
+|---|---|---|---|
+| 1 | In light theme, the graph paper runs through the sidebar text. Clear it? | **Keep as drawn.** | No change. "No grid behind text" applies to the content column only. |
+| 2 | The flat background removes the shade difference that Gig History's panels, row stripes and pop-ups rely on. | **Use the surface colour** (`--color-surface`) for those panels, and for the setlist pop-up on gig pages. | Variation. The spec says apps don't change; these shades shift slightly. |
+| 3 | Gig History and the EXIF Viewer use the faint `--color-muted` for small text. | **Give both apps the readable grey** (`--color-subtle`). | Variation. Colour only, no change to layout or size. |
+| 4 | Keep the visible "By Adrian Parker" byline? | **Remove it.** The author stays in the metadata and structured data, and a smoke test checks for it there. | As recommended (README, question 1). |
+| 5 | Three gigs have a single photo: Live Earth, Bert Jansch and BBC Proms. | **Show the hero and leave out the gallery** when the hero is the set's only photo. | As recommended (README, question 2). |
+| 6 | Nothing reads `navtitle` once the sidebar lists go. | **Remove it in PR 4**, in its own commit. | Variation. The spec recommended leaving it for later (README, question 3). |
+
+Still open: which hero photo each gig gets (README, question 4), asked in PR 7.
+
+## Gaps in the handoff, and how the build fills them
+
+Found by checking the spec against the code. Adrian has seen those marked †; the rest are implementation choices to look at in the review.
+
+| PR | Gap | Approach |
+|---|---|---|
+| 1 | The spec leaves shortcodes out of the word count, but `{% image %}` descriptions show as captions. | Follow the spec: captions aren't counted. Counting them changes no entry's minutes today. |
+| 1 | `wordCount()` also counts code and spell-checker comments, not only footnotes. | A separate reading-time function. `wordCount()` is unchanged, so search engines see the same figure. |
+| 1 | The approved date line has no "Reading time:" label. | The label stays until PRs 5 and 6 rebuild those lines. |
+| 2 | † The Subscribe button's text is 3.6:1 in the dark theme, below AA. | Use the design's accent button, with a hover that stays readable. |
+| 2 | Gig History uses a system font stack, not Arial. | Leave it as it is. The check is that app fonts and sizes don't change. |
+| 3 | † With the sidebar collapsed, non-article pages would have no way to subscribe between PRs 3 and 4. | Show the footer link there until PR 4 adds the envelope icon. |
+| 5 | † "More gigs" doesn't say whether to pick the nearest three before or after removing repeats. | After. The Datsuns example only works that way. |
+| 5, 6 | The short and full dates need formats the site doesn't have. | Add them for the drawn places. Other pages keep today's format. |
+| 6 | Home sets its own `htmlTitle`, which would repeat on `/page/2/`. | Work out a separate title for later pages. |
+| 7 | The slideshow's first photo always loads eagerly, and a test requires it. | Load it lazily only when the page has a hero, and test both cases. |
+
+## Changes from today's site that the design implies
+
+These follow the approved design, but the spec doesn't mention them:
+
+- Gig History, EXIF Viewer and Site Stats lose their direct sidebar links. They're one click further away, under Apps.
+- The "Elsewhere" heading and the external-link icons go from the sidebar.
+- On phones, "Home" becomes "All writing".
+
+## Corrections to the handoff
+
+- PR 4: `tests/exif-viewer.test.mjs` doesn't use the old portrait, so it needs no change.
+- PR 4: `tests/theme.test.mjs` tests the old letter rail, so it does.
+- PR 6: `sitePages()` is in `scripts/site-stats-live.mjs`, not `lib/`. `sectionOf()` already counts `/posts/page/2/` as Posts.
+- PR 6: the smoke test that looks for "The Datsuns @ Underworld" in list titles also needs changing.
+
+## Results by pull request
+
+**PR 1, reading time.** 21 of the 39 entries changed, against "about 20" in the spec, and all five expected values matched.
