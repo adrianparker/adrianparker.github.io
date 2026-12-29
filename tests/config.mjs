@@ -68,8 +68,6 @@ export default {
       // Set directly rather than clicking Collapse, which is not displayed
       // at the mobile viewport.
       await page.evaluate(() => { document.documentElement.dataset.appNav = 'collapsed'; });
-      // Let the 180ms width transition finish.
-      await page.waitForTimeout(400);
     },
     async 'gighistory-app-stats-london'(page) {
       // Option values are the bare city name; the visible label carries a

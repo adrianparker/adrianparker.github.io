@@ -13,10 +13,10 @@ Ask only for what you don't already have, one question at a time:
 
 - **What question does this post answer?** For how-to, travel and dive posts this shapes the opening and the headings (step 3). For a personal story, "none" is a fine answer.
 - **Title** — as displayed at the top of the article.
-- **Navtitle** — short form for the sidebar. Offer a shortened title as the default; many posts just reuse the title.
+- **Navtitle** — short form of the title. Offer a shortened title as the default; many posts just reuse the title.
 - **Summary** — one line, shown on the index page and under the title.
 - **Metadesc** — a search-engine description. Unique, 120-155 characters, and distinct from the summary: written for someone deciding whether to click from a results page.
-- **Tags** — always `post`. Ask whether to add a topic tag such as `diving`, and whether to set `featured: true` (lists it in the sidebar; up to four show, newest first).
+- **Tags** — always `post`. Ask whether to add a topic tag such as `diving`.
 
 ## 2. Filename
 
@@ -82,7 +82,7 @@ npm run build
 npm test
 ```
 
-`npm test` checks the search basics on every page: one H1, unique title and description, unique alt text, valid structured data, and a place in the sitemap. A new post also changes the home page, the posts index and the sidebar, so visual differences there are expected: report them, and refresh baselines only if Adrian says so (`update-baselines` skill).
+`npm test` checks the search basics on every page: one H1, unique title and description, unique alt text, valid structured data, and a place in the sitemap. A new post also changes the home page, the posts index and the sidebar's post count, so visual differences there are expected: report them, and refresh baselines only if Adrian says so (`update-baselines` skill).
 
 Confirm `_site/posts/<Slug>/index.html` exists and the post appears on `_site/index.html`. Then check it renders:
 

@@ -69,3 +69,13 @@ These follow the approved design, but the spec doesn't mention them:
 - **With the sidebar collapsed on a desktop**, pages without the form show "Email updates" alone at the foot of the page. PR 4 replaces that with the envelope icon.
 - **"RSS Feed" is now "RSS"** in the sidebar as well as the footer, as drawn. They share one list.
 - **The footer's "Elsewhere" heading is gone**, as drawn. It stays as a label for screen readers.
+
+**PR 4, sidebar, portrait and column width.** Portrait, site name, buttons and text column match the drawn sizes exactly, and no page scrolls sideways at 320px, 768px or 1280px. Variations and choices:
+
+- **The app heading's capitals line up with an article's**, as before, so an app's title sits about 8px lower than the portrait's top edge. The apps' own heading size is unchanged.
+- **The light theme's plain background stops at the edge of an app's column**, as drawn, and reaches 24px past the text on content pages.
+- **Tables use 16px text on phones**, so the widest ones fit a 320px screen.
+- **The phone bar on app pages** still marks each section with a letter. "All writing" gets a W, because Apps has the A.
+- **The default sharing image is still a small card.** The new portrait is 550px, too small for a large one. About keeps that image, not its own phone portrait.
+- **Pure's grid stylesheet is gone**, along with the external-link and RSS icons, because nothing uses them. One post had an external-link icon in its text, so that link is now plain.
+- **The sidebar no longer animates** when it collapses. The design doesn't call for it.

@@ -27,7 +27,29 @@ const GIG_POST = ['posts', 'gigs', '20090218-Datsuns-Underworld-London', 'index.
 const GIG_POST_WITH_CHIPS = ['posts', 'gigs', '20260911-WASP-Wiltern-Los-Angeles', 'index.html'];
 // A post whose photos have been published to the media bucket (README → Photos).
 const PHOTO_POST = ['posts', 'Wine-Cork-Notice-Board-How-To', 'index.html'];
-const MEDIA_URL = JSON.parse(fs.readFileSync('content/_data/site.json', 'utf8')).mediaUrl;
+const SITE_DATA = JSON.parse(fs.readFileSync('content/_data/site.json', 'utf8'));
+const MEDIA_URL = SITE_DATA.mediaUrl;
+const DEFAULT_IMAGE = 'https://www.adrianparker.com/img/adrian-parker.jpg';
+
+const SECTIONS = [['All writing', '/'], ['Posts', '/posts/'], ['Gigs', '/gigs/'], ['Apps', '/apps/'], ['About', '/about/']];
+
+/** How many source files carry `tag`, counted without asking Eleventy. */
+function sourceCount(tag) {
+  const gigsDir = path.join('content', 'posts', 'gigs');
+  // Gigs sit inside posts/, so their directory data replaces the inherited tags.
+  const gigTags = JSON.parse(fs.readFileSync(path.join(gigsDir, 'gigs.11tydata.json'), 'utf8'))['override:tags'];
+  return fs.readdirSync('content', { recursive: true })
+    .filter((f) => /\.(md|njk)$/.test(f) && !f.startsWith('_'))
+    .filter((f) => {
+      const { data } = matter(fs.readFileSync(path.join('content', f), 'utf8'));
+      const dir = path.dirname(path.join('content', f));
+      // posts/ adds its own tag to whatever the file says.
+      const postsData = dir === path.join('content', 'posts') ? ['post'] : [];
+      // override:tags, where set, replaces rather than adds.
+      const tags = data['override:tags'] ?? (dir === gigsDir ? gigTags : [data.tags, postsData].flat());
+      return !data.eleventyExcludeFromCollections && tags.includes(tag);
+    }).length;
+}
 
 describe('Smoke Tests - Build Validation', function () {
   this.timeout(30000);
@@ -280,10 +302,10 @@ describe('Smoke Tests - Gig Post Type', function () {
     ).to.be.true;
   });
 
-  it('should show a Gigs section with an All gigs link in the sidebar', function () {
-    const $ = load('index.html');
-    const gigsLink = $('a[href="/gigs/"]').filter((_, a) => /all gigs/i.test($(a).text()));
-    expect(gigsLink, 'All gigs... link').to.have.lengthOf(1);
+  it('should link the gigs index from the sidebar, with the number of gigs', function () {
+    const link = load('index.html')('.sidebar-sections a[href="/gigs/"]');
+    expect(link, 'Gigs section link').to.have.lengthOf(1);
+    expect(link.find('.sidebar-count').text()).to.equal(String(sourceCount('gig')));
   });
 
   it('should include gig post in RSS feed', function () {
@@ -382,24 +404,19 @@ describe('Smoke Tests - Structure and accessibility', function () {
 
   it('should expose the externals in both the sidebar and the footer', function () {
     const $ = load('index.html');
+    const hrefs = (selector) => $(selector).map((_, a) => $(a).attr('href')).get();
 
-    // Sidebar copy — desktop. Footer copy — mobile, where the sidebar is hidden.
-    const sidebar = $('.pure-menu-list a[href*="github.com"]');
-    const footer = $('.site-footer-list a[href*="github.com"]');
-
-    expect(sidebar.length, 'external in sidebar').to.equal(1);
-    expect(footer.length, 'external in footer').to.equal(1);
-
-    // Both render from site.externals, so the sets must match.
-    const sidebarSet = $('.pure-menu-list a').map((_, a) => $(a).attr('href')).get()
-      .filter((h) => /^https?:|feed\.xml/.test(h)).sort();
-    const footerSet = $('.site-footer-list a').map((_, a) => $(a).attr('href')).get().sort();
-    expect(footerSet).to.deep.equal([...sidebarSet, '/email-updates/'].sort());
-    expect($('.pure-menu-list a[href="/email-updates/"]'), 'sidebar').to.have.lengthOf(1);
+    // Sidebar copy — desktop. Footer copy — phones, where the sidebar's is hidden.
+    // Both render from site.externals, so the two must match.
+    const sidebar = hrefs('.sidebar-links a');
+    const expected = [...SITE_DATA.externals.map((e) => e.url), '/email-updates/'];
+    expect(sidebar, 'sidebar').to.deep.equal(expected);
+    expect(hrefs('.site-footer-list a'), 'footer').to.deep.equal(expected);
+    expect(expected).to.include.members(['https://github.com/adrianparker', '/feed.xml']);
 
     // Accounts no longer used (#292): gone from here and the Person data.
     const abandoned = /flickr\.com|youtube\.com|twitter\.com|\/\/x\.com/;
-    expect(sidebarSet.filter((h) => abandoned.test(h))).to.deep.equal([]);
+    expect(sidebar.filter((h) => abandoned.test(h))).to.deep.equal([]);
     expect(read('about', 'index.html')).to.not.match(abandoned);
   });
 
@@ -421,21 +438,36 @@ describe('Smoke Tests - Structure and accessibility', function () {
     const sidebar = $('.sidebar');
 
     expect(sidebar, 'sidebar').to.have.lengthOf(1);
-    expect(sidebar.find('.pure-menu-heading').map((_, h) => $(h).text()).get())
-      .to.deep.equal(['Apps', 'Posts', 'Gigs', 'Elsewhere']);
-
-    const current = sidebar.find('.pure-menu-selected [aria-current="page"]');
-    expect(current, 'own entry marked current').to.have.lengthOf(1);
-    expect(current.text()).to.equal('Gig History');
-
+    const current = sidebar.find('.sidebar-section[aria-current]');
+    expect(current.map((_, a) => [[$(a).attr('title'), $(a).attr('aria-current')]]).get())
+      .to.deep.equal([['Apps', 'true']]);
     expect(sidebar.find('#sidebar-collapse[aria-controls="sidebar"]'), 'collapse button').to.have.lengthOf(1);
-    expect(sidebar.find('.sidebar-rail-link').map((_, a) => $(a).attr('aria-label')).get())
-      .to.deep.equal(['Apps', 'Posts', 'Gigs']);
-    expect(sidebar.find('.sidebar-rail-link[aria-current="true"]').attr('aria-label')).to.equal('Apps');
-
-    // The mobile bar stays, and the mobile menu (content pages only) does not.
     expect($('.app-nav-bar'), 'mobile app bar').to.have.lengthOf(1);
-    expect($('.mobile-menu'), 'no content-page mobile menu').to.have.lengthOf(0);
+  });
+
+  it('should offer the five sections, in order, in the sidebar and the app nav', function () {
+    const $ = load('Gig-History', 'index.html');
+    const links = (selector, text) => $(selector).map((_, a) => [[$(a).find(text).text(), $(a).attr('href')]]).get();
+    expect(links('.sidebar-section', '.sidebar-label'), 'sidebar').to.deep.equal(SECTIONS);
+    expect(links('.app-nav-link', '.app-nav-text'), 'app nav').to.deep.equal(SECTIONS);
+  });
+
+  it('should count each section from its collection', function () {
+    const posts = sourceCount('post');
+    const gigs = sourceCount('gig');
+    const apps = sourceCount('app');
+    const $ = load('index.html');
+    const links = $('.sidebar-section');
+
+    expect(links.map((_, a) => $(a).find('.sidebar-count').text()).get())
+      .to.deep.equal([String(posts + gigs), String(posts), String(gigs), String(apps), '']);
+    expect(links.map((_, a) => $(a).attr('aria-label')).get()).to.deep.equal([
+      `All writing, ${posts + gigs} entries`,
+      `Posts, ${posts} entries`,
+      `Gigs, ${gigs} entries`,
+      `Apps, ${apps} apps`,
+      'About'
+    ]);
   });
 
   it('should render one theme toggle per page with unique ids', function () {
@@ -447,10 +479,14 @@ describe('Smoke Tests - Structure and accessibility', function () {
     });
   });
 
-  it('should mark no rail section on the home page', function () {
-    const $ = load('index.html');
-    expect($('.sidebar-rail-link')).to.have.lengthOf(3);
-    expect($('.sidebar-rail-link[aria-current]')).to.have.lengthOf(0);
+  it('should mark All writing on the home page, and nothing on pages outside the sections', function () {
+    const marked = (...parts) => {
+      const $ = load(...parts);
+      return $('.sidebar-section[aria-current]').map((_, a) => [[$(a).attr('title'), $(a).attr('aria-current')]]).get();
+    };
+    expect(marked('index.html')).to.deep.equal([['All writing', 'page']]);
+    expect(marked('404.html')).to.deep.equal([]);
+    expect(marked('email-updates', 'index.html')).to.deep.equal([]);
   });
 
   it('should load analytics exactly once per page', function () {
@@ -633,26 +669,14 @@ describe('Smoke Tests - Apps', function () {
     expect([...new Set(literals)], 'literal colours').to.deep.equal([]);
   });
 
-  it('should drive the sidebar Apps section from the collection', function () {
-    const $ = load('index.html');
-    const appLinks = $('.pure-menu-list a[href="/exif-viewer/"]');
-    expect(appLinks, 'app in sidebar').to.have.lengthOf(1);
-
-    const allApps = $('.pure-menu-list a[href="/apps/"]').filter((_, a) =>
-      /all apps/i.test($(a).text())
-    );
-    expect(allApps, 'All apps... link').to.have.lengthOf(1);
-  });
-
-  it('should include apps in the sitemap and the mobile menu', function () {
+  it('should include apps in the sitemap and the app nav', function () {
     const $sitemap = cheerio.load(read('sitemap.xml'), { xmlMode: true });
     const locs = $sitemap('url > loc').map((_, l) => $sitemap(l).text()).get();
     expect(locs).to.include('https://www.adrianparker.com/apps/');
     expect(locs).to.include('https://www.adrianparker.com/exif-viewer/');
 
-    const $ = load('index.html');
-    const mobile = $('.mobile-menu-list a').map((_, a) => $(a).attr('href')).get();
-    expect(mobile, 'mobile menu links').to.include('/apps/');
+    const $ = load('exif-viewer', 'index.html');
+    expect($('.app-nav a[href="/apps/"]'), 'app nav link').to.have.lengthOf(1);
   });
 });
 
@@ -851,13 +875,10 @@ describe('Smoke Tests - About page and author identity (#251)', function () {
     ]);
   });
 
-  it('should link the About page from the sidebar and mobile nav, above Elsewhere, not the footer', function () {
+  it('should link the About page from the sidebar and app nav, not the footer', function () {
     const $ = load('posts', 'Last-Ever-Last-Ever', 'index.html');
-    expect($('.pure-menu a[href="/about/"]'), 'sidebar').to.have.lengthOf(1);
-    expect($('.mobile-menu a[href="/about/"]'), 'mobile nav').to.have.lengthOf(1);
+    expect($('.sidebar-sections a[href="/about/"]'), 'sidebar').to.have.lengthOf(1);
     expect($('.site-footer a[href="/about/"]'), 'no footer link').to.have.lengthOf(0);
-    const items = $('.pure-menu-list > li').map((_, el) => $(el).text().trim()).get();
-    expect(items.indexOf('About me'), 'About sits above the Elsewhere heading').to.be.lessThan(items.indexOf('Elsewhere'));
     const app = load('Gig-History', 'index.html');
     expect(app('.app-nav a[href="/about/"]'), 'app nav').to.have.lengthOf(1);
   });
@@ -1089,8 +1110,19 @@ describe('Smoke Tests - Social and search head metadata (#252)', function () {
     expect(prop(post, 'og:image')).to.contain(MEDIA_URL);
     expect(named(post, 'twitter:card')).to.equal('summary_large_image');
     const app = load(...PAGES.app);
-    expect(prop(app, 'og:image')).to.equal('https://www.adrianparker.com/img/Adrian-170x158.jpeg');
+    expect(prop(app, 'og:image')).to.equal(DEFAULT_IMAGE);
     expect(named(app, 'twitter:card')).to.equal('summary');
+  });
+
+  it('should publish the default image, and keep it on About despite its own portrait', function () {
+    expect(fs.existsSync(sitePath(new URL(DEFAULT_IMAGE).pathname))).to.be.true;
+    expect(prop(load('about', 'index.html'), 'og:image')).to.equal(DEFAULT_IMAGE);
+  });
+
+  it('should not reference the old portrait anywhere', function () {
+    const stale = fs.readdirSync(SITE, { recursive: true })
+      .filter((f) => f.endsWith('.html') && read(f).includes('Adrian-170x158'));
+    expect(stale).to.deep.equal([]);
   });
 
   it('should lead every gig description with its summary, not the templated sentence', function () {
@@ -1423,16 +1455,6 @@ describe('Smoke Tests - Internal linking (#256)', function () {
     expect($('.gig-metadata a[href="/gigs/venues/san-fran/"]').text()).to.equal('San Fran');
     // Warm Leather has one review, so no hub, and must not borrow the headliner's.
     expect($('.gig-metadata a[href="/gigs/artists/the-datsuns/"]')).to.have.lengthOf(1);
-  });
-
-  it('should show the featured posts in the sidebar', function () {
-    const featured = postFiles.filter((f) => matter(fs.readFileSync(path.join('content', 'posts', f), 'utf8')).data.featured === true);
-    expect(featured.length, 'featured posts').to.be.within(1, 4);
-    const featuredUrls = featured.map((f) => `/posts/${f.replace(/\.md$/, '')}/`);
-    const $ = load('index.html');
-    expect($('.start-here'), 'no Start here list on the home page').to.have.lengthOf(0);
-    const sidebarLinks = $('#sidebar .pure-menu a').map((_, el) => $(el).attr('href')).get();
-    featuredUrls.forEach((url) => expect(sidebarLinks, `sidebar links ${url}`).to.include(url));
   });
 });
 

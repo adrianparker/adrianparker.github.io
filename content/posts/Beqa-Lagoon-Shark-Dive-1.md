@@ -6,7 +6,6 @@ summary: 'Leo and I went on the world famous shark dive at Beqa Lagoon, in Fiji.
 metadesc: 'Video of our shark dives at Beqa Lagoon, Fiji: bull sharks, nurse sharks and more up close.'
 date: 2025-09-20
 tags: ['post', 'diving']
-featured: true
 ---
 
 We were on Viti Levu in Fiji, on our way out to Plantation Island in the Mamanuca island chain of the west coast. We'd come up to Fiji for an extended family birthday celebration holiday. But we came a day ahead of the wider group in order for Leo and I to take in the shark dive at Beqa Lagoon. 

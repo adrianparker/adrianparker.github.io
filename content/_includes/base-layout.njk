@@ -14,10 +14,10 @@
 
         {#- The content column comes before the sidebar in the source, so
             crawlers, screen readers and keyboard users reach the article
-            before ~40 navigation links. .sidebar's `order: -1` puts it back
+            before the navigation links. .sidebar's `order: -1` puts it back
             on the left (above, on a phone) visually (#254). -#}
-        <div id="layout" class="pure-g">
-            <div class="content pure-u-1">
+        <div id="layout">
+            <div class="content">
                 <main id="main">
                     {{ content | safe }}
                 </main>

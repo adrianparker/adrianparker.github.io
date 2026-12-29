@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import pluginRss from "@11ty/eleventy-plugin-rss";
 
 import { markdownLibrary, renderMarkdown, stripHeadings, readableDate, isoDate, limit } from "./lib/filters.mjs";
-import { recentPosts, recentGigs, homePagePosts, featuredEntries } from "./lib/collections.mjs";
+import { homePagePosts } from "./lib/collections.mjs";
 import { photoShortcode, videoShortcode } from "./lib/shortcodes.mjs";
 import { slideshowShortcode } from "./lib/slideshow.mjs";
 import { injectCspHashes } from "./lib/csp-hash.mjs";
@@ -51,7 +51,6 @@ export default function (eleventyConfig) {
   */
   eleventyConfig.addPassthroughCopy({
     "node_modules/purecss/build/pure-min.css": "vendor/pure-min.css",
-    "node_modules/purecss/build/grids-responsive-min.css": "vendor/grids-responsive-min.css",
     "node_modules/@fontsource/bebas-neue/files/bebas-neue-latin-400-normal.woff2":
       "fonts/bebas-neue-latin-400-normal.woff2",
     "node_modules/@fontsource/zilla-slab/files/zilla-slab-latin-400-normal.woff2":
@@ -134,7 +133,7 @@ export default function (eleventyConfig) {
     ...page,
     siteUrl: site.url,
     mediaUrl: site.mediaUrl,
-    defaultImage: "/img/Adrian-170x158.jpeg",
+    defaultImage: "/img/adrian-parker.jpg",
     defaultAlt: "Adrian Parker"
   }));
 
@@ -162,10 +161,6 @@ export default function (eleventyConfig) {
     excerpt_separator: "<!-- excerpt -->"
   });
 
-  // sidebar navigation collections
-  eleventyConfig.addCollection("recentPosts", recentPosts);
-  eleventyConfig.addCollection("recentGigs", recentGigs);
-
   // posts and gigs merged, newest first, for the home page and RSS feed
   eleventyConfig.addCollection("homePagePosts", homePagePosts);
 
@@ -177,7 +172,6 @@ export default function (eleventyConfig) {
   const gigHistoryRows = () => parseGigHistory(readFileSync("content/GigHistory/gig-history.md", "utf8"));
   eleventyConfig.addCollection("artistHubs", (api) => buildHubs(api.getFilteredByTag("gig"), gigHistoryRows(), "performer"));
   eleventyConfig.addCollection("venueHubs", (api) => buildHubs(api.getFilteredByTag("gig"), gigHistoryRows(), "venue"));
-  eleventyConfig.addCollection("featured", (api) => featuredEntries(api.getFilteredByTag("post")));
   eleventyConfig.addFilter("hubFor", hubFor);
 
   // A photo from a set already published to the media bucket, referenced

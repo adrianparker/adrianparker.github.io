@@ -12,17 +12,10 @@
   so the includer sets themeToggleId to keep the ids unique. Only one of the
   two is ever displayed.
 #}
-{#
-  The wrapper exists to align the button's left edge with the nav headings
-  below it. Both are the same width and both are centred, so their left edges
-  land in the same place.
-#}
-<div class="theme-toggle-wrap">
-    <button type="button" class="theme-toggle" id="{{ themeToggleId or 'theme-toggle' }}">
-        <span class="theme-toggle-icon" aria-hidden="true"></span>
-        <span class="theme-toggle-label">Theme</span>
-    </button>
-</div>
+<button type="button" class="theme-toggle" id="{{ themeToggleId or 'theme-toggle' }}">
+    <span class="theme-toggle-icon" aria-hidden="true"></span>
+    <span class="theme-toggle-label">Theme</span>
+</button>
 
 <script>
     (function () {
