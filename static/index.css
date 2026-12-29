@@ -20,6 +20,32 @@
   src: url('/fonts/bebas-neue-latin-400-normal.woff2') format('woff2');
 }
 
+/* Body text on content pages, and the sidebar everywhere. Copied from
+   @fontsource/zilla-slab the same way; only the 400 is preloaded. */
+@font-face {
+  font-family: 'Zilla Slab';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/zilla-slab-latin-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Zilla Slab';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/zilla-slab-latin-400-italic.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Zilla Slab';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/zilla-slab-latin-600-normal.woff2') format('woff2');
+}
+
 /*
   Colour tokens.
 
@@ -31,25 +57,26 @@
   always the dark value, so those browsers keep exactly today's site. The
   second declaration overrides it wherever light-dark() is understood.
 
-  The light theme is ivory paper with a fine blue grid underneath (see
-  --grid-major/--grid-minor and the body rule below) and ink-navy text —
+  The light theme is ivory paper with a blue grid underneath (see
+  --grid-line and the body rule below) and ink-navy text —
   a graph-paper page, not a brighter version of the dark palette. #ff9900
   never appears in it: at 0.44 relative luminance it can only reach 2.14:1
   against pure white, so there is no light background it passes WCAG AA on.
   The accent below, #1c4f8c, is drawn from the same blue family as the grid
   lines instead.
 
-  Contrast on the light background (worst case, against --color-bg-bottom):
-  text 11.9:1, accent 6.7:1, muted 5.3:1, nav-current 5.2:1.
+  The background is one flat colour in each theme, so the two --color-bg-*
+  tokens hold the same value. Contrast on it, dark then light: text 8.8:1 and
+  11.9:1, accent 6.6:1 and 6.7:1, subtle 5.6:1 and 5.2:1.
 */
 :root {
   color-scheme: light dark;
 
-  --color-bg-top: #262626;
-  --color-bg-top: light-dark(#f7f4ec, #262626);
+  --color-bg-top: #2b2b2b;
+  --color-bg-top: light-dark(#eee8d8, #2b2b2b);
 
-  --color-bg-bottom: #333333;
-  --color-bg-bottom: light-dark(#eee8d8, #333333);
+  --color-bg-bottom: #2b2b2b;
+  --color-bg-bottom: light-dark(#eee8d8, #2b2b2b);
 
   --color-accent: #ff9900;
   --color-accent: light-dark(#1c4f8c, #ff9900);
@@ -57,19 +84,11 @@
   --color-text: #cccccc;
   --color-text: light-dark(#1e2a3a, #cccccc);
 
-  /* Muted text and hover states. */
-  --color-muted: #666666;
-  --color-muted: light-dark(#55606b, #666666);
-
-  /* Marks the currently-viewed post/gig/app in the sidebar nav. Same value
-     as --color-muted in dark mode, which already reads as a clear third
-     tone next to --color-text and --color-accent. In light mode
-     --color-muted sits too close in hue and lightness to --color-text to
-     register as a different colour at all, so this uses a distinct green
-     instead — cool like the rest of the light palette, but a clean hue
-     break from the navy/blue everything else uses. See #65. */
-  --color-nav-current: #666666;
-  --color-nav-current: light-dark(#2f6b4f, #666666);
+  /* Marks the currently-viewed post/gig/app in the sidebar nav. In light mode
+     --color-subtle sits too close in hue and lightness to --color-text to
+     register as a different colour, so this uses a distinct green. See #65. */
+  --color-nav-current: #a3a3a3;
+  --color-nav-current: light-dark(#2f6b4f, #a3a3a3);
 
   /*
     These three were all --subheading-color, which was doing four jobs at
@@ -79,14 +98,8 @@
   --color-rule: #666666;
   --color-rule: light-dark(rgba(28, 79, 140, 0.28), #666666);
 
-  --color-hairline: rgba(255, 255, 255, 0.06);
-  --color-hairline: light-dark(rgba(28, 79, 140, 0.14), rgba(255, 255, 255, 0.06));
-
-  --color-button-bg: #666666;
-  --color-button-bg: light-dark(#1c4f8c, #666666);
-
-  --color-button-text: #cccccc;
-  --color-button-text: light-dark(#ffffff, #cccccc);
+  --color-hairline: rgba(255, 255, 255, 0.12);
+  --color-hairline: light-dark(rgba(28, 79, 140, 0.18), rgba(255, 255, 255, 0.12));
 
   /* Category colours for the Gig History's Statistics chart. Each category
      needs a colour distinguishable from its neighbours in both themes, so
@@ -111,10 +124,7 @@
   --color-cat-other: #7a8290;
   --color-cat-other: light-dark(#5c6270, #7a8290);
 
-  /* Site Stats (/Site-Stats/). The accent means "behaved like a person";
-     the noise greys mean automated or unknown. --color-subtle replaces
-     --color-muted for small text there, because the dark #666 fails
-     contrast at 13px. */
+  /* Bold and hovered text, small text, and raised panels. Used site-wide. */
   --color-strong: #f0f0f0;
   --color-strong: light-dark(#0f1824, #f0f0f0);
 
@@ -122,8 +132,10 @@
   --color-subtle: light-dark(#55606b, #a3a3a3);
 
   --color-surface: #353535;
-  --color-surface: light-dark(#efe9da, #353535);
+  --color-surface: light-dark(#e6dfcc, #353535);
 
+  /* Site Stats (/Site-Stats/). The accent means "behaved like a person";
+     the noise greys mean automated or unknown. */
   --color-noise: #7a7a7a;
   --color-noise: light-dark(#9aa1a9, #7a7a7a);
 
@@ -151,11 +163,8 @@
   --color-modal-overlay: rgba(10, 10, 14, 0.62);
   --color-modal-shadow: rgba(0, 0, 0, 0.4);
 
-  /* The grid line colours for the light theme's graph-paper background
-     (see the body rule below). Referenced only from light-scoped rules,
-     so — unlike the tokens above — these don't need a dark counterpart. */
-  --grid-major: rgba(28, 79, 140, 0.20);
-  --grid-minor: rgba(28, 79, 140, 0.10);
+  /* The graph-paper lines, used only by the light theme. */
+  --grid-line: rgba(28, 79, 140, 0.14);
 
   /*
     Aliases for the vendored EXIF Viewer stylesheet, which was built against
@@ -167,7 +176,7 @@
   */
   --text-color: var(--color-text);
   --highlight-color: var(--color-accent);
-  --subheading-color: var(--color-muted);
+  --subheading-color: var(--color-subtle);
   --background-gradient-top-color: var(--color-bg-top);
   --background-gradient-bottom-color: var(--color-bg-bottom);
 
@@ -193,15 +202,10 @@
      margin-top (10px). Keep this in step if either changes. */
   --content-top-offset: 50px;
 
-  /* The body background: a plain top-to-bottom gradient by default. The
-     light theme layers a graph-paper grid underneath it (see below) — that
-     needs several stacked gradients where this needs one, so it's easiest
-     to keep the whole background-image list in a variable rather than
-     fighting the `background` shorthand per theme. */
-  --body-bg-image: linear-gradient(var(--color-bg-top), var(--color-bg-bottom));
-  --body-bg-size: auto;
-  --body-bg-position: 0 0;
-  --body-bg-repeat: no-repeat;
+  /* Graph paper in the light theme, set below; nothing in the dark one. */
+  --body-bg-image: none;
+
+  --font-body: 'Zilla Slab', Rockwell, Georgia, serif;
 }
 
 /*
@@ -209,7 +213,7 @@
   resolves to the chosen side regardless of the OS preference. With no
   attribute set, the OS preference wins via `color-scheme: light dark` above.
 
-  --body-bg-* isn't light-dark()-eligible (not a plain colour), so it needs
+  --body-bg-image isn't light-dark()-eligible (not a colour), so it needs
   the same four-way treatment spelled out explicitly: dark default above, a
   light override here AND under the prefers-color-scheme media query below
   (OS default vs. explicit toggle), and a dark override here too — without
@@ -220,38 +224,20 @@
 :root[data-theme="light"] {
   color-scheme: light;
   --body-bg-image:
-    linear-gradient(var(--grid-major) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
-    linear-gradient(var(--grid-minor) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-minor) 1px, transparent 1px),
-    linear-gradient(var(--color-bg-top), var(--color-bg-bottom));
-  --body-bg-size: 96px 96px, 96px 96px, 19.2px 19.2px, 19.2px 19.2px, auto;
-  --body-bg-position: -1px -1px, -1px -1px, -1px -1px, -1px -1px, 0 0;
-  /* The 4 grid layers tile; the base gradient (last) doesn't. A single
-     `no-repeat` here would apply to every layer, painting the grid once in
-     the top-left corner instead of across the page. */
-  --body-bg-repeat: repeat, repeat, repeat, repeat, no-repeat;
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --body-bg-image: linear-gradient(var(--color-bg-top), var(--color-bg-bottom));
-  --body-bg-size: auto;
-  --body-bg-position: 0 0;
-  --body-bg-repeat: no-repeat;
+  --body-bg-image: none;
 }
 
 @media (prefers-color-scheme: light) {
   :root {
     --body-bg-image:
-      linear-gradient(var(--grid-major) 1px, transparent 1px),
-      linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
-      linear-gradient(var(--grid-minor) 1px, transparent 1px),
-      linear-gradient(90deg, var(--grid-minor) 1px, transparent 1px),
-      linear-gradient(var(--color-bg-top), var(--color-bg-bottom));
-    --body-bg-size: 96px 96px, 96px 96px, 19.2px 19.2px, 19.2px 19.2px, auto;
-    --body-bg-position: -1px -1px, -1px -1px, -1px -1px, -1px -1px, 0 0;
-    --body-bg-repeat: repeat, repeat, repeat, repeat, no-repeat;
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
   }
 }
 
@@ -265,8 +251,23 @@
   box-sizing: border-box;
 }
 
-html, label, button, input, select, textarea, .pure-g [class *="pure-u"] {
+html, label, button, input, select, textarea {
   font-family: Arial, Helvetica, Georgia, serif;
+}
+
+/* Apps keep Arial and the browser's own sizes. Everything else, and the
+   sidebar beside an app, is in the body face. */
+#layout,
+#sidebar,
+#layout [class*="pure-u"],
+#layout :is(label, button, input),
+#sidebar button {
+  font-family: var(--font-body);
+}
+
+#layout .content {
+  font-size: 20px;
+  line-height: 1.6;
 }
 
 #layout {
@@ -529,7 +530,7 @@ html.js .sidebar-collapse {
 
 .pure-menu-active>.pure-menu-link, .pure-menu-link:hover, .pure-menu-link:focus {
   background-color: transparent;
-  color: var(--color-muted);
+  color: var(--color-accent);
 }
 
 .pure-menu-selected>.pure-menu-link, .pure-menu-selected>.pure-menu-link:visited {
@@ -578,8 +579,6 @@ html.js .sidebar-collapse {
   height: 44px;
   font-family: 'Bebas Neue', serif;
   font-size: 1.3em;
-  /* Not --color-muted: the dark #666 is 2.6:1 on the background, under the
-     3:1 a control needs. --color-subtle is the same in light theme. */
   color: var(--color-subtle);
   text-decoration: none;
 }
@@ -698,19 +697,16 @@ html.js .sidebar-collapse {
 
 /* AdrianParker.com styling */
 
-/*
-  --body-bg-image carries the grid in the light theme and just the gradient
-  in dark (see the --body-bg-* comment above for why this isn't
-  light-dark()). The sidebar sets no background of its own, so this is the
-  only surface either column ever paints — nav and content are always the
-  same background, with or without the grid.
-*/
+/* The sidebar and content sit straight on this: one flat colour, with 96px
+   graph paper over it in the light theme. The last two undo the EXIF
+   Viewer's own body rule. */
 body {
   background-color: var(--color-bg-bottom);
-  background-repeat: var(--body-bg-repeat);
   background-image: var(--body-bg-image);
-  background-size: var(--body-bg-size);
-  background-position: var(--body-bg-position);
+  background-size: 96px 96px;
+  background-position: 48px 48px;
+  background-repeat: repeat;
+  background-attachment: scroll;
 }
 
 h1, h2, h3, .site-name {
@@ -728,6 +724,38 @@ h2 {
   font-size: 1.5em;
 }
 
+/* Content page sizes. :where() keeps these as weak as the bare element rules
+   above, so any class still wins and nothing inside an app is touched. */
+:where(.content) :is(h1, h2, h3) {
+  line-height: 1.1;
+}
+
+:where(.content) h1 {
+  font-size: 56px;
+}
+
+:where(.content) h2 {
+  font-size: 28px;
+}
+
+:where(.content) h3 {
+  font-size: 23px;
+}
+
+:where(.content) :is(strong, b, th) {
+  font-weight: 600;
+}
+
+:where(.content) strong {
+  color: var(--color-strong);
+}
+
+/* About, the 404 page, and the artist and venue pages: a page's own title,
+   smaller than an article's. */
+.page-title {
+  font-size: 44px;
+}
+
 /* Index-page entry titles.
 
    These used to be <h1>, one per entry — roughly 10 per page — with an <h3>
@@ -735,17 +763,14 @@ h2 {
    h3, h1... They are now <h2> under a single page-level <h1>, styled to keep
    the original appearance. */
 .entry-title {
-  font-size: 3em;
+  font-size: 34px;
   margin-bottom: 0em;
   margin-top: 0.3em;
 }
 
 /* The title links to the entry itself. Default colour falls out of the
-   generic h1/h2/a rule below — this just strips the underline so the link
-   looks identical to the plain heading it replaced. Hover/focus colour is
-   set explicitly here, matching the sidebar nav links (.pure-menu-link),
-   rather than relying on the generic a:hover rule further down happening to
-   agree — that would silently drift apart if either rule changed. */
+   generic h1/h2/a rule below — this strips the underline so the link looks
+   identical to the plain heading it replaced, and brings it back on hover. */
 .entry-title a,
 .entry-title a:visited {
   color: inherit;
@@ -754,23 +779,18 @@ h2 {
 
 .entry-title a:hover,
 .entry-title a:focus {
-  color: var(--color-muted);
+  color: var(--color-accent);
+  text-decoration: underline;
 }
 
-/* Date and reading time. Previously an <h3>, which made page metadata look
-   like a section heading to a screen reader. Styled to match how that <h3>
-   rendered. */
+/* Date and reading time. */
 .entry-meta {
-  font-family: 'Bebas Neue', serif;
-  font-size: 1.17em;
-  line-height: 1.5em;
-  color: var(--color-text);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--color-subtle);
   margin-bottom: 0;
 }
 
-/* Quiet provenance note under the date line on posts moved over from the
-   old Blogspot blog. Text colour at reduced opacity rather than
-   --color-muted, which is too faint for small text on the dark theme. */
 /* Quoted text (the scam emails) styled like a Slack / Teams quote: tinted
    panel, accent bar on the left, rounded on the right. */
 .blog-post blockquote {
@@ -799,19 +819,37 @@ h2 {
   margin-bottom: 0;
 }
 
+/* Quiet provenance note under the date line on posts moved over from the
+   old Blogspot blog. */
 .originally-published {
-  font-size: 0.85em;
-  opacity: 0.75;
+  font-size: 15px;
+  color: var(--color-subtle);
   margin-top: 0.25em;
 }
 
-p, label, th, td, section>a, .blog-post>ul, .app-copy>ul {
+/* App pages only: content pages set one size for everything on .content.
+   :where() keeps this as easy to override as a bare element rule. */
+:where(.app-page) :is(p, label, th, td),
+:where(.app-page) section>a,
+.app-copy>ul {
   font-size: 1.2em;
   line-height: 1.5em;
 }
 
-h1, h2, h3, label, a, a:visited, figcaption, .footnote-item, th {
+h1, h2, h3, label, a, a:visited, figcaption, th {
   color: var(--color-accent);
+}
+
+/* Captions and footnotes: small and quiet. */
+:where(.content) figcaption,
+.footnotes {
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+:where(.content) figcaption,
+.footnotes p {
+  color: var(--color-subtle);
 }
 
 li>a {
@@ -827,7 +865,7 @@ p, td, .blog-post>ul, .app-copy>ul {
 }
 
 a:active, a:hover {
-  color: var(--color-muted);
+  color: var(--color-strong);
 }
 
 /* Content images must not exceed their column. The image shortcode emits a
@@ -868,19 +906,12 @@ figure {
 
 .blog-post-summary {
   color: var(--color-text);
-  font-size: 1.2em;
   font-style: italic;
-  line-height: 1.5em;
 }
 
 /* Internal linking (#256): older/newer navigation at the foot of every post
-   and gig, and the artist and venue hub pages. The hub's review list matches
-   body text; dates are the text colour at reduced opacity, as with
-   .originally-published, because --color-muted is too faint for small text
-   in the dark theme. */
+   and gig, and the artist and venue hub pages. */
 .hub-reviews {
-  font-size: 1.2em;
-  line-height: 1.5em;
   padding-left: 1.2em;
 }
 
@@ -892,13 +923,12 @@ figure {
 
 .hub-reviews li>a:hover,
 .hub-reviews li>a:active {
-  color: var(--color-muted);
+  color: var(--color-strong);
 }
 
 .hub-review-date {
-  color: var(--color-text);
-  opacity: 0.75;
-  font-size: 0.85em;
+  color: var(--color-subtle);
+  font-size: 15px;
   white-space: nowrap;
 }
 
@@ -911,8 +941,6 @@ figure {
   margin-bottom: 2em;
   padding-top: 1em;
   border-top: 1px solid var(--color-rule);
-  font-size: 1.1em;
-  line-height: 1.4em;
 }
 
 .entry-nav a {
@@ -982,13 +1010,17 @@ figure {
   text-align: center;
 }
 
+#mc_embed_signup input {
+  font-size: 16px;
+}
+
 .subscribe_button {
-  background-color: var(--color-button-bg);
-  color: var(--color-button-text);
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
 }
 
 .subscribe_button:hover {
-  color: var(--color-accent);
+  opacity: 0.88;
 }
 
 #mc_embed_signup_sidebar {
@@ -1050,7 +1082,7 @@ figure {
 .site-footer-heading {
   color: var(--color-accent);
   font-family: 'Bebas Neue', serif;
-  font-size: 1.2em;
+  font-size: 19px;
   margin: 0 0 0.4em 0;
 }
 
@@ -1061,6 +1093,7 @@ figure {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5em 1.25em;
+  font-size: 16px;
 }
 
 .site-footer-list a {
@@ -1080,13 +1113,14 @@ figure {
 .privacy-notice-heading {
   color: var(--color-accent);
   font-family: 'Bebas Neue', serif;
-  font-size: 1em;
+  font-size: 17px;
   margin: 0.5em 0 0.3em 0;
 }
 
 .privacy-notice-text {
-  color: var(--color-muted);
-  font-size: 0.8em;
+  color: var(--color-subtle);
+  font-size: 14px;
+  line-height: 1.5;
   margin: 0;
 }
 
@@ -1145,7 +1179,7 @@ figure {
   text-align: center;
   font-family: 'Bebas Neue', serif;
   font-size: 1.05em;
-  color: var(--color-muted);
+  color: var(--color-subtle);
 }
 
 .app-nav-link.is-current .app-nav-icon {
@@ -1397,7 +1431,7 @@ html.js .app-nav .theme-toggle-icon {
   Gig History column headings.
 
   gig-history.css sets thead th to --muted, which content/_data/gigHistoryApp.mjs
-  maps to --color-muted — so the headings came out grey while every other
+  maps to --color-subtle — so the headings came out grey while every other
   heading on the site is the accent. The app's stylesheet is scoped to
   .gig-history-app and inlined after index.css, so this needs the extra class to
   win. Both themes are handled for free: --color-accent is #ff9900 in dark and
@@ -1513,7 +1547,7 @@ html.js .app-nav .theme-toggle-icon {
 .gig-metadata-table {
   border-collapse: collapse;
   width: 100%;
-  font-size: 0.88em;
+  font-size: 17px;
 }
 
 .gig-metadata-table th,
@@ -1588,7 +1622,7 @@ html.js .app-nav .theme-toggle-icon {
 
 .gig-setlist-modal .setlist-modal {
   position: relative;
-  background: var(--color-bg-top);
+  background: var(--color-surface);
   border: 1px solid var(--color-rule);
   border-radius: 12px;
   padding: 22px;
@@ -1606,7 +1640,7 @@ html.js .app-nav .theme-toggle-icon {
   border: none;
   border-radius: 8px;
   background: transparent;
-  color: var(--color-muted);
+  color: var(--color-subtle);
   font-size: 20px;
   line-height: 1;
   cursor: pointer;
@@ -1616,7 +1650,7 @@ html.js .app-nav .theme-toggle-icon {
   font-size: 0.68rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: var(--color-muted);
+  color: var(--color-subtle);
 }
 
 .gig-setlist-modal .setlist-modal-title {
@@ -1644,7 +1678,7 @@ html.js .app-nav .theme-toggle-icon {
 .gig-setlist-modal .setlist-modal-hint {
   margin-top: 12px;
   font-size: 0.68rem;
-  color: var(--color-muted);
+  color: var(--color-subtle);
 }
 
 /* Video embedding - responsive container */
@@ -1687,7 +1721,7 @@ html.js .app-nav .theme-toggle-icon {
   background: rgba(0, 0, 0, 0.65);
   color: #ffffff;
   font-family: 'Bebas Neue', serif;
-  font-size: 0.95em;
+  font-size: 15px;
   letter-spacing: 0.03em;
   border-radius: 4px;
   pointer-events: none;
@@ -1923,6 +1957,10 @@ html.js .slideshow-next {
 
   .app-page .site-footer-externals {
     display: none;
+  }
+
+  .entry-title {
+    font-size: 29px;
   }
 
   .blog-post-summary {

@@ -15,6 +15,8 @@ A running record of where the build differs from the handoff, for the design rev
 | 5 | Three gigs have a single photo: Live Earth, Bert Jansch and BBC Proms. | **Show the hero and leave out the gallery** when the hero is the set's only photo. | As recommended (README, question 2). |
 | 6 | Nothing reads `navtitle` once the sidebar lists go. | **Remove it in PR 4**, in its own commit. | Variation. The spec recommended leaving it for later (README, question 3). |
 
+**Visual baselines** are refreshed once, after the last pull request, not after each one. Until then the visual suite is expected to fail.
+
 Still open: which hero photo each gig gets (README, question 4), asked in PR 7.
 
 ## Gaps in the handoff, and how the build fills them
@@ -52,3 +54,11 @@ These follow the approved design, but the spec doesn't mention them:
 ## Results by pull request
 
 **PR 1, reading time.** 21 of the 39 entries changed, against "about 20" in the spec, and all five expected values matched.
+
+**PR 2, type and colour.** Every font and text size inside the three apps is unchanged, checked element by element at 1280px and 390px. Variations:
+
+- **The plain background behind the text column waits for PR 4**, which sets the column's width. Until then the light theme's lines still run behind text, as they did before, but fainter and without the small squares.
+- **`--color-muted` is gone** rather than left in place. The EXIF Viewer only read it through another variable, which now points at `--color-subtle`, so nothing used it.
+- **The sidebar has the new font but its old sizes**, because PR 4 rebuilds it. The current page is marked in a readable grey in the dark theme until then.
+- **The privacy text is 14px on app pages too**, because the footer is shared.
+- The headline contrast figures in the spec are now tests, on real pages and in both themes.

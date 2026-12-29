@@ -54,6 +54,12 @@ export default function (eleventyConfig) {
     "node_modules/purecss/build/grids-responsive-min.css": "vendor/grids-responsive-min.css",
     "node_modules/@fontsource/bebas-neue/files/bebas-neue-latin-400-normal.woff2":
       "fonts/bebas-neue-latin-400-normal.woff2",
+    "node_modules/@fontsource/zilla-slab/files/zilla-slab-latin-400-normal.woff2":
+      "fonts/zilla-slab-latin-400-normal.woff2",
+    "node_modules/@fontsource/zilla-slab/files/zilla-slab-latin-400-italic.woff2":
+      "fonts/zilla-slab-latin-400-italic.woff2",
+    "node_modules/@fontsource/zilla-slab/files/zilla-slab-latin-600-normal.woff2":
+      "fonts/zilla-slab-latin-600-normal.woff2",
     "node_modules/leaflet/dist/leaflet.js": "vendor/leaflet.js",
     "node_modules/leaflet/dist/leaflet.css": "vendor/leaflet.css"
   });

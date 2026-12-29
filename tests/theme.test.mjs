@@ -16,7 +16,7 @@ import { startServer, stopServer } from './utils/http-server.mjs';
 const PORT = 3001;
 const BASE = `http://localhost:${PORT}`;
 
-const DARK_BG = 'rgb(51, 51, 51)';
+const DARK_BG = 'rgb(43, 43, 43)';
 const LIGHT_BG = 'rgb(238, 232, 216)';
 
 describe('Theme', function () {
@@ -211,7 +211,7 @@ describe('Theme', function () {
 
   /*
     The sidebar's controls and rail letters. The rail letters use
-    --color-subtle rather than --color-muted, whose dark #666 is 2.6:1; the
+    --color-subtle; the
     current one and every hover use the accent. Measured against the body's top colour, which is what sits behind
     the sidebar at the top of the page.
   */
@@ -256,6 +256,58 @@ describe('Theme', function () {
         }
       }
     });
+  });
+
+  /*
+    The palette's own promise: 4.5:1 for everything a reader reads, measured
+    on real elements against what is painted behind them, in both themes.
+  */
+  describe('contrast', function () {
+    const measure = (page, selectors) => page.evaluate((list) => {
+      const rgb = (c) => c.match(/[\d.]+/g).map(Number);
+      const lum = (c) => {
+        const [r, g, b] = rgb(c).slice(0, 3).map((v) => {
+          const s = v / 255;
+          return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+        });
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      };
+      // The nearest ancestor with an opaque background.
+      const behind = (el) => {
+        for (let e = el; e; e = e.parentElement) {
+          const colour = getComputedStyle(e).backgroundColor;
+          if ((rgb(colour)[3] ?? 1) === 1) return colour;
+        }
+      };
+      return Object.fromEntries(list.map((selector) => {
+        const el = document.querySelector(selector);
+        const [hi, lo] = [lum(getComputedStyle(el).color), lum(behind(el))].sort((a, b) => b - a);
+        return [selector, (hi + 0.05) / (lo + 0.05)];
+      }));
+    }, selectors);
+
+    const PAGES = {
+      'posts/gigs/20261029-Mudhoney-Meow-Nui-Wellington/index.html': [
+        '.blog-post > p:not([class])', '.blog-post > h1', '.entry-meta', '.slideshow-caption',
+        '.privacy-notice-text', '.subscribe_button', '.gig-setlist-modal .setlist-modal-label'
+      ],
+      'Gig-History/index.html': ['.gig-history-app .count', '.gig-history-app tbody td', '.gig-history-app thead th'],
+      'exif-viewer/index.html': ['.shell .drop-zone', '.shell .control-group']
+    };
+
+    for (const scheme of ['dark', 'light']) {
+      for (const [url, selectors] of Object.entries(PAGES)) {
+        it(`keeps text readable on ${url.split('/index')[0]} in ${scheme}`, async function () {
+          const context = await browser.newContext({ viewport: { width: 1200, height: 800 }, colorScheme: scheme });
+          const page = await context.newPage();
+          await page.goto(`${BASE}/${url}`, { waitUntil: 'networkidle' });
+          for (const [selector, ratio] of Object.entries(await measure(page, selectors))) {
+            expect(ratio, selector).to.be.at.least(4.5);
+          }
+          await context.close();
+        });
+      }
+    }
   });
 
   /*
