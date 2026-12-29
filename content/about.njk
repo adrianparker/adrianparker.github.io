@@ -11,7 +11,28 @@
     "@id": "https://www.adrianparker.com/#person",
     "name": "Adrian Parker",
     "url": "https://www.adrianparker.com/about/",
-    "image": "https://www.adrianparker.com/img/adrian-parker.jpg",
+    "image": [
+      {
+        "@type": "ImageObject",
+        "url": "https://www.adrianparker.com/img/adrian-parker.jpg",
+        "contentUrl": "https://www.adrianparker.com/img/adrian-parker.jpg",
+        "width": 550,
+        "height": 550,
+        "creator": { "@type": "Person", "name": "John Cranney" },
+        "creditText": "John Cranney",
+        "dateCreated": "2026-11-26"
+      },
+      {
+        "@type": "ImageObject",
+        "url": "https://www.adrianparker.com/img/adrian-parker-about.jpg",
+        "contentUrl": "https://www.adrianparker.com/img/adrian-parker-about.jpg",
+        "width": 427,
+        "height": 569,
+        "creator": { "@type": "Person", "name": "John Cranney" },
+        "creditText": "John Cranney",
+        "dateCreated": "2026-11-26"
+      }
+    ],
     "homeLocation": { "@type": "Place", "name": "Wellington, New Zealand" },
     "sameAs": [
       "https://www.linkedin.com/in/adrianparker",
@@ -33,6 +54,7 @@
         <h1 class="page-title">About Adrian Parker</h1>
 
         <div class="prose about-prose">
+        <!-- Portrait of Adrian Parker by John Cranney, 26 November 2026 -->
         <img class="about-portrait" src="/img/adrian-parker-about.jpg" alt="Adrian Parker" width="427" height="569" loading="lazy">
 
         <p>I'm Adrian Parker, and I live in Wellington, New Zealand.</p>
