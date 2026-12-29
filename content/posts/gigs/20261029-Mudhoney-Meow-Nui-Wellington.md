@@ -1,6 +1,6 @@
 ---
 title: 'Mudhoney @ Meow Nui, Wellington'
-summary: 'Seattle grunge dads Mudhoney rock out like it''s their mate''s garage, with Delaney Davidson''s looping postmodern blues in support.'
+summary: 'Seattle grunge dads Mudhoney rock their mate''s garage, with Delaney Davidson''s postmodern blues in support  '
 metadesc: 'Concert review of Mudhoney at Meow Nui, Wellington, 29 October 2026.'
 date: 2026-10-29
 headlineArtist: 'Mudhoney'
