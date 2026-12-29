@@ -9,6 +9,7 @@ city: 'London'
 country: 'United Kingdon'
 setlistfm: 'Hollie Smith:b776dce:empty'
 photos: '20080414-Hollie-Smith-London'
+hero: 'Hollie-Smith-01'
 ---
 
 Seeing Hollie Smith in a tiny venue not long after **Long Player** was released was truly special.

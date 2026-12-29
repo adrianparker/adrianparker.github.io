@@ -156,6 +156,19 @@ describe("gig-stub — gigFrontMatter", () => {
     expect(fm.photos).to.equal("20251122-Beastwars-Meow-Nui-Wellington");
   });
 
+  it("puts hero straight after photos", () => {
+    const fm = gigFrontMatter(BEASTWARS, { summary: "x", photos: "A-Gig", hero: "IMG_1" });
+    expect(fm.hero).to.equal("IMG_1");
+    expect(Object.keys(fm).slice(-2)).to.deep.equal(["photos", "hero"]);
+    expect(renderGigStub(fm)).to.match(/^photos: 'A-Gig'\nhero: 'IMG_1'$/m);
+  });
+
+  it("omits hero when not given", () => {
+    const fm = gigFrontMatter(BEASTWARS, { summary: "x", photos: "A-Gig" });
+    expect(fm).to.not.have.property("hero");
+    expect(renderGigStub(fm)).to.not.include("hero:");
+  });
+
   it("falls back to the Notes column when no summary is given", () => {
     const fm = gigFrontMatter(WITH_NOTES, {});
     expect(fm.summary).to.equal("Obey the Riff");
@@ -222,7 +235,7 @@ describe("gig-stub — renderGigStub", () => {
 describe("parseNewGigArgs", () => {
   it("reads the artist alone (listing mode) when there is no --summary", () => {
     expect(parseNewGigArgs(["Beastwars"])).to.deep.equal({
-      artist: "Beastwars", date: undefined, summary: undefined, withPhotos: false
+      artist: "Beastwars", date: undefined, summary: undefined, hero: undefined, withPhotos: false
     });
   });
 
@@ -234,11 +247,22 @@ describe("parseNewGigArgs", () => {
 
   it("takes the argument after --summary as the summary, wherever it appears", () => {
     expect(parseNewGigArgs(["--summary", "Loud.", "Beastwars", "2025-11-22", "--photos"])).to.deep.equal({
-      artist: "Beastwars", date: "2025-11-22", summary: "Loud.", withPhotos: true
+      artist: "Beastwars", date: "2025-11-22", summary: "Loud.", hero: undefined, withPhotos: true
     });
     expect(parseNewGigArgs(["Beastwars", "2025-11-22", "--summary", "Loud."])).to.deep.equal({
-      artist: "Beastwars", date: "2025-11-22", summary: "Loud.", withPhotos: false
+      artist: "Beastwars", date: "2025-11-22", summary: "Loud.", hero: undefined, withPhotos: false
     });
+  });
+
+  it("takes the argument after --hero as the hero, wherever it appears", () => {
+    const expected = { artist: "Beastwars", date: "2025-11-22", summary: "Loud.", hero: "IMG_1", withPhotos: true };
+    for (const args of [
+      ["--hero", "IMG_1", "Beastwars", "2025-11-22", "--summary", "Loud.", "--photos"],
+      ["Beastwars", "--hero", "IMG_1", "2025-11-22", "--photos", "--summary", "Loud."],
+      ["Beastwars", "2025-11-22", "--summary", "Loud.", "--photos", "--hero", "IMG_1"]
+    ]) {
+      expect(parseNewGigArgs(args), args.join(" ")).to.deep.equal(expected);
+    }
   });
 
   it("leaves artist undefined when no positional arguments are given", () => {

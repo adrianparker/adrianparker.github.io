@@ -11,6 +11,7 @@ city: 'London'
 country: 'United Kingdom'
 setlistfm: 'Mark Knopfler:3dca1cf'
 photos: '20080526-Mark-Knopfler-Royal-Albert-Hall-London'
+hero: 'Mark-Knopfler-06'
 ---
 
 The maestro delivers an intimate masterclass in a world class iconic venue.

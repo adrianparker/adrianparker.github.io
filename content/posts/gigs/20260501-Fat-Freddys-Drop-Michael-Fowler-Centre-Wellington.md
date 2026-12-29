@@ -9,6 +9,7 @@ city: 'Wellington'
 country: 'New Zealand'
 setlistfm: 'Fat Freddy''s Drop:2b4e341a'
 photos: '20260501-Fat-Freddys-Drop-Michael-Fowler-Centre-Wellington'
+hero: 'IMG_1165'
 ---
 
 Fat Freddy's Drop are like a old well worn pair of audio slippers you just slip on and while away the afternoon in. 

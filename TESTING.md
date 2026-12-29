@@ -93,7 +93,7 @@ either theme, so a second full set would mostly duplicate the first; colour
 bugs that survive a theme switch — a hardcoded value, an icon that cannot be
 recoloured — are asserted directly in `tests/theme.test.mjs`.
 
-The two chosen pages between them cover entry listings, the gig metadata card
+The two chosen pages between them cover entry listings, the gig facts
 and its hairlines, external links, images and the footer.
 
 Baseline filenames carry the theme: `home-page-desktop-dark.png`.

@@ -44,7 +44,7 @@ describe("slideshow — slideshowShortcode", () => {
         ]
       })
     );
-    html = slideshowShortcode(MEDIA, "A-Gig", "Band & Co @ Venue", setsDir);
+    html = slideshowShortcode(MEDIA, "A-Gig", "Band & Co @ Venue", undefined, setsDir);
   });
 
   after(() => fs.rmSync(setsDir, { recursive: true, force: true }));
@@ -73,6 +73,19 @@ describe("slideshow — slideshowShortcode", () => {
     expect(loadings).to.deep.equal(["eager", "lazy", "lazy"]);
   });
 
+  it("loads every slide lazily when the page has a hero", () => {
+    const withHero = slideshowShortcode(MEDIA, "A-Gig", "Band", "IMG_1", setsDir);
+    const loadings = [...withHero.matchAll(/loading="(\w+)"/g)].map((m) => m[1]);
+    expect(loadings).to.deep.equal(["lazy", "lazy", "lazy"]);
+  });
+
+  it("numbers the slide's alt when the hero already uses its caption, leaving the figcaption", () => {
+    const withHero = slideshowShortcode(MEDIA, "Shared", "Band", "IMG_3", setsDir);
+    expect(withHero).to.contain('alt="Crowd, photo 3 of 3"');
+    expect(withHero).to.not.contain('alt="Crowd"');
+    expect(withHero).to.contain('<figcaption class="slideshow-caption">Crowd</figcaption>');
+  });
+
   it("makes the strip keyboard-focusable and names it after the set", () => {
     expect(html).to.contain('<div class="slideshow-track" tabindex="0" aria-label="Photos: Band &amp; Co @ Venue">');
   });
@@ -83,7 +96,7 @@ describe("slideshow — slideshowShortcode", () => {
   });
 
   it("numbers the alt text of a caption shared within the set, leaving unique captions and figcaptions as written", () => {
-    const shared = slideshowShortcode(MEDIA, "Shared", "Band", setsDir);
+    const shared = slideshowShortcode(MEDIA, "Shared", "Band", undefined, setsDir);
     expect(shared).to.contain('alt="Band at Venue, photo 1 of 3"');
     expect(shared).to.contain('alt="Band at Venue, photo 2 of 3"');
     expect(shared).to.contain('alt="Crowd"');
@@ -110,10 +123,10 @@ describe("slideshow — slideshowShortcode", () => {
   });
 
   it("fails the build on an unknown set", () => {
-    expect(() => slideshowShortcode(MEDIA, "Nope", "x", setsDir)).to.throw(/Unknown photo set "Nope"/);
+    expect(() => slideshowShortcode(MEDIA, "Nope", "x", undefined, setsDir)).to.throw(/Unknown photo set "Nope"/);
   });
 
   it("fails the build on an empty set rather than rendering an empty frame", () => {
-    expect(() => slideshowShortcode(MEDIA, "Empty", "x", setsDir)).to.throw(/"Empty" is empty/);
+    expect(() => slideshowShortcode(MEDIA, "Empty", "x", undefined, setsDir)).to.throw(/"Empty" is empty/);
   });
 });

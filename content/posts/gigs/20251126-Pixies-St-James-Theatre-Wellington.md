@@ -10,6 +10,7 @@ city: 'Wellington'
 country: 'New Zealand'
 setlistfm: 'Pixies:634e6e1b, Elliot & Vincent:4b4c83ae:empty'
 photos: '20251126-Pixies-St-James-Theatre-Wellington'
+hero: 'IMG_0434'
 ---
 
 There's a big soft spot in my heart for Pixies. My first Pixies CD was Bossanova and I played that thing to death. I was in bands that played lots of Pixies covers. I've seen them before and they did not disappoint, so, this was a show I didn't want to miss.

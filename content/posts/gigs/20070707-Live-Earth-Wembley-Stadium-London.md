@@ -11,6 +11,7 @@ city: 'London'
 country: 'United Kingdom'
 setlistfm: 'Madonna:13d09d59, Red Hot Chili Peppers:53d6a771, Genesis:6bd2d6fe, Duran Duran:3bd0fc0c, Metallica:43d6dfdb, Foo Fighters:43d5effb, Beastie Boys:53d5eff1, Snow Patrol:1bd09d64, Keane:53d5effd, Black Eyed Peas:23d0fc03, John Legend:2bd0fc02, David Gray:5bd79fd8:empty, Damien Rice:3bd0fc14, Corinne Bailey Rae:33d0fc01, James Blunt:7bd65a60, Kasabian:53d5ef35, Bloc Party:4bd5ef2a, Paolo Nutini:23d0fc0f, Pussycat Dolls:1bd09d58'
 photos: '20070707-Live-Earth-Wembley-Stadium-London'
+hero: 'Live-Earth-01'
 ---
 
 Al Gore's global concert for the climate, with the best seats we'd ever had at Wembley.

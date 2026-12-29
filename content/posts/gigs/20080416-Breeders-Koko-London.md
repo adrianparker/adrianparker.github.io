@@ -9,6 +9,7 @@ city: 'London'
 country: 'United Kingdom'
 setlistfm: 'The Breeders:5bd0c34c'
 photos: '20080416-Breeders-Koko-London'
+hero: 'Breeders-02'
 ---
 
 Featuring the same lineup as iconic album **Last Splash**. 

@@ -9,6 +9,7 @@ city: 'London'
 country: 'United Kingdom'
 setlistfm: 'The Datsuns:7377721d:empty'
 photos: '20090218-Datsuns-Underworld-London'
+hero: 'Datsuns-02'
 ---
 The Datsuns have always been a band that sounds better loud.
 

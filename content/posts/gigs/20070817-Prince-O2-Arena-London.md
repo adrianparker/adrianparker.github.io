@@ -10,6 +10,7 @@ city: 'London'
 country: 'United Kingdom'
 setlistfm: 'Prince:5bd70bdc'
 photos: '20070817-Prince-O2-Arena-London'
+hero: 'Prince-02'
 ---
 
 I've got so many hits London, I could play all night!

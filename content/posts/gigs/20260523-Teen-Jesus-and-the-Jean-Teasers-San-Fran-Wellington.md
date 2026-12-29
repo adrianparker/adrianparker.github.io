@@ -10,6 +10,7 @@ city: 'Wellington'
 country: 'New Zealand'
 setlistfm: 'Teen Jesus & the Jean Teasers:434eefd3'
 photos: '20260523-Teen-Jesus-and-the-Jean-Teasers'
+hero: 'Teen-Jesus-05'
 ---
 Aussie rockers Teen Jesus and the Jean Teasers played their last Glory tour date at San Fran in Wellington.
 <!-- excerpt -->

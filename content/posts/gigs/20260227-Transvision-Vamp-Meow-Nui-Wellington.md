@@ -10,6 +10,7 @@ city: 'Wellington'
 country: 'New Zealand'
 setlistfm: 'Transvision Vamp:73438e1d'
 photos: '20260227-Transvision-Vamp-Meow-Nui-Wellington'
+hero: 'IMG_0685'
 ---
 
 Baby I Don't Care and I Want Your Love were two huge songs as I was coming of age, and I have adored them both ever since. So this first ever chance to see Transvision Vamp had to be taken.

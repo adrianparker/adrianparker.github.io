@@ -10,6 +10,7 @@ city: 'Wellington'
 country: 'New Zealand'
 setlistfm: 'Beastwars:734cb29d, Soft Bait:634cae87:empty, Pull Down The Sun:734cae81'
 photos: '20251122-Beastwars-Meow-Nui-Wellington'
+hero: 'IMG_0372'
 ---
 
 Wellington's elderly statesmen doom merchants Beastwars are a favourite live act. Mostly because they're the reigning kings of local metal, also because I chatted to the singer once at a gig, and he was super nice - so I feel a connection that way too. 

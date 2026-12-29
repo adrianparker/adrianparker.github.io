@@ -10,6 +10,7 @@ venue: 'Somerset House'
 city: 'London'
 country: 'United Kingdom'
 photos: '20070714-Bert-Jansch-Somerset-House-London'
+hero: 'Beth-Orton-01'
 ---
 
 We'd never heard of the headliner. We paid to get in for the support, and left bowing to the master.

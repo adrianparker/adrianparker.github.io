@@ -250,6 +250,7 @@ describe('Smoke Tests - Gig Post Type', function () {
     const $ = load(...GIG_POST);
     const setId = '20090218-Datsuns-Underworld-London';
     const manifest = JSON.parse(fs.readFileSync(`content/_data/photoSets/${setId}.json`, 'utf8'));
+    const { data } = matter.read(path.join('content', 'posts', 'gigs', `${GIG_POST[2]}.md`));
 
     const slideshow = $('.slideshow[data-slideshow]');
     expect(slideshow, 'slideshow root').to.have.lengthOf(1);
@@ -261,7 +262,7 @@ describe('Smoke Tests - Gig Post Type', function () {
       const img = $(el).find('img');
       const prefix = `${MEDIA_URL}/photos/${setId}/${manifest.photos[i].name}-`;
       expect(img.attr('src'), `slide ${i + 1} src`).to.equal(`${prefix}800.jpeg`);
-      expect(img.attr('loading'), `slide ${i + 1} loading`).to.equal(i === 0 ? 'eager' : 'lazy');
+      expect(img.attr('loading'), `slide ${i + 1} loading`).to.equal(i === 0 && !data.hero ? 'eager' : 'lazy');
       expect($(el).find('picture source').length, 'one source per format').to.equal(2);
     });
 
@@ -271,6 +272,50 @@ describe('Smoke Tests - Gig Post Type', function () {
     expect(slideshow.find('.slideshow-prev, .slideshow-next')).to.have.lengthOf(2);
     expect($('script[src="/slideshow.js"]'), 'enhancement script').to.have.lengthOf(1);
     expect(fs.existsSync(sitePath('slideshow.js')), 'slideshow.js is served').to.be.true;
+  });
+
+  // Every gig post, leaving out the redirect stubs of renamed ones.
+  const gigPosts = () => fs.readdirSync(path.join('content', 'posts', 'gigs'))
+    .filter((f) => f.endsWith('.md'))
+    .map((file) => ({ file, data: matter.read(path.join('content', 'posts', 'gigs', file)).data }))
+    .filter(({ data }) => !data.redirectTo)
+    .map(({ file, data }) => ({ file, data, $: load('posts', 'gigs', file.replace(/\.md$/, ''), 'index.html') }));
+  const photosOf = (setId) => JSON.parse(fs.readFileSync(`content/_data/photoSets/${setId}.json`, 'utf8')).photos;
+
+  it('should show the hero photo above the summary on a gig that names one, and on no other', function () {
+    let heroes = 0;
+    for (const { file, data, $ } of gigPosts()) {
+      const figure = $('figure.gig-hero');
+      if (!data.hero) {
+        expect(figure, file).to.have.lengthOf(0);
+        continue;
+      }
+      heroes++;
+      expect(figure, file).to.have.lengthOf(1);
+      expect(figure.prev().is('header.article-header'), `${file}: after the header`).to.be.true;
+      expect(figure.next().is('.article-intro'), `${file}: before the summary`).to.be.true;
+
+      const photo = photosOf(data.photos).find((p) => p.name === data.hero);
+      const src = `${MEDIA_URL}/photos/${data.photos}/${data.hero}-800.jpeg`;
+      const img = figure.find('img');
+      expect(img.attr('src'), file).to.equal(src);
+      expect(img.attr('loading'), file).to.equal('eager');
+      expect(img.attr('alt'), file).to.equal(photo.caption || data.title);
+      expect(figure.find('figcaption').text(), file).to.equal(photo.caption || '');
+      // Front matter `image` would take precedence over the hero.
+      if (!data.image) expect($('meta[property="og:image"]').attr('content'), file).to.equal(src);
+    }
+    expect(heroes, 'gigs with a hero').to.be.greaterThan(0);
+  });
+
+  it('should give a gig a gallery for its photos, unless the hero is the only one', function () {
+    for (const { file, data, $ } of gigPosts()) {
+      const expected = Boolean(data.photos) && !(data.hero && photosOf(data.photos).length === 1);
+      expect($('.gig-photos .slideshow'), file).to.have.lengthOf(expected ? 1 : 0);
+      if (!expected) continue;
+      const first = $('.gig-photos figure.slideshow-slide img').first();
+      expect(first.attr('loading'), `${file}: first slide`).to.equal(data.hero ? 'lazy' : 'eager');
+    }
   });
 
   it('should render the Tangalooma Wrecks dive video from the media host', function () {

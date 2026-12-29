@@ -9,6 +9,7 @@ city: 'London'
 country: 'United Kingdom'
 setlistfm: ''
 photos: '20110813-Throwing-Needles-Punk-London'
+hero: 'Throwing-Needles-18'
 ---
 
 Up and coming rockers Throwing Needles play an intimate London show

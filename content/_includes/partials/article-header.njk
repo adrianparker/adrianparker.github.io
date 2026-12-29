@@ -16,6 +16,9 @@
     <p class="article-place">{{ venue }}, {{ city }}</p>
     {%- endif %}
 </header>
+{%- if hero %}
+{% hero photos, hero, title %}
+{%- endif %}
 <div class="article-intro">
     <p class="blog-post-summary">{{ summary | safe }}</p>
     {%- if originallyPublished %}

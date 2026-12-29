@@ -17,7 +17,7 @@ A running record of where the build differs from the handoff, for the design rev
 
 **Visual baselines** are refreshed once, after the last pull request, not after each one. Until then the visual suite is expected to fail.
 
-Still open: which hero photo each gig gets (README, question 4), asked in PR 7.
+Which hero photo each gig gets (README, question 4) was settled in PR 7: Adrian chose one for each of the 24 gigs with a photo set.
 
 ## Gaps in the handoff, and how the build fills them
 
@@ -98,3 +98,12 @@ These follow the approved design, but the spec doesn't mention them:
 - **Site Stats needed one change, not two.** Addresses such as `/gigs/page/2/` are turned into the list's own address before anything is counted, so `sitePages()` stays as it was.
 - **The `<!-- excerpt -->` markers now do nothing.** They stay in the existing posts, but new posts and gigs no longer get one, and the code that read them is gone.
 - **The reading time on Cognitive Reframing is 9 minutes**, not the 10 drawn. The build works it out from the text.
+
+**PR 7, gig hero photos.** All 24 gigs with a photo set have a hero, chosen by Adrian. None of the crops cuts off a head. Variations and choices:
+
+- **The Datsuns (2026) uses `IMG_0791`**, not the `IMG_0805` in the drawing. Adrian preferred it. Mudhoney uses the photo that was drawn.
+- **Bert Jansch's hero is Beth Orton**, who supported him. It is the only photo from that night, and the review mentions it.
+- **Live Earth, Bert Jansch and the BBC Proms have no gallery**, because the hero is their only photo.
+- **The Night Before has no hero.** Its photos are placed in the review itself, so it has no photo set to choose from.
+- **Every photo in the gallery loads lazily when there is a hero.** Without one, the first still loads straight away.
+- **A hero without a caption** would show no caption. Every hero has one today.

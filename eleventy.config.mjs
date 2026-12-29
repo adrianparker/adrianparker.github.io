@@ -6,6 +6,7 @@ import { markdownLibrary, readableDate, fullDate, shortDate, isoDate, limit } fr
 import { homePagePosts, pageRange } from "./lib/collections.mjs";
 import { photoShortcode, videoShortcode } from "./lib/shortcodes.mjs";
 import { slideshowShortcode } from "./lib/slideshow.mjs";
+import { heroShortcode, hasGallery } from "./lib/gig-hero.mjs";
 import { injectCspHashes } from "./lib/csp-hash.mjs";
 import { parseSetlistIds, anyVisibleChip } from "./lib/setlist-ids.mjs";
 import { siteStatsView } from "./lib/site-stats.mjs";
@@ -182,9 +183,15 @@ export default function (eleventyConfig) {
 
   // Every photo in a published set as a swipeable strip — the gig layout
   // renders one for `photos:` front matter; posts can call it inline.
-  eleventyConfig.addShortcode("slideshow", (setId, label) =>
-    slideshowShortcode(site.mediaUrl, setId, label)
+  eleventyConfig.addShortcode("slideshow", (setId, label, hero) =>
+    slideshowShortcode(site.mediaUrl, setId, label, hero)
   );
+
+  // The photo at the top of a gig, from its `hero:` front matter.
+  eleventyConfig.addShortcode("hero", (setId, name, label) =>
+    heroShortcode(site.mediaUrl, setId, name, label)
+  );
+  eleventyConfig.addFilter("hasGallery", hasGallery);
 
   /*
     Runs on the fully rendered HTML of each page, not the templates, so it

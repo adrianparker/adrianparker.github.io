@@ -97,6 +97,12 @@ describe("head-meta — ogImage", () => {
     expect(ogImage({ ...base, content })).to.deep.equal({ url: `${MEDIA}/a.jpeg`, alt: "A", large: true });
   });
 
+  it("picks a gig's hero, which comes before the slideshow's images", () => {
+    const content = `<figure class="gig-hero"><img src="${MEDIA}/hero.jpeg" alt="Hero"></figure>
+      <div class="slideshow"><img src="${MEDIA}/first.jpeg" alt="First"></div>`;
+    expect(ogImage({ ...base, content })).to.deep.equal({ url: `${MEDIA}/hero.jpeg`, alt: "Hero", large: true });
+  });
+
   it("gives a content image without alt the page title, or the default alt", () => {
     const content = `<img src="${MEDIA}/a.jpeg">`;
     expect(ogImage({ ...base, content }).alt).to.equal("T");
