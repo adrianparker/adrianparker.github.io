@@ -12,6 +12,7 @@ city: 'Los Angeles'
 country: 'United States'
 setlistfm: "W.A.S.P.:34b29cb, KK's Priest:234b28ef"
 photos: '20260911-WASP-Wiltern-Los-Angeles'
+hero: 'IMG_1720'
 ---
 <!-- excerpt -->
 

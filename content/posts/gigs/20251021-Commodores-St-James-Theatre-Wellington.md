@@ -9,6 +9,7 @@ city: 'Wellington'
 country: 'New Zealand'
 setlistfm: 'Commodores:7b5816f0'
 photos: '20251021-Commodores-St-James-Theatre-Wellington'
+hero: 'IMG_0242'
 ---
 
 The reason I went to see the Commodores was one song: **Easy**. It became the theme song of our Komodo dive trip. We had a rough dive at Police Corner in Batu Balong, a well known difficult spot, and for all the dives after that people were a little more nervous. To calm down we'd sing Easy while queuing up to stride in from the boat. Funny how a song can come to resonate.

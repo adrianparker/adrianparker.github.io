@@ -39,10 +39,10 @@ layout: base-layout.njk
         {{ content | safe }}
     </div>
 
-    {% if photos %}
+    {% if photos and photos | hasGallery(hero) %}
     <section class="gig-photos">
         <h2>Photos from the gig</h2>
-        {% slideshow photos, title %}
+        {% slideshow photos, title, hero %}
     </section>
     {% endif %}
 

@@ -9,6 +9,7 @@ venue: 'Royal Albert Hall'
 city: 'London'
 country: 'United Kingdom'
 photos: '20070809-BBC-Proms-36-Royal-Albert-Hall-London'
+hero: 'BBC-Proms-36-01'
 ---
 
 Not our usual gig, but a world premiere at the Royal Albert Hall was too good to miss.

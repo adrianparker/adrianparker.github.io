@@ -10,6 +10,7 @@ city: 'Wellington'
 country: 'New Zealand'
 setlistfm: 'Mudhoney:137ee1cd'
 photos: '20261029-Mudhoney-Meow-Nui-Wellington'
+hero: 'IMG_2167'
 ---
 
 Back in the 90s I bought a stack of vinyl from Colin Morris Records on Lambton Quay before it shut down, and one of those records was Green River's **Come On Down** EP. I'd vaguely heard of them because of their Pearl Jam connection, but I played that record a lot. It was raw grunge - simple, angry, discordant - and you could feel the anti-establishment in it, the backlash against the overly produced radio rock of the late 80s. From there I found my way to Mother Love Bone, the Melvins, Mad Season, Temple of the Dog... it was an early milestone of a record. Mudhoney themselves I never really gave too much time to, but half of them - Mark Arm and Steve Turner - were in Green River, and that link was enough to get me along to this show. I was glad I did.

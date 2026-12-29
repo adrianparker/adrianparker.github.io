@@ -5,7 +5,7 @@ description: Scaffold a new gig (concert) post for adrianparker.com, interview A
 
 # New gig post
 
-A gig is a specialised post covering a concert. It lives in `content/posts/gigs/` and uses `gig-layout.njk`, which renders a metadata card — with a "Setlist" chip next to any performer who has a setlist.fm id, opening a modal with the setlist image — and a photo slideshow when the gig has a published photo set.
+A gig is a specialised post covering a concert. It lives in `content/posts/gigs/` and uses `gig-layout.njk`, which renders the gig facts — with a "Setlist" chip next to any performer who has a setlist.fm id, opening a modal with the setlist image — and a photo slideshow when the gig has a published photo set.
 
 The skill's job is not just the stub: after scaffolding, it interviews Adrian about what he remembers, researches other reviews of the show, and drafts the review so it reads like one of his.
 
@@ -41,14 +41,14 @@ npm run new-gig -- <artist> <YYYY-MM-DD>
 
 The stem (`YYYYMMDD-Artist-Venue-City`) is derived automatically and printed after the file is written — you'll need it for photos and for the branch/commit in step 8.
 
-If Adrian has photos, publish them first using that stem, then write the stub with `--photos`:
+If Adrian has photos, publish them first using that stem. Then **show them to him and ask which one is the hero**, the photo at the top of the page. Suggest a landscape one with the act clearly in view: it is cropped to 3:2. Never choose for him; if he doesn't want one, leave `--hero` off. Then write the stub:
 
 ```bash
 npm run photos -- <stem> <folder> --upload   # needs the blog-photos AWS profile
-npm run new-gig -- <artist> <YYYY-MM-DD> --photos
+npm run new-gig -- <artist> <YYYY-MM-DD> --photos --hero <name>   # e.g. IMG_1234
 ```
 
-`npm run new-gig` refuses to overwrite an existing file, refuses if a gig post already exists for that date, and (with `--photos`) refuses if no photo manifest exists yet for the stem.
+`npm run new-gig` refuses to overwrite an existing file, refuses if a gig post already exists for that date, and (with `--photos`) refuses if no photo manifest exists yet for the stem, or if `--hero` isn't in it.
 
 The stub's body is two placeholder paragraphs. Steps 4–5 replace it with the real review.
 
@@ -136,7 +136,7 @@ Optional — ask each one individually, but don't block on them:
 
 - **Support artists** — a list
 - **Setlist.fm id(s)** — the hex id from the end of each performer's setlist.fm URL (e.g. `.../wiltern-theatre-los-angeles-ca-34b29cb.html` → `34b29cb`)
-- **Photos** — a folder of photos from the gig. If there is one, publish it as a set named after the gig file stem (`npm run photos -- <stem> <folder> --upload`, see README → Photos) and set `photos: '<stem>'`. Rename the files descriptively first (`<artist>-<venue>-<city>-<yyyy-mm-dd>-01.jpeg`, not `IMG_1234.jpeg`), and caption each photo with the performer, the venue from the front matter, and the date.
+- **Photos** — a folder of photos from the gig. If there is one, publish it as a set named after the gig file stem (`npm run photos -- <stem> <folder> --upload`, see README → Photos) and set `photos: '<stem>'`. Show him the published photos, ask which is the hero, and set `hero` to its name. Rename the files descriptively first (`<artist>-<venue>-<city>-<yyyy-mm-dd>-01.jpeg`, not `IMG_1234.jpeg`), and caption each photo with the performer, the venue from the front matter, and the date.
 
 Filename: `content/posts/gigs/YYYYMMDD-Artist-Venue-City.md`, using the gig date. The convention is loose after the date — artist alone is fine when it's unambiguous.
 
@@ -153,6 +153,7 @@ city: 'City'
 country: 'New Zealand'
 setlistfm: ''
 photos: ''
+hero: ''
 ---
 
 Opening paragraph.
@@ -180,7 +181,7 @@ npm test
 
 `npm test` checks the search basics on every page: one H1, unique title and description, unique alt text, valid structured data, and a place in the sitemap. For visual differences, follow "Visual baselines" in step 8.
 
-Check `_site/posts/gigs/<stem>/index.html` — confirm the metadata card renders, that a "Setlist" chip appears next to any performer with an id, and that the slideshow appears (one `figure.slideshow-slide` per photo) if photos were set. An unknown set name fails the build. Then confirm it shows on `_site/gigs/index.html` and the home page.
+Check `_site/posts/gigs/<stem>/index.html` — confirm the gig facts render, that a "Setlist" chip appears next to any performer with an id, and that the slideshow appears (one `figure.slideshow-slide` per photo) if photos were set, and that the hero (`figure.gig-hero`) is the photo he chose, with no head cut off. An unknown set or photo name fails the build. Then confirm it shows on `_site/gigs/index.html` and the home page.
 
 If the gig had a gig-history row, also check `_site/Gig-History/index.html`'s embedded gig data — that row's date should now resolve to a `reviewUrl` of `/posts/gigs/<stem>/` (the "Read the review" link).
 

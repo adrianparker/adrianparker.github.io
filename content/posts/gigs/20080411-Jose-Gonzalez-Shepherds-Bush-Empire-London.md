@@ -9,6 +9,7 @@ city: 'London'
 country: 'United Kingdom'
 setlistfm: 'Jose Gonzalez:53d583b9'
 photos: '20080411-Jose-Gonzalez-Shepherds-Bush-Empire-London'
+hero: 'Jose-Gonzalez-05'
 ---
 
 Unassuming, almost shy and retiring, Swedish sensation Jose Gonzalez delivered a special show.

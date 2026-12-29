@@ -5,10 +5,11 @@
       Lists matching gig-history rows (date, show, venue, city, whether a
       review already exists).
 
-    npm run new-gig -- <artist> <YYYY-MM-DD> [--summary '...'] [--photos]
+    npm run new-gig -- <artist> <YYYY-MM-DD> [--summary '...'] [--photos [--hero <name>]]
       Writes content/posts/gigs/<stem>.md for the matching row on that date.
       --photos sets `photos: '<stem>'`, requiring a manifest already
       published at content/_data/photoSets/<stem>.json (npm run photos).
+      --hero sets the photo at the top of the page, by its name in that set.
 
   See .claude/skills/new-gig/SKILL.md for the interactive flow this backs.
 */
@@ -18,15 +19,20 @@ import path from "node:path";
 import { parseGigHistory } from "../lib/gig-history.mjs";
 import { parseGigReviews, findReviewUrl } from "../lib/gig-reviews.mjs";
 import { findGigs, gigFrontMatter, gigStem, parseNewGigArgs, renderGigStub } from "../lib/gig-stub.mjs";
-import { PHOTO_SETS_DIR } from "../lib/photo-sets.mjs";
+import { PHOTO_SETS_DIR, findPhoto } from "../lib/photo-sets.mjs";
 
 const GIG_HISTORY_FILE = "content/GigHistory/gig-history.md";
 const GIGS_DIR = "content/posts/gigs";
 
-const { artist, date, summary, withPhotos } = parseNewGigArgs(process.argv.slice(2));
+const { artist, date, summary, hero, withPhotos } = parseNewGigArgs(process.argv.slice(2));
 
 if (!artist) {
-  console.error("Usage: npm run new-gig -- <artist> [<YYYY-MM-DD>] [--summary '...'] [--photos]");
+  console.error("Usage: npm run new-gig -- <artist> [<YYYY-MM-DD>] [--summary '...'] [--photos [--hero <name>]]");
+  process.exit(1);
+}
+
+if (process.argv.includes("--hero") && !(hero && withPhotos)) {
+  console.error("--hero needs a photo name, and --photos.");
   process.exit(1);
 }
 
@@ -81,9 +87,17 @@ if (withPhotos) {
     console.error(`--photos given but no manifest at ${manifestFile}. Run: npm run photos -- ${stem} <folder> --upload`);
     process.exit(1);
   }
+  if (hero) {
+    try {
+      findPhoto(stem, hero);
+    } catch (error) {
+      console.error(error.message);
+      process.exit(1);
+    }
+  }
 }
 
-const frontMatter = gigFrontMatter(gig, { summary, photos: withPhotos ? stem : undefined });
+const frontMatter = gigFrontMatter(gig, { summary, photos: withPhotos ? stem : undefined, hero });
 fs.writeFileSync(filePath, renderGigStub(frontMatter));
 
 console.log(`Wrote ${filePath}`);

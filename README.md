@@ -117,14 +117,15 @@ than typing the front matter by hand:
 ```bash
 npm run new-gig -- <artist>                                   # list matching rows
 npm run new-gig -- <artist> <YYYY-MM-DD> --summary '...'      # write the stub
-npm run new-gig -- <artist> <YYYY-MM-DD> --summary '...' --photos
+npm run new-gig -- <artist> <YYYY-MM-DD> --summary '...' --photos --hero <name>
 ```
 
 The stub is written to `content/posts/gigs/<stem>.md`, where the stem is
 `YYYYMMDD-Artist-Venue-City` (printed after writing). Venue, city, country,
 support artists, and setlist.fm ids all come from the row. `--photos` sets
 `photos: '<stem>'`, so publish the set under that stem first (see
-[Photos](#photos) below). The script refuses to overwrite an existing file,
+[Photos](#photos) below). `--hero` names the photo from that set to show at
+the top of the page. The script refuses to overwrite an existing file,
 or to write a second post for a date that already has one.
 
 ## Photos
@@ -212,7 +213,11 @@ the slideshow after the review:
 
 ```yaml
 photos: '20260523-Teen-Jesus-and-the-Jean-Teasers'
+hero: 'Teen-Jesus-05'
 ```
+
+`hero` is optional: one photo from the set, shown at the top of the page,
+cropped to 3:2. It stays in the slideshow too, unless it is the only photo.
 
 A post can place one inline instead:
 
@@ -228,7 +233,8 @@ it swipes on a phone and scrolls on a trackpad with no JavaScript at all, and
 the badge in the corner says how many photos there are. A small same-origin
 script (`static/slideshow.js`) then adds previous/next buttons that wrap
 round at either end, arrow-key stepping when the strip is focused, and
-turns the badge into a "3 / 24" counter. Only the first photo loads up front; the rest load as they come
+turns the badge into a "3 / 24" counter. Only the first photo loads up front, or none
+if the page has a hero; the rest load as they come
 into view. Nothing is fetched from anywhere but the media host — no
 third-party script, no tracking.
 

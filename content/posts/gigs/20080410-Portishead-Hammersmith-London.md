@@ -10,6 +10,7 @@ city: 'London'
 country: 'United Kingdom'
 setlistfm: 'Portishead:63d72643'
 photos: '20080410-Portishead-Hammersmith-London'
+hero: 'Portishead-06'
 ---
 
 A rare chance to see one of my favourite acts, Portishead.

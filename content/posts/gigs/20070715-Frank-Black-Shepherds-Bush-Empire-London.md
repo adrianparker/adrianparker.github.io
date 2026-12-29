@@ -10,6 +10,7 @@ city: 'London'
 country: 'United Kingdom'
 setlistfm: 'Frank Black:63c87a3f:empty'
 photos: '20070715-Frank-Black-Shepherds-Bush-Empire-London'
+hero: 'Frank-Black-02'
 ---
 
 Frank Black went solo, and the gig only really came alive when he stopped being loud.

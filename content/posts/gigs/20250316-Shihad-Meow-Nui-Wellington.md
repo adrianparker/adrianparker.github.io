@@ -10,6 +10,7 @@ city: 'Wellington'
 country: 'New Zealand'
 setlistfm: 'Shihad:2358f4bb'
 photos: '20250316-Shihad-Meow-Nui-Wellington'
+hero: 'Shihad-06'
 ---
 
 Shihad's last ever show, in front of an adoring hometown crowd.

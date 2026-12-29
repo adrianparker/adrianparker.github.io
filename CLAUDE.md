@@ -57,7 +57,7 @@ npm run test:visual    # build + visual regression (slow, needs Playwright)
 npm test               # unit + smoke + theme + analytics + visual, everything
 npm run test:headless  # build + smoke only — what the deploy workflow runs
 npm run photos -- <set-id> <folder> --upload  # publish a set of photos, see README → Photos
-npm run new-gig -- <artist> [<YYYY-MM-DD>] [--summary '...'] [--photos]  # scaffold a gig post from gig-history.md, see new-gig skill
+npm run new-gig -- <artist> [<YYYY-MM-DD>] [--summary '...'] [--photos [--hero <name>]]  # scaffold a gig post from gig-history.md, see new-gig skill
 npm run certs           # (re)generate a trusted https cert for localhost, see README
 npm run spellcheck     # cspell over all posts/gigs, see README → Spell checking
 npm run stats:snapshot # refresh the committed Site Stats snapshot from PostHog, see README → Site Stats
@@ -133,6 +133,7 @@ city: 'City'
 country: 'New Zealand'
 setlistfm: 'Artist:73d6de39, Support One:83d6de3a'
 photos: '20260523-Artist-Venue-City'
+hero: 'IMG_1234'
 ---
 ```
 
@@ -143,6 +144,8 @@ When the gig is already a row in `content/GigHistory/gig-history.md`, `npm run n
 `setlistfm` holds one `Performer Name:id` pair per performer who has a setlist for that specific show, comma-separated — the same format as the `Setlist.fm ID` column in `content/GigHistory/gig-history.md` (see its README), so a gig review post and its GigHistory row present a setlist the same way. A literal comma in a name is escaped as `\,`, and an id may carry a trailing `:empty` suffix (setlist exists but has no songs listed yet), which suppresses that performer's chip. The layout renders a "Setlist" chip next to each performer's name whose id resolves; clicking it opens a modal showing the setlist.fm setlist image.
 
 `photos` names a set published with `npm run photos` (README → Photos), conventionally the gig's own file stem; the layout renders it as a slideshow after the review.
+
+`hero` is the photo at the top of the page, by its name in that set. It also becomes the page's social sharing image. The build fails on a name that isn't in the set. Adrian chooses it; without one, the page has no photo at the top. If it is the set's only photo, there is no slideshow.
 
 ### Shortcodes
 

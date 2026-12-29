@@ -11,6 +11,7 @@ city: 'London'
 country: 'United Kingdom'
 setlistfm: 'Scorpions:bd7453e, Michael Schenker Group (MSG):23d7587b'
 photos: '20070730-Scorpions-Hammersmith-Apollo-London'
+hero: 'Scorpions-05'
 ---
 
 German rock legends Scorpions whistled up a treat of a show.

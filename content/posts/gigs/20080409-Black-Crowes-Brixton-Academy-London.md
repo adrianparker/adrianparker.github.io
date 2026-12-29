@@ -10,6 +10,7 @@ city: 'London'
 country: 'United Kingdom'
 setlistfm: 'The Black Crowes:73d6de39'
 photos: '20080409-Black-Crowes-Brixton-Academy-London'
+hero: 'Black-Crowes-10'
 ---
 
 Southern drawl, rock and roll, and the sweet sweet smell of weed.
