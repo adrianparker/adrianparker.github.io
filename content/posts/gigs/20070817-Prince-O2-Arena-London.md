@@ -1,6 +1,5 @@
 ---
 title: 'Prince @ O2 Arena, London'
-navtitle: '2007 Prince'
 summary: 'The legend in his prime'
 metadesc: 'Concert review of Prince at O2 Arena, London, 17 August 2007.'
 date: 2007-08-17

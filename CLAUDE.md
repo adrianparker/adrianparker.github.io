@@ -103,7 +103,6 @@ File: `content/posts/Kebab-Case-Title.md`
 ---
 layout: post-layout.njk
 title: 'Full Title As Displayed'
-navtitle: 'Short Title For Sidebar'
 summary: 'One line shown on the index and at the top of the article'
 metadesc: 'A brief description for search engines'
 date: 2026-07-19
@@ -123,7 +122,6 @@ File: `content/posts/gigs/YYYYMMDD-Artist-Venue-City.md`. There is a blank templ
 ---
 layout: gig-layout.njk
 title: 'Artist @ Venue, City'
-navtitle: '2026 Artist'
 summary: 'One line summary'
 metadesc: 'Concert review of Artist at Venue, City, D Month YYYY.'
 date: 2026-05-23
@@ -138,7 +136,7 @@ photos: '20260523-Artist-Venue-City'
 ---
 ```
 
-`navtitle` convention for gigs is `'<year> <Artist>'`. Everything from `supportArtists` down is optional — the layout guards each with `{% if %}`. `layout` and `tags` are actually set for the whole directory by `content/posts/gigs/gigs.11tydata.json`, so real gig posts omit both.
+Everything from `supportArtists` down is optional — the layout guards each with `{% if %}`. `layout` and `tags` are actually set for the whole directory by `content/posts/gigs/gigs.11tydata.json`, so real gig posts omit both.
 
 When the gig is already a row in `content/GigHistory/gig-history.md`, `npm run new-gig -- <artist> <YYYY-MM-DD>` scaffolds this file from that row instead of typing it by hand — see the `new-gig` skill.
 

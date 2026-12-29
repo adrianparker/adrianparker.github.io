@@ -124,7 +124,6 @@ describe("gig-stub — gigFrontMatter", () => {
     const fm = gigFrontMatter(BEASTWARS, { summary: "Riffs for days" });
     expect(fm).to.deep.equal({
       title: "Beastwars @ Meow Nui, Wellington",
-      navtitle: "2025 Beastwars",
       summary: "Riffs for days",
       metadesc: "Concert review of Beastwars at Meow Nui, Wellington, 22 November 2025.",
       date: "2025-11-22",
@@ -185,7 +184,6 @@ describe("gig-stub — renderGigStub", () => {
     const { data, content } = matter(rendered);
 
     expect(data.title).to.equal("Beastwars @ Meow Nui, Wellington");
-    expect(data.navtitle).to.equal("2025 Beastwars");
     expect(data.summary).to.equal("Riffs for days");
     expect(data.metadesc).to.equal("Concert review of Beastwars at Meow Nui, Wellington, 22 November 2025.");
     expect(data.date.toISOString().slice(0, 10)).to.equal("2025-11-22");

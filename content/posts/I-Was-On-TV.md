@@ -1,6 +1,5 @@
 ---
 title: 'I was on TV'
-navtitle: 'I was on TV'
 summary: 'A question filmed in Budapest, seen on national TV, discovered in Morocco'
 metadesc: 'In the 2008 New Zealand election I sent a question to the first ever YouTube-sourced parliamentary debate, and found out it had aired from a Moroccan internet connection.'
 date: 2008-10-23

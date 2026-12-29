@@ -1,6 +1,5 @@
 ---
 title: 'My Favourite Part of My Last Vacation'
-navtitle: 'My Favourite Part of My Last Vacation'
 summary: 'Reflecting on my favourite day from my last holiday, and why that is'
 metadesc: 'It is not so much the things you do, but moreso the people you do it with'
 date: 2024-02-17

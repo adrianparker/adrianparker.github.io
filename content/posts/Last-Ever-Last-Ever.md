@@ -1,6 +1,5 @@
 ---
 title: 'Last Ever Last Ever'
-navtitle: 'Last Ever Last Ever'
 summary: 'My brief career as a bootleg kingpin, and Wellington''s finest rock band''s last ever show'
 metadesc: 'I came of age as Shihad did, and seeing their last ever concert in 2025 prompted reflection.'
 date: 2026-01-11

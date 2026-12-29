@@ -1,6 +1,5 @@
 ---
 title: 'Beastwars @ Meow Nui, Wellington'
-navtitle: '2025 Beastwars'
 summary: 'Beastwars get the crowd purring at Meow Nui, with Soft Bait and Pull Down The Sun.'
 metadesc: 'Concert review of Beastwars at Meow Nui, Wellington, 22 November 2025.'
 date: 2025-11-22

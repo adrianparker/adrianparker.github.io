@@ -89,7 +89,7 @@ Only `www.adrianparker.com` traffic is counted, and never anything from a browse
 
 Blog posts are written in markdown and placed in `content/posts/`. Each file:
 - Uses kebab-case naming: `My-Post-Title.md`
-- Includes YAML front matter with `title`, `navtitle`, and `metadesc`
+- Includes YAML front matter with `title` and `metadesc`
 - Is automatically converted to HTML and deployed
 
 Example:
@@ -97,7 +97,6 @@ Example:
 ---
 layout: post-layout.njk
 title: My Blog Post
-navtitle: My Post
 summary: Displayed on homepage entry and at top or article
 metadesc: A brief description for search engines
 date: YYYY-MM-DD

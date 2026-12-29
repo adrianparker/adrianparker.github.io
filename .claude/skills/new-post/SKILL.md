@@ -13,7 +13,6 @@ Ask only for what you don't already have, one question at a time:
 
 - **What question does this post answer?** For how-to, travel and dive posts this shapes the opening and the headings (step 3). For a personal story, "none" is a fine answer.
 - **Title** — as displayed at the top of the article.
-- **Navtitle** — short form of the title. Offer a shortened title as the default; many posts just reuse the title.
 - **Summary** — one line, shown on the index page and under the title.
 - **Metadesc** — a search-engine description. Unique, 120-155 characters, and distinct from the summary: written for someone deciding whether to click from a results page.
 - **Tags** — always `post`. Ask whether to add a topic tag such as `diving`.
@@ -45,7 +44,6 @@ Keep this key order exactly:
 ---
 layout: post-layout.njk
 title: 'Full Title As Displayed'
-navtitle: 'Short Title For Sidebar'
 summary: 'One line shown on the index and at the top of the article'
 metadesc: 'A brief description for search engines'
 date: YYYY-MM-DD

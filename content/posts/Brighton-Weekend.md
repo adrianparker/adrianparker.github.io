@@ -1,6 +1,5 @@
 ---
 title: 'Brighton Weekend'
-navtitle: 'Brighton Weekend'
 summary: 'A weekend away with friends, a Fulham friendly, and a plan to move to Brighton'
 metadesc: 'A 2007 weekend in Brighton: Fulham in a pre-season friendly, a basement hard rock night, a sailing club and a touch of sunburn.'
 date: 2007-07-22

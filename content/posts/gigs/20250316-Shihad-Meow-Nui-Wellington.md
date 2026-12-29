@@ -1,6 +1,5 @@
 ---
 title: 'Shihad @ Meow Nui, Wellington'
-navtitle: '2025 Shihad'
 summary: 'Shihad''s last ever show'
 metadesc: 'Concert review of Shihad at Meow Nui, Wellington, 16 March 2025.'
 date: 2025-03-16

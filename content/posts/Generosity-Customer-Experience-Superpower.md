@@ -1,6 +1,5 @@
 ---
 title: 'Generosity is a Customer Experience Superpower'
-navtitle: 'Generosity is a CX Superpower'
 summary: 'Moments of unexpected generosity lie at the core of exceptional customer experience'
 metadesc: 'Moments of unexpected generosity can have a lasting impact on customer perception of your brand, converting customers into lifelong promoters.'
 date: 2023-05-01

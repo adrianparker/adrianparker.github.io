@@ -1,6 +1,5 @@
 ---
 title: 'The Night Before (Great Sounds Great) 2026'
-navtitle: '2026 The Night Before'
 summary: 'Five fresh acts, two venues, one big night for The Night Before'
 metadesc: 'Concert review of Elly Mae, Dale Kerrigan, Nameless and Brainless, re:ruby and girls factory at Newtown Community Centre & Moon, Wellington, 4 September 2026.'
 date: 2026-09-04

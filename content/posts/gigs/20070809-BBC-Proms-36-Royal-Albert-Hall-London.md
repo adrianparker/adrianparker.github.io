@@ -1,6 +1,5 @@
 ---
 title: 'BBC Proms 36 @ Royal Albert Hall, London'
-navtitle: '2007 BBC Proms 36'
 summary: 'A world premiere, a Walton viola concerto and Rachmaninov at the Proms'
 metadesc: 'Review of BBC Proms 36 with the BBC National Orchestra of Wales at Royal Albert Hall, London, 9 August 2007.'
 date: 2007-08-09

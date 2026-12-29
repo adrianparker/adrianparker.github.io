@@ -1,6 +1,5 @@
 ---
 title: 'Jose Gonzalez @ Shepherd''s Bush Empire, London'
-navtitle: '2008 Jose Gonzalez'
 summary: 'Stripped back Swedish strummer special'
 metadesc: 'Concert review of Jose Gonzalez at Shepherd''s Bush Empire, London, 11 April 2008.'
 date: 2008-04-11

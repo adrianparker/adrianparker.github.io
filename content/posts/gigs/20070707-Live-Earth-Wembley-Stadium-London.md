@@ -1,6 +1,5 @@
 ---
 title: 'Live Earth @ Wembley Stadium, London'
-navtitle: '2007 Live Earth'
 summary: 'A day of sun, VIP leather seats, Madonna and a lecture on light bulbs'
 metadesc: 'Review of the Live Earth concert at Wembley Stadium, London, 7 July 2007.'
 date: 2007-07-07
