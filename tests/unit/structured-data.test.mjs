@@ -69,6 +69,35 @@ describe("structured-data — gigs", () => {
   });
 });
 
+describe("structured-data — gig event description and image", () => {
+  const gig = {
+    url: "/posts/gigs/X/", tags: ["gig"], date: new Date("2026-09-11"), summary: "Loud",
+    headlineArtist: "A", venue: "Hall", city: "Wellington", country: "New Zealand"
+  };
+  const event = (extra) => node({ ...gig, ...extra }, "Review").itemReviewed;
+
+  it("describes the event from its front matter", () => {
+    expect(event().description).to.equal("A at Hall, Wellington, 11 September 2026");
+    expect(event({ supportArtists: ["B"] }).description).to.equal("A with B at Hall, Wellington, 11 September 2026");
+  });
+
+  it("names up to four support acts, and counts the rest of a longer bill", () => {
+    expect(event({ supportArtists: ["B", "C", "D", "E"] }).description).to.contain("A with B, C, D and E at");
+    expect(event({ supportArtists: ["B", "C", "D", "E", "F"] }).description).to.contain("A with B, C, D and 2 others at");
+  });
+
+  it("lists joint headliners and several venues", () => {
+    expect(event({ headlineArtist: "A, B, C", venue: "Hall, Moon" }).description)
+      .to.equal("A, B and C at Hall and Moon, Wellington, 11 September 2026");
+  });
+
+  it("has the gig's own photo, but never the fallback portrait", () => {
+    const imageUrl = "https://example.com/i.jpg";
+    expect(event({ imageUrl, hasOwnImage: true }).image).to.equal(imageUrl);
+    expect(event({ imageUrl, hasOwnImage: false })).to.not.have.property("image");
+  });
+});
+
 describe("structured-data — apps", () => {
   it("describes a free browser app, and a dataset only when flagged", () => {
     const app = { url: "/x/", tags: ["app"] };

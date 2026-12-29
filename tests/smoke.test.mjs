@@ -1344,6 +1344,10 @@ describe('Smoke Tests - Structured data (#253)', function () {
       expect(n.itemReviewed.startDate, `${title}: startDate`).to.equal(n.datePublished.slice(0, 10));
       for (const key of ['reviewBody', 'datePublished', 'author']) expect(n?.[key], `${title}: ${key}`).to.be.ok;
       expect(n.itemReviewed.performer.length, `${title}: performers`).to.be.greaterThan(0);
+      expect(n.itemReviewed.description, `${title}: event description`).to.match(/ at .+, \d{1,2} \w+ \d{4}$/);
+      const ownPhoto = $('meta[name="twitter:card"]').attr('content') === 'summary_large_image';
+      expect(n.itemReviewed.image, `${title}: event image`)
+        .to.equal(ownPhoto ? $('meta[property="og:image"]').attr('content') : undefined);
       for (const venue of [n.itemReviewed.location].flat()) {
         expect(venue.name && venue.address.addressLocality && venue.address.addressCountry, `${title}: venue`).to.be.ok;
       }
